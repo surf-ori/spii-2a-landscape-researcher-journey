@@ -36,6 +36,9 @@
           "@id": "https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf"
         },
         {
+          "@id": "https://doi.org/10.15497/RDA00119"
+        },
+        {
           "@id": "https://doi.org/10.5281/zenodo.19209076"
         }
       ],
@@ -111,8 +114,17 @@
         "@value": "The two perspectives the RDA GORC/MaLDReTH task force uses to separate services in the GORC 'Services & Tools' essential element: researcher-facing services and enabling services.",
         "@language": "en"
       },
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.19209076"
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.15497/RDA00119"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.19209076"
+        }
+      ],
+      "skos:editorialNote": {
+        "@value": "Grounded in the GORC International Model v1.1 (RDA, 2024, doi:10.15497/RDA00119), whose Services & Tools element has the categories 'Services and Tools for direct research tasks' and 'Services and Tools that enable workflows and middleware'. MaLDReTH Deliverable 2 (July 2024) still referred to GORC's earlier Commons Attributes Model v0.5.",
+        "@language": "en"
       },
       "skos:hasTopConcept": [
         {
@@ -144,9 +156,19 @@
         "@value": "Wording drafted by SPII from the GORC/MaLDReTH task force slide (Macneil, 2026): 'MaLDReTH focuses on the practical, day-to-day tools researchers use in their work; GORC takes a broader view, including the behind-the-scenes services that make research possible.'",
         "@language": "en"
       },
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.19209076"
-      }
+      "spii:gorcCategory": "Services and Tools for direct research tasks",
+      "skos:note": {
+        "@value": "Corresponds to the GORC International Model v1.1 Services & Tools category 'Services and Tools for direct research tasks'.",
+        "@language": "en"
+      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.15497/RDA00119"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.19209076"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling",
@@ -169,9 +191,19 @@
         "@value": "Wording drafted by SPII from the GORC/MaLDReTH task force slide (Macneil, 2026): 'MaLDReTH focuses on the practical, day-to-day tools researchers use in their work; GORC takes a broader view, including the behind-the-scenes services that make research possible.'",
         "@language": "en"
       },
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.19209076"
-      }
+      "spii:gorcCategory": "Services and Tools that enable workflows and middleware",
+      "skos:note": {
+        "@value": "Corresponds to the GORC International Model v1.1 Services & Tools category 'Services and Tools that enable workflows and middleware'.",
+        "@language": "en"
+      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.15497/RDA00119"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.19209076"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#conceptualise",
