@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-accent="2a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPII research landscape</title>
+  <meta name="description" content="The research activities SPII maps infrastructures on: the MaLDReTH research data lifecycle, extended, with icons and GORC service perspectives (SKOS, JSON-LD).">
+  <link rel="icon" type="image/svg+xml" href="https://surf-ori.github.io/spii-design-system/assets/favicon.svg">
+  <link rel="stylesheet" href="https://surf-ori.github.io/spii-design-system/lib/oat.min.css">
+  <link rel="stylesheet" href="https://surf-ori.github.io/spii-design-system/spii.css">
+  <script src="https://surf-ori.github.io/spii-design-system/spii-nav.js"></script>
+  <style>
+    .tx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+    .tx-card { border: 1px solid var(--border); border-radius: var(--spii-radius); background: var(--card); padding: 1rem; display: grid; gap: .5rem; align-content: start; }
+    .tx-head { display: flex; align-items: center; gap: .6rem; }
+    .tx-head svg { width: 2rem; height: 2rem; flex: none; color: var(--foreground); }
+    .tx-head h3 { margin: 0; font-size: 1.05rem; }
+    .tx-code { font: 600 .75rem var(--font-mono, monospace); color: var(--muted-foreground); }
+    .tx-card p { margin: 0; font-size: .875rem; }
+    .tx-note { color: var(--muted-foreground); }
+    .tx-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .tx-tag { font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--border); }
+    .tx-tag.enabling { border-style: dashed; }
+    table.tx-map { width: 100%; font-size: .875rem; }
+    @media (max-width: 40rem) { .tx-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="spii-page-head">
+    <div class="spii-shell spii-page-head__inner">
+      <img src="https://surf-ori.github.io/spii-design-system/assets/hex/2a.svg" alt="" width="54" height="73">
+      <div class="spii-page-head__text">
+        <p class="kicker">SPII 2A · Landscape of Open Science infrastructures · taxonomy · draft 0.1</p>
+        <h1>Research landscape</h1>
+        <p class="byline">The research activities SPII maps Open Science infrastructures on: the twelve stages of the <b>MaLDReTH</b> research data lifecycle (RDA, 2024) with their official definitions, plus six activities beyond the data lifecycle. Each has an icon and a GORC service perspective. Machine-readable as SKOS in JSON-LD: <a href="research-landscape.jsonld"><code>research-landscape.jsonld</code></a>.</p>
+      </div>
+    </div>
+  </header>
+  <main class="spii-shell">
+    <section class="spii-prose" style="max-width:none">
+      <p>A draft for discussion in the SPII working group. MaLDReTH definitions are quoted verbatim from <a href="https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf">Deliverable 1</a> (CC BY 4.0). Definitions of the SPII additions and the perspective of each activity are SPII drafts. The perspectives follow the GORC/MaLDReTH task force's split of the GORC "Services &amp; Tools" element into researcher-facing and enabling services (<a href="https://doi.org/10.5281/zenodo.19209076">Macneil, 2026</a>).</p>
+      <div id="tx"><p class="tx-note">Loading…</p></div>
+    </section>
+  </main>
+  <script>
+  (function () {
+    "use strict";
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var val = function (x) { return x && typeof x === "object" ? x["@value"] : x; };
+    fetch("research-landscape.jsonld").then(function (r) { return r.json(); }).then(function (doc) {
+      var byId = {}; doc["@graph"].forEach(function (n) { byId[n["@id"]] = n; });
+      var label = function (id) { return byId[id] ? val(byId[id]["skos:prefLabel"]) : id; };
+      function card(id) {
+        var c = byId[id];
+        var tags = (c["dct:audience"] || []).map(function (a) { var k = a["@id"].split("#")[1]; return '<span class="tx-tag ' + k + '">' + esc(label(a["@id"])) + "</span>"; }).join("");
+        var note = c["skos:scopeNote"] ? '<p class="tx-note">' + esc(val(c["skos:scopeNote"])) + "</p>" : "";
+        return '<article class="tx-card"><div class="tx-head"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' + c["spii:iconSvg"] + '</svg><div><span class="tx-code">' + esc(c["skos:notation"]) + '</span><h3>' + esc(val(c["skos:prefLabel"])) + '</h3></div></div><p>' + esc(val(c["skos:definition"])) + "</p>" + note + '<div class="tx-tags">' + tags + "</div></article>";
+      }
+      function group(cid, intro) {
+        var col = byId[cid];
+        return "<h2>" + esc(val(col["skos:prefLabel"])) + "</h2><p>" + intro + '</p><div class="tx-grid">' + col["skos:memberList"]["@list"].map(function (m) { return card(m["@id"]); }).join("") + "</div>";
+      }
+      var base = doc["@graph"][0]["@id"];
+      var h = group(base + "/maldreth-lifecycle", "Stages M01–M12, in the order of the cycle (after Transform comes Conceptualise again). COLLECT, PROCESS, ANALYSE and STORE may repeat.");
+      h += group(base + "/beyond-the-data-lifecycle", "Activities SPII's landscape already had and MaLDReTH does not cover, so infrastructures for them stay on the map.");
+      var ls = base + "/spii-landscape-2026";
+      var rows = doc["@graph"].filter(function (n) { return (n["skos:inScheme"] || {})["@id"] === ls; }).map(function (n) {
+        var rel = ["exactMatch", "broadMatch", "narrowMatch"].filter(function (r) { return n["skos:" + r]; })[0];
+        var words = { exactMatch: "same as", broadMatch: "falls under", narrowMatch: "splits into" }[rel];
+        return "<tr><td>" + esc(val(n["skos:prefLabel"])) + "</td><td>" + words + "</td><td>" + n["skos:" + rel].map(function (t) { return esc(label(t["@id"])); }).join(", ") + "</td></tr>";
+      }).join("");
+      h += '<h2>From the current landscape</h2><p>How the twelve activities the SPII tools use today map onto this taxonomy (for converting saved data).</p><table class="tx-map"><thead><tr><th>Now</th><th></th><th>In this taxonomy</th></tr></thead><tbody>' + rows + "</tbody></table>";
+      document.getElementById("tx").innerHTML = h;
+    }).catch(function () { document.getElementById("tx").innerHTML = '<p class="tx-note">Could not load research-landscape.jsonld. Open this page over http(s).</p>'; });
+  })();
+  </script>
+</body>
+</html>

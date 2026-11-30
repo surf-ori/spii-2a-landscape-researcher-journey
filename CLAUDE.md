@@ -35,8 +35,10 @@ already on the spii-overview page.
 ## Conventions
 
 - English throughout.
-- No code changes are expected in this repo beyond `.github/` configuration and these context
-  files.
+- No application code here. Besides `.github/` configuration and these context files, the repo
+  holds the research landscape taxonomy (`taxonomy/`, see `README.md`). That file is data that
+  other SPII tools read live: keep its concept ids stable and validate it as RDF (for example with
+  rdflib) after editing.
 
 ## Look and navigation
 
