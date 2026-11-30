@@ -20,7 +20,7 @@
         "@language": "en"
       },
       "dct:description": {
-        "@value": "The research activities on which SPII maps Open Science infrastructures. The twelve stages of the MaLDReTH research data lifecycle (RDA, 2024) with their official definitions, plus six activities beyond the data lifecycle that SPII's landscape already used. Each concept has an icon and a GORC service perspective (dct:audience): researcher-facing, enabling, or both. Draft for discussion in the SPII working group.",
+        "@value": "The research activities on which SPII maps Open Science infrastructures. The twelve stages of the MaLDReTH research data lifecycle (RDA, 2024) with their official definitions, plus six activities beyond the data lifecycle that SPII's landscape already used. Each activity has an icon and a GORC service perspective (dct:audience): researcher-facing, enabling, or both. The MaLDReTH stages have their tool categories from PRISM (MaLDReTH II) as narrower concepts, with example tools. Draft for discussion in the SPII working group.",
         "@language": "en"
       },
       "dct:created": {
@@ -40,6 +40,9 @@
         },
         {
           "@id": "https://doi.org/10.5281/zenodo.19209076"
+        },
+        {
+          "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
         }
       ],
       "dct:creator": {
@@ -239,7 +242,18 @@
       "skos:editorialNote": {
         "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-1"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-2"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-3"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#plan",
@@ -275,7 +289,18 @@
       "skos:editorialNote": {
         "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-4"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-5"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-6"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#fund",
@@ -355,7 +380,18 @@
       "skos:scopeNote": {
         "@value": "COLLECT > PROCESS > ANALYSE > STORE may be a repeating cycle.",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-7"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-8"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-9"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#process",
@@ -395,7 +431,18 @@
       "skos:scopeNote": {
         "@value": "COLLECT > PROCESS > ANALYSE > STORE may be a repeating cycle.",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-10"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-11"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-12"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#analyse",
@@ -435,7 +482,18 @@
       "skos:scopeNote": {
         "@value": "COLLECT > PROCESS > ANALYSE > STORE may be a repeating cycle.",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-13"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-14"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-15"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#store",
@@ -478,7 +536,18 @@
       "skos:scopeNote": {
         "@value": "COLLECT > PROCESS > ANALYSE > STORE may be a repeating cycle.",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-16"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-17"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-18"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish",
@@ -514,7 +583,18 @@
       "skos:editorialNote": {
         "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-19"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-20"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-21"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#preserve",
@@ -550,7 +630,18 @@
       "skos:editorialNote": {
         "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-22"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-23"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-24"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share",
@@ -586,7 +677,15 @@
       "skos:editorialNote": {
         "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-26"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-27"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access",
@@ -622,7 +721,18 @@
       "skos:editorialNote": {
         "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-28"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-29"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-30"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#transform",
@@ -658,7 +768,18 @@
       "skos:editorialNote": {
         "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-31"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-32"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-33"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#discover",
@@ -855,6 +976,1222 @@
       "spii:iconFrom": "design system activity 'Evaluate & Monitor'",
       "skos:editorialNote": {
         "@value": "Not a MaLDReTH stage: added by SPII so that activities beyond the research data lifecycle stay on the landscape. Definition is a SPII draft, to be reviewed by the working group.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-1",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#conceptualise"
+      },
+      "skos:prefLabel": {
+        "@value": "Mind mapping, concept mapping and knowledge modelling",
+        "@language": "en"
+      },
+      "skos:notation": "M01.1",
+      "skos:definition": {
+        "@value": "Tools that define the entities of research and their relationships",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Miro",
+          "@language": "en"
+        },
+        {
+          "@value": "Meister Labs (MindMeister + MeisterTask)",
+          "@language": "en"
+        },
+        {
+          "@value": "XMind",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 1",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-2",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#conceptualise"
+      },
+      "skos:prefLabel": {
+        "@value": "Diagramming and flowchart",
+        "@language": "en"
+      },
+      "skos:notation": "M01.2",
+      "skos:definition": {
+        "@value": "Tools that detail the research workflow",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Lucidchart",
+          "@language": "en"
+        },
+        {
+          "@value": "Draw.io (now Diagrams.net)",
+          "@language": "en"
+        },
+        {
+          "@value": "Creately",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 2",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-3",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#conceptualise"
+      },
+      "skos:prefLabel": {
+        "@value": "Wireframing and prototyping",
+        "@language": "en"
+      },
+      "skos:notation": "M01.3",
+      "skos:definition": {
+        "@value": "Tools that visualise and demonstrate the research workflow",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Balsamiq",
+          "@language": "en"
+        },
+        {
+          "@value": "(Figma)",
+          "@language": "en"
+        },
+        {
+          "@value": "Penpot",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 3",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-4",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#plan"
+      },
+      "skos:prefLabel": {
+        "@value": "Data management planning (DMP)",
+        "@language": "en"
+      },
+      "skos:notation": "M02.1",
+      "skos:definition": {
+        "@value": "Tools focused on enabling preparation and submission of data management plans",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "DMP Tool",
+          "@language": "en"
+        },
+        {
+          "@value": "DMP Online",
+          "@language": "en"
+        },
+        {
+          "@value": "RDMO",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 4",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-5",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#plan"
+      },
+      "skos:prefLabel": {
+        "@value": "Project planning",
+        "@language": "en"
+      },
+      "skos:notation": "M02.2",
+      "skos:definition": {
+        "@value": "Tools designed to enable project planning",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Trello",
+          "@language": "en"
+        },
+        {
+          "@value": "Asana",
+          "@language": "en"
+        },
+        {
+          "@value": "Microsoft project",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 5",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-6",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#plan"
+      },
+      "skos:prefLabel": {
+        "@value": "Combined DMP/project",
+        "@language": "en"
+      },
+      "skos:notation": "M02.3",
+      "skos:definition": {
+        "@value": "Tools which combine project planning with the ability to prepare data management plans",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Data Stewardship Wizard",
+          "@language": "en"
+        },
+        {
+          "@value": "Redbox research data",
+          "@language": "en"
+        },
+        {
+          "@value": "Argos",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 6",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-7",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#collect"
+      },
+      "skos:prefLabel": {
+        "@value": "Quantitative data collection tool",
+        "@language": "en"
+      },
+      "skos:notation": "M04.1",
+      "skos:definition": {
+        "@value": "Tools that collect quantitative data",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Open Data Kit",
+          "@language": "en"
+        },
+        {
+          "@value": "GBIF",
+          "@language": "en"
+        },
+        {
+          "@value": "Cedar WorkBench",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 7",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-8",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#collect"
+      },
+      "skos:prefLabel": {
+        "@value": "Qualitative data collection (e.g. Survey tool)",
+        "@language": "en"
+      },
+      "skos:notation": "M04.2",
+      "skos:definition": {
+        "@value": "Tools that collect qualitative data",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Survey Monkey",
+          "@language": "en"
+        },
+        {
+          "@value": "Online Surveys",
+          "@language": "en"
+        },
+        {
+          "@value": "Zooniverse",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 8",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-9",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#collect"
+      },
+      "skos:prefLabel": {
+        "@value": "Harvesting tool (e.g. WebScrapers)",
+        "@language": "en"
+      },
+      "skos:notation": "M04.3",
+      "skos:definition": {
+        "@value": "Tools that harvest data from various sources",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Netlytic",
+          "@language": "en"
+        },
+        {
+          "@value": "IRODS",
+          "@language": "en"
+        },
+        {
+          "@value": "DROID",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 9",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-10",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#process"
+      },
+      "skos:prefLabel": {
+        "@value": "Electronic laboratory notebooks (ELNs)",
+        "@language": "en"
+      },
+      "skos:notation": "M05.1",
+      "skos:definition": {
+        "@value": "Tools that enable aggregation, management, and organization of experimental and physical sample data",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "elabnext",
+          "@language": "en"
+        },
+        {
+          "@value": "E-lab FTW (Open source)",
+          "@language": "en"
+        },
+        {
+          "@value": "RSpace (Open Source)",
+          "@language": "en"
+        },
+        {
+          "@value": "Lab Archives",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 10",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-11",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#process"
+      },
+      "skos:prefLabel": {
+        "@value": "Scientific computing across all programming languages",
+        "@language": "en"
+      },
+      "skos:notation": "M05.2",
+      "skos:definition": {
+        "@value": "Tools that enable creation and sharing of computational documents",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Mathematica",
+          "@language": "en"
+        },
+        {
+          "@value": "WebAssembly",
+          "@language": "en"
+        },
+        {
+          "@value": "Jupyter",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 11",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-12",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#process"
+      },
+      "skos:prefLabel": {
+        "@value": "Metadata Tool",
+        "@language": "en"
+      },
+      "skos:notation": "M05.3",
+      "skos:definition": {
+        "@value": "Tools that enable creation, application, and management of metadata",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "CEDAR Workbench (biomedical data)",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 12",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-13",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#analyse"
+      },
+      "skos:prefLabel": {
+        "@value": "Remediation (e.g. motion capture for gait analysis)",
+        "@language": "en"
+      },
+      "skos:notation": "M06.1",
+      "skos:definition": {
+        "@value": "Tools that capture transformation of data observations",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Track3D",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 13",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-14",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#analyse"
+      },
+      "skos:prefLabel": {
+        "@value": "Computational methods (e.g. Statistical software)",
+        "@language": "en"
+      },
+      "skos:notation": "M06.2",
+      "skos:definition": {
+        "@value": "Tools that provide computational methods for analysis",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "SPSS",
+          "@language": "en"
+        },
+        {
+          "@value": "Matlab",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 14",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-15",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#analyse"
+      },
+      "skos:prefLabel": {
+        "@value": "Computational tools",
+        "@language": "en"
+      },
+      "skos:notation": "M06.3",
+      "skos:definition": {
+        "@value": "Tools that provide computational frameworks for processing and analysis",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Eclipse",
+          "@language": "en"
+        },
+        {
+          "@value": "RStudio",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 15",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-16",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#store"
+      },
+      "skos:prefLabel": {
+        "@value": "Data Repository",
+        "@language": "en"
+      },
+      "skos:notation": "M07.1",
+      "skos:definition": {
+        "@value": "Tools that structure and provide a framework to organise information",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Figshare",
+          "@language": "en"
+        },
+        {
+          "@value": "Zenodo",
+          "@language": "en"
+        },
+        {
+          "@value": "Dataverse",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 16",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-17",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#store"
+      },
+      "skos:prefLabel": {
+        "@value": "Archive",
+        "@language": "en"
+      },
+      "skos:notation": "M07.2",
+      "skos:definition": {
+        "@value": "Tools that facilitate the long-term storage of data",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Libsafe",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 17",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-18",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#store"
+      },
+      "skos:prefLabel": {
+        "@value": "Management tool",
+        "@language": "en"
+      },
+      "skos:notation": "M07.3",
+      "skos:definition": {
+        "@value": "Tools that facilitate the organisation of data",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "GLOBUS",
+          "@language": "en"
+        },
+        {
+          "@value": "Mediaflux",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 18",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-19",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+      },
+      "skos:prefLabel": {
+        "@value": "Discipline-specific data repository",
+        "@language": "en"
+      },
+      "skos:notation": "M08.1",
+      "skos:definition": {
+        "@value": "Tools that enable storage and public sharing of data for specific disciplines",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "NOMAD-OASIS",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 19",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-20",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+      },
+      "skos:prefLabel": {
+        "@value": "Generalist data repository",
+        "@language": "en"
+      },
+      "skos:notation": "M08.2",
+      "skos:definition": {
+        "@value": "Tools that enable storage and public sharing of generalist data",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "CKAN",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 20",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-21",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+      },
+      "skos:prefLabel": {
+        "@value": "Metadata repository",
+        "@language": "en"
+      },
+      "skos:notation": "M08.3",
+      "skos:definition": {
+        "@value": "Tools that enable the storage and public sharing of metadata",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "DataCite Commons",
+          "@language": "en"
+        },
+        {
+          "@value": "IBM Infosphere",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 21",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-22",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#preserve"
+      },
+      "skos:prefLabel": {
+        "@value": "Data repository",
+        "@language": "en"
+      },
+      "skos:notation": "M09.1",
+      "skos:definition": {
+        "@value": "Tools that enable storage and public sharing of data",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Invenio UKDS",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 22",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-23",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#preserve"
+      },
+      "skos:prefLabel": {
+        "@value": "Archive",
+        "@language": "en"
+      },
+      "skos:notation": "M09.2",
+      "skos:definition": {
+        "@value": "Tools that facilitate the long-term preservation of data",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Archivematica",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 23",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-24",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#preserve"
+      },
+      "skos:prefLabel": {
+        "@value": "Containers",
+        "@language": "en"
+      },
+      "skos:notation": "M09.3",
+      "skos:definition": {
+        "@value": "Tools that create an environment in which data can be seen in its original environment",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Preservica",
+          "@language": "en"
+        },
+        {
+          "@value": "Docker",
+          "@language": "en"
+        },
+        {
+          "@value": "Archive-it.org",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 24",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-26",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
+      },
+      "skos:prefLabel": {
+        "@value": "Electronic laboratory notebooks (ELNs)",
+        "@language": "en"
+      },
+      "skos:notation": "M10.1",
+      "skos:definition": {
+        "@value": "Tools that enable aggregation, organization and management of experimental and physical sample data",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "elabftw",
+          "@language": "en"
+        },
+        {
+          "@value": "RSpace",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 26",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-27",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
+      },
+      "skos:prefLabel": {
+        "@value": "Scientific computing across all programming languages",
+        "@language": "en"
+      },
+      "skos:notation": "M10.2",
+      "skos:definition": {
+        "@value": "Tools that enable creation and sharing of computational documents",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Wolfram Alpha",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 27",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-28",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access"
+      },
+      "skos:prefLabel": {
+        "@value": "Data repository",
+        "@language": "en"
+      },
+      "skos:notation": "M11.1",
+      "skos:definition": {
+        "@value": "Tools that store data so that it can be publicly accessed",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "DRYAD",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 28",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-29",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access"
+      },
+      "skos:prefLabel": {
+        "@value": "Database",
+        "@language": "en"
+      },
+      "skos:notation": "M11.2",
+      "skos:definition": {
+        "@value": "Tools that structure and provide a framework to access information",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Oracle",
+          "@language": "en"
+        },
+        {
+          "@value": "MySQL / sqlLite",
+          "@language": "en"
+        },
+        {
+          "@value": "Postgres",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 29",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-30",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access"
+      },
+      "skos:prefLabel": {
+        "@value": "Authorisation/Authentication Infrastructure",
+        "@language": "en"
+      },
+      "skos:notation": "M11.3",
+      "skos:definition": {
+        "@value": "Tools that enable scalable authorised and authenticated access to data",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "LDAP",
+          "@language": "en"
+        },
+        {
+          "@value": "SAML2",
+          "@language": "en"
+        },
+        {
+          "@value": "AD",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 30",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-31",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#transform"
+      },
+      "skos:prefLabel": {
+        "@value": "Electronic laboratory notebooks (ELNs)",
+        "@language": "en"
+      },
+      "skos:notation": "M12.1",
+      "skos:definition": {
+        "@value": "Tools that enable aggregation, management, and organization of experimental and physical sample data",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Lab archive",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 31",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-32",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#transform"
+      },
+      "skos:prefLabel": {
+        "@value": "Programming languages",
+        "@language": "en"
+      },
+      "skos:notation": "M12.2",
+      "skos:definition": {
+        "@value": "Tools and platforms infrastructure used to transform data",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Python (Interpreted language)",
+          "@language": "en"
+        },
+        {
+          "@value": "Perl (4GL)",
+          "@language": "en"
+        },
+        {
+          "@value": "Fortran (Compiled language)",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 32",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-33",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#transform"
+      },
+      "skos:prefLabel": {
+        "@value": "Extract, Transform, Load (ETL) tools",
+        "@language": "en"
+      },
+      "skos:notation": "M12.3",
+      "skos:definition": {
+        "@value": "A data integration process used to combine data from multiple sources",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "OCI (Cloud Infrastructure Provider)",
+          "@language": "en"
+        },
+        {
+          "@value": "Apache Spark",
+          "@language": "en"
+        },
+        {
+          "@value": "Snowflake (Commercial)",
+          "@language": "en"
+        }
+      ],
+      "dct:identifier": "PRISM category 33",
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+      },
+      "skos:editorialNote": {
+        "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
       }
     },
