@@ -21,6 +21,11 @@
     .tx-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
     .tx-tag { font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--border); }
     .tx-tag.enabling { border-style: dashed; }
+    .tx-cats { font-size: .8125rem; border-top: 1px solid var(--border); padding-top: .4rem; }
+    .tx-cats summary { cursor: pointer; font-weight: 600; }
+    .tx-cats ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+    .tx-cats li { margin-bottom: .35rem; }
+    .tx-cats .tx-ex { color: var(--muted-foreground); }
     table.tx-map { width: 100%; font-size: .875rem; }
     @media (max-width: 40rem) { .tx-grid { grid-template-columns: 1fr; } }
   </style>
@@ -38,7 +43,7 @@
   </header>
   <main class="spii-shell">
     <section class="spii-prose" style="max-width:none">
-      <p>A draft for discussion in the SPII working group. MaLDReTH definitions are quoted verbatim from <a href="https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf">Deliverable 1</a> (CC BY 4.0). Definitions of the SPII additions and the perspective of each activity are SPII drafts. The two perspectives follow the "Services &amp; Tools" element of the <a href="https://doi.org/10.15497/RDA00119">GORC International Model v1.1</a> (RDA, 2024; <a href="https://zenodo.org/records/14062994">Zenodo</a>): researcher-facing is its category "Services and Tools for direct research tasks", enabling is "Services and Tools that enable workflows and middleware". The GORC/MaLDReTH task force uses the same split (<a href="https://doi.org/10.5281/zenodo.19209076">Macneil, 2026</a>). MaLDReTH Deliverable 2 still referred to GORC's earlier Commons Attributes Model v0.5.</p>
+      <p>A draft for discussion in the SPII working group. MaLDReTH definitions are quoted verbatim from <a href="https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf">Deliverable 1</a> (CC BY 4.0). Definitions of the SPII additions and the perspective of each activity are SPII drafts. Each MaLDReTH stage lists its tool categories with example tools, as returned by <a href="https://mal2-data-survey-cb27f6674f20.herokuapp.com/">PRISM</a> (MaLDReTH II) on 30 November 2026 (<a href="prism-categories.json">data</a>). The two perspectives follow the "Services &amp; Tools" element of the <a href="https://doi.org/10.15497/RDA00119">GORC International Model v1.1</a> (RDA, 2024; <a href="https://zenodo.org/records/14062994">Zenodo</a>): researcher-facing is its category "Services and Tools for direct research tasks", enabling is "Services and Tools that enable workflows and middleware". The GORC/MaLDReTH task force uses the same split (<a href="https://doi.org/10.5281/zenodo.19209076">Macneil, 2026</a>). MaLDReTH Deliverable 2 still referred to GORC's earlier Commons Attributes Model v0.5.</p>
       <div id="tx"><p class="tx-note">Loading…</p></div>
     </section>
   </main>
@@ -54,7 +59,9 @@
         var c = byId[id];
         var tags = (c["dct:audience"] || []).map(function (a) { var k = a["@id"].split("#")[1]; return '<span class="tx-tag ' + k + '">' + esc(label(a["@id"])) + "</span>"; }).join("");
         var note = c["skos:scopeNote"] ? '<p class="tx-note">' + esc(val(c["skos:scopeNote"])) + "</p>" : "";
-        return '<article class="tx-card"><div class="tx-head"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' + c["spii:iconSvg"] + '</svg><div><span class="tx-code">' + esc(c["skos:notation"]) + '</span><h3>' + esc(val(c["skos:prefLabel"])) + '</h3></div></div><p>' + esc(val(c["skos:definition"])) + "</p>" + note + '<div class="tx-tags">' + tags + "</div></article>";
+        var cats = (c["skos:narrower"] || []).map(function (n) { return byId[n["@id"]]; }).filter(Boolean);
+        var catHtml = cats.length ? '<details class="tx-cats"><summary>' + cats.length + ' tool categories (PRISM)</summary><ul>' + cats.map(function (k) { return "<li><b>" + esc(val(k["skos:prefLabel"])) + "</b>: " + esc(val(k["skos:definition"])) + '<br><span class="tx-ex">e.g. ' + (k["skos:example"] || []).map(function (e) { return esc(val(e)); }).join(", ") + "</span></li>"; }).join("") + "</ul></details>" : "";
+        return '<article class="tx-card"><div class="tx-head"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' + c["spii:iconSvg"] + '</svg><div><span class="tx-code">' + esc(c["skos:notation"]) + '</span><h3>' + esc(val(c["skos:prefLabel"])) + '</h3></div></div><p>' + esc(val(c["skos:definition"])) + "</p>" + note + '<div class="tx-tags">' + tags + "</div>" + catHtml + "</article>";
       }
       function group(cid, intro) {
         var col = byId[cid];
