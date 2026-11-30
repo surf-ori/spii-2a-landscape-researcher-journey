@@ -10,7 +10,9 @@ Open an issue to propose a correction, flag a gap, or suggest an addition. See t
 
 - **MaLDReTH stages.** The 12 stages of the [MaLDReTH](https://www.rd-alliance.org/groups/mapping-the-landscape-of-digital-research-tools-ii-maldreth-ii/) research data lifecycle (RDA, 2024), notations M01–M12. Their definitions are verbatim from Deliverable 1 (CC BY 4.0). The collection `repeating-cycle` holds Collect, Process, Analyse and Store, which "may be a repeating cycle".
 - **SPII additions.** Six activities beyond the data lifecycle that SPII's landscape already had (S1–S6), with SPII draft definitions.
-- **GORC perspective.** Per concept, in `dct:audience`: researcher-facing and/or enabling, after the GORC/MaLDReTH task force.
+- **GORC perspective.** Per concept, in `dct:audience`: researcher-facing and/or enabling.
+  - These are the two categories of the Services & Tools element in the [GORC International Model v1.1](https://zenodo.org/records/14062994) (doi:10.15497/RDA00119): "Services and Tools for direct research tasks" and "Services and Tools that enable workflows and middleware". Each perspective concept carries its category in `spii:gorcCategory`.
+  - The GORC/MaLDReTH task force uses the same split.
 - **Icons.** Per concept, inline in `spii:iconSvg` (20 × 20, stroke in `currentColor`) and as a file in `taxonomy/icons/`.
 - **Mapping.** A mapping from the twelve activities the SPII tools used before (`skos:exactMatch`, `broadMatch`, `narrowMatch`).
 
