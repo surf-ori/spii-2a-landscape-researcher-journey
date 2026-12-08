@@ -3356,6 +3356,11 @@
       "dct:source": {
         "@id": "https://doi.org/10.15497/RDA00119"
       },
+      "spii:iconSvg": "<path d=\"M5 2.5h10a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1v-13a1 1 0 011-1z\" stroke-linejoin=\"round\" /><path d=\"M7 6h6M7 9h6M7 12h6M7 15h3\" stroke-linecap=\"round\" />",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/research-objects/publication.svg"
+      },
+      "spii:iconFrom": "SPII design system, research object type 'publication'",
       "spii:lifecycleModel": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
       }
@@ -3384,6 +3389,11 @@
       "dct:source": {
         "@id": "https://doi.org/10.15497/RDA00119"
       },
+      "spii:iconSvg": "<rect x=\"3\" y=\"4\" width=\"14\" height=\"12\" rx=\"1.5\" /><path d=\"M3 8h14M3 12h14M8 4v12\" />",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/research-objects/data.svg"
+      },
+      "spii:iconFrom": "SPII design system, research object type 'data'",
       "spii:lifecycleModel": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/maldreth-lifecycle"
       }
@@ -3412,6 +3422,11 @@
       "dct:source": {
         "@id": "https://doi.org/10.15497/RDA00119"
       },
+      "spii:iconSvg": "<path d=\"M7 6l-4 4 4 4M13 6l4 4-4 4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M11 4.5l-2 11\" stroke-linecap=\"round\" />",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/research-objects/software.svg"
+      },
+      "spii:iconFrom": "SPII design system, research object type 'software'",
       "spii:lifecycleModel": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
       }
@@ -3440,6 +3455,11 @@
       "dct:source": {
         "@id": "https://doi.org/10.15497/RDA00119"
       },
+      "spii:iconSvg": "<rect x=\"7.5\" y=\"2.5\" width=\"5\" height=\"4\" rx=\"1\" /><rect x=\"2.5\" y=\"13.5\" width=\"5\" height=\"4\" rx=\"1\" /><rect x=\"12.5\" y=\"13.5\" width=\"5\" height=\"4\" rx=\"1\" /><path d=\"M10 6.5v3.5M5 13.5V10h10v3.5\" stroke-linejoin=\"round\" />",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/research-objects/semantic-object.svg"
+      },
+      "spii:iconFrom": "SPII design system, research object type 'semantic-object'",
       "skos:scopeNote": {
         "@value": "No lifecycle chosen yet; the landscape's MaLDReTH stages apply.",
         "@language": "en"
@@ -3469,6 +3489,11 @@
       "dct:source": {
         "@id": "https://doi.org/10.15497/RDA00119"
       },
+      "spii:iconSvg": "<path d=\"M10 3l7 3.5-7 3.5-7-3.5z\" stroke-linejoin=\"round\" /><path d=\"M3 10l7 3.5 7-3.5M3 13.5l7 3.5 7-3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/research-objects/collection.svg"
+      },
+      "spii:iconFrom": "SPII design system, research object type 'collection'",
       "skos:scopeNote": {
         "@value": "No lifecycle chosen yet; the landscape's MaLDReTH stages apply.",
         "@language": "en"
@@ -3495,6 +3520,11 @@
         "@value": "Equivalents: CERIF 'Project' entity; not a product type in SKG-IF or OpenAIRE Graph.",
         "@language": "en"
       },
+      "spii:iconSvg": "<path d=\"M3.5 3.5v13h13\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M6.5 6.5h5M8.5 10h6M7.5 13.5h4\" stroke-width=\"2.2\" stroke-linecap=\"round\" />",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/research-objects/project.svg"
+      },
+      "spii:iconFrom": "SPII design system, research object type 'project'",
       "skos:scopeNote": {
         "@value": "No lifecycle chosen yet; the landscape's MaLDReTH stages apply.",
         "@language": "en"

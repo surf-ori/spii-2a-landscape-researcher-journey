@@ -43,7 +43,7 @@
       <div class="spii-page-head__text">
         <p class="kicker">SPII 2A · Landscape of Open Science infrastructures · taxonomy · draft 0.2</p>
         <h1>Research landscape</h1>
-        <p class="byline">The research activities SPII maps Open Science infrastructures on: the twelve stages of the <b>MaLDReTH</b> lifecycle (RDA, 2024), read for all <b>research objects</b> rather than research data only, plus four activities that do not fit a MaLDReTH stage. Each has an icon and a GORC service perspective. Crosswalks place other lifecycles and the EOSC service classification on the same landscape. Machine-readable as SKOS in JSON-LD: <a href="research-landscape.jsonld"><code>research-landscape.jsonld</code></a>.</p>
+        <p class="byline">The research activities SPII maps Open Science infrastructures on: the twelve stages of the <b>MaLDReTH</b> lifecycle (RDA, 2024), read for all <b>research objects</b> rather than research data only, plus four activities that do not fit a MaLDReTH stage. Each has an icon and a GORC service perspective. Crosswalks place other lifecycles and the EOSC service classification on the same landscape. Machine-readable as SKOS in JSON-LD: <a href="research-landscape.jsonld"><code>research-landscape.jsonld</code></a>. <a href="../explore/">Explore it as an interactive wheel, with a guided tour.</a></p>
       </div>
     </div>
   </header>
@@ -87,9 +87,9 @@
       var inScheme = function (sid) { return doc["@graph"].filter(function (n) { return n["@type"] === "skos:Concept" && (n["skos:inScheme"] || {})["@id"] === sid; }); };
       // research object types
       var ot = byId[base + "/research-object-type"];
-      h += "<h2>" + esc(val(ot["skos:prefLabel"])) + "</h2><p>" + esc(val(ot["dct:description"])) + ' <span class="tx-note">' + esc(val(ot["skos:editorialNote"])) + '</span></p><div class="tx-wrap"><table class="tx-map"><thead><tr><th>Type</th><th>Lifecycle</th><th>In other vocabularies</th></tr></thead><tbody>' + inScheme(ot["@id"]).map(function (n) {
+      h += "<h2 id=\"object-types\">" + esc(val(ot["skos:prefLabel"])) + "</h2><p>" + esc(val(ot["dct:description"])) + ' <span class="tx-note">' + esc(val(ot["skos:editorialNote"])) + '</span></p><div class="tx-wrap"><table class="tx-map"><thead><tr><th>Type</th><th>Lifecycle</th><th>In other vocabularies</th></tr></thead><tbody>' + inScheme(ot["@id"]).map(function (n) {
         var life = n["spii:lifecycleModel"] ? esc(label(n["spii:lifecycleModel"]["@id"])) : '<span class="tx-note">' + esc(val(n["skos:scopeNote"])) + "</span>";
-        return "<tr><td><b>" + esc(val(n["skos:prefLabel"])) + "</b><br>" + esc(val(n["skos:definition"])) + "</td><td>" + life + "</td><td>" + esc(val(n["skos:note"]).replace(/^Equivalents: /, "")) + "</td></tr>";
+        return '<tr><td><div class="tx-head">' + (n["spii:iconSvg"] ? '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="width:1.5rem;height:1.5rem">' + n["spii:iconSvg"] + "</svg>" : "") + "<b>" + esc(val(n["skos:prefLabel"])) + "</b></div>" + esc(val(n["skos:definition"])) + "</td><td>" + life + "</td><td>" + esc(val(n["skos:note"]).replace(/^Equivalents: /, "")) + "</td></tr>";
       }).join("") + "</tbody></table></div>";
       // crosswalks
       ["kramer-bosman-workflow", "research-software-lifecycle", "eosc-service-classification"].forEach(function (k) {
