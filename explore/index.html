@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="2a">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research landscape explained</title>
+<meta name="description" content="An interactive explainer of the SPII research landscape: the MaLDReTH lifecycle read for research objects, the SPII additions, research object types, tool categories and crosswalks to other lifecycles. With a guided tour.">
+<link rel="icon" type="image/svg+xml" href="https://surf-ori.github.io/spii-design-system/assets/favicon.svg">
+<link rel="stylesheet" href="https://surf-ori.github.io/spii-design-system/spii.css">
+<script src="https://surf-ori.github.io/spii-design-system/spii-nav.js"></script>
+<style>
+  :root {
+    --bg: #f6f4ec; --surface: #ffffff; --text: #161f18; --muted: #4d5850; --border: #d9d4c3;
+    --land-m: #1f5c43; --land-cycle: #2a7a55; --land-spii: #52247D; --accent: var(--spii-2a-ink, #B04A12);
+    --chip: #ffffff; --dim: .18;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #10140f; --surface: #161c15; --text: #eae7db; --muted: #9fad9f; --border: #2b342a;
+    --land-m: #59b98a; --land-cycle: #9fdcbc; --land-spii: #c4a3ea; --accent: var(--spii-2a-ink, #f2a46b); --chip: #1c231b; --w-on-band: #10140f; } }
+  :root[data-theme="dark"] {
+    --bg: #10140f; --surface: #161c15; --text: #eae7db; --muted: #9fad9f; --border: #2b342a;
+    --land-m: #59b98a; --land-cycle: #9fdcbc; --land-spii: #c4a3ea; --accent: var(--spii-2a-ink, #f2a46b); --chip: #1c231b; --w-on-band: #10140f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans, system-ui, sans-serif); line-height: 1.5; }
+  .x-page { max-width: 88rem; margin: 0 auto; padding: 2rem 16px 4rem; }
+  .x-head { display: grid; gap: .6rem; max-width: 54rem; }
+  .x-head .kicker { font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+  .x-head h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.6rem); line-height: 1.1; }
+  .x-head p { margin: 0; color: var(--muted); font-size: 1.0625rem; }
+  .x-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .4rem; }
+  .x-start { font: 700 1rem/1 var(--font-sans, sans-serif); padding: .8rem 1.3rem; border-radius: 999px; border: 0; background: var(--accent); color: #fff; cursor: pointer; display: inline-flex; gap: .5rem; align-items: center; }
+  :root[data-theme="dark"] .x-start { color: #10140f; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .x-start { color: #10140f; } }
+  .x-hint { color: var(--muted); font-size: .875rem; }
+  .x-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 1fr); gap: 1.25rem; margin-top: 1.5rem; align-items: start; }
+  @media (max-width: 860px) { .x-body { grid-template-columns: 1fr; } }
+  .x-frame { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; }
+  .x-frame svg.canvas { display: block; width: 100%; height: auto; aspect-ratio: 1040 / 960; font-family: var(--font-sans, system-ui, sans-serif); color: var(--text); }
+  .x-filter { display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem .75rem; border-bottom: 1px solid var(--border); align-items: center; font-size: .8125rem; }
+  .x-filter b { color: var(--muted); font-weight: 600; margin-right: .2rem; }
+  .x-filter button { font: 600 .8125rem/1 var(--font-sans, sans-serif); padding: .4rem .65rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; display: inline-flex; gap: .35rem; align-items: center; }
+  .x-filter button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .x-side { position: sticky; top: 4.5rem; display: grid; gap: 1rem; }
+  .x-card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.1rem 1.2rem; }
+  .x-card h2 { margin: .2rem 0 .5rem; font-size: 1.25rem; line-height: 1.25; }
+  .x-card p { margin: .5rem 0; }
+  .x-card details { border-top: 1px solid var(--border); padding: .5rem 0 .2rem; margin-top: .5rem; }
+  .x-card summary { cursor: pointer; font-weight: 600; }
+  .x-card ul { margin: .4rem 0; padding-left: 1.1rem; }
+  .x-card li { margin: .2rem 0; }
+  .x-muted { color: var(--muted); font-size: .875rem; }
+  .x-tag { display: inline-block; font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--border); margin-right: .25rem; }
+  .x-head-row { display: flex; gap: .7rem; align-items: center; }
+  .x-head-row svg { flex: none; }
+  .x-code { font: 600 .75rem var(--font-mono, monospace); color: var(--muted); }
+  /* tour panel */
+  .t-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .t-count { font: 600 .8125rem var(--font-mono, monospace); color: var(--muted); }
+  .t-x, .t-nav button { font: 600 .875rem/1 var(--font-sans, sans-serif); padding: .55rem .8rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .t-nav .t-next { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .t-nav button:disabled { opacity: .4; cursor: default; }
+  .t-title { font-size: 1.35rem !important; }
+  .t-text p { margin: .45rem 0; }
+  .t-notes { margin-top: .75rem; padding: .6rem .75rem; border-left: 3px solid var(--accent); background: var(--bg); font-size: .875rem; }
+  .t-nav { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: 1rem; }
+  .t-dots { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+  .t-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
+  .t-dots i.past { background: var(--muted); } .t-dots i.on { background: var(--accent); }
+  /* the wheel */
+  .w-band { fill-opacity: .9; transition: fill-opacity .5s, opacity .5s; }
+  .w-slice[data-kind="cycle"] .w-band { fill-opacity: .72; }
+  .w-slice { cursor: pointer; outline: none; transition: opacity .5s; }
+  .w-slice:focus-visible .w-band, .w-slice.is-selected .w-band { stroke: var(--text); stroke-width: 4; }
+  .w-slice:hover .w-band { fill-opacity: 1; }
+  .w-label { font-size: 15px; font-weight: 700; transition: opacity .5s; }
+  .w-code { font: 600 11px var(--font-mono, monospace); transition: opacity .5s; }
+  .w-slice > svg { transition: opacity .5s; }
+  .w-hub { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+  .w-hub-title { font-size: 19px; font-weight: 700; fill: var(--text); transition: opacity .5s; }
+  .w-object circle { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+  .w-object { color: var(--text); cursor: pointer; }
+  .w-object.on circle { fill: var(--text); } .w-object.on { color: var(--bg); }
+  .w-sub rect { fill: var(--chip); stroke: currentColor; stroke-width: 1.5; } .w-sub { color: var(--land-spii); }
+  .w-sub text { font-size: 12px; font-weight: 700; fill: currentColor; }
+  .w-persp .p-rf { fill: var(--land-m); opacity: .55; } .w-persp .p-en { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .w-chip circle { fill: var(--chip); stroke: var(--accent); stroke-width: 2.5; } .w-chip text { font-size: 13px; font-weight: 800; fill: var(--text); }
+  .w-chip.weak circle { stroke-dasharray: 3 3; stroke-width: 1.8; } .w-chip.weak text { font-weight: 600; fill: var(--muted); }
+  .w-legend { margin: .4rem 0; padding-left: 1.6rem; font-size: .9rem; } .w-legend li { margin: .2rem 0; } .w-rel { color: var(--muted); font-size: .8125rem; }
+  .w-code { fill: var(--w-on-band, #fff) !important; opacity: .85; }
+  /* progressive disclosure: what the canvas shows (data-reveal on the svg) */
+  svg.canvas .w-slice .w-label, svg.canvas .w-slice .w-code, svg.canvas .w-slice > svg { opacity: 0; }
+  svg.canvas .w-slice .w-band { fill-opacity: .07; }
+  svg.canvas[data-reveal~="m"] .w-slice:not([data-kind="spii"]) .w-label, svg.canvas[data-reveal~="m"] .w-slice:not([data-kind="spii"]) .w-code, svg.canvas[data-reveal~="m"] .w-slice:not([data-kind="spii"]) > svg { opacity: 1; }
+  svg.canvas[data-reveal~="m"] .w-slice:not([data-kind="spii"]) .w-band { fill-opacity: .9; }
+  svg.canvas[data-reveal~="m"] .w-slice[data-kind="cycle"] .w-band { fill-opacity: .72; }
+  svg.canvas[data-reveal~="spii"] .w-slice[data-kind="spii"] .w-label, svg.canvas[data-reveal~="spii"] .w-slice[data-kind="spii"] .w-code, svg.canvas[data-reveal~="spii"] .w-slice[data-kind="spii"] > svg { opacity: 1; }
+  svg.canvas[data-reveal~="spii"] .w-slice[data-kind="spii"] .w-band { fill-opacity: .9; }
+  svg.canvas .w-objects, svg.canvas .w-subs, svg.canvas .w-persp { opacity: 0; transition: opacity .5s; pointer-events: none; }
+  svg.canvas[data-reveal~="objects"] .w-objects, svg.canvas[data-reveal~="subs"] .w-subs, svg.canvas[data-reveal~="persp"] .w-persp { opacity: 1; pointer-events: auto; }
+  svg.canvas[data-reveal~="objects"] .w-hub-title { opacity: 0; }
+  svg.canvas .w-slice.is-dim { opacity: var(--dim); }
+  .w-sub.is-dim { opacity: var(--dim); }
+  .x-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: .6rem .75rem; border-top: 1px solid var(--border); font-size: .8125rem; color: var(--muted); }
+  .x-legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .35rem; vertical-align: -.1rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .x-foot { margin-top: 2rem; color: var(--muted); font-size: .875rem; max-width: 60rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="x-page">
+  <header class="x-head">
+    <p class="kicker">SPII 2A · Landscape of Open Science infrastructures · explainer</p>
+    <h1>The research landscape, one layer at a time</h1>
+    <p>A wheel of research activities on which SPII maps Open Science infrastructures. It starts from the MaLDReTH lifecycle, reads it for all research objects, and adds what MaLDReTH does not cover. Take the tour, or click any part of the wheel.</p>
+    <div class="x-actions">
+      <button type="button" class="x-start" id="x-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Start the tour</button>
+      <span class="x-hint">Arrow keys, space or a presenter clicker move through the steps; N shows the speaker notes; Esc ends the tour.</span>
+    </div>
+  </header>
+  <div class="x-body">
+    <div class="x-frame">
+      <div class="x-filter" id="x-filter" aria-label="Show a lifecycle on the wheel"><b>Show on the wheel:</b></div>
+      <svg class="canvas" id="canvas" viewBox="-520 -480 1040 960" role="img" aria-labelledby="canvas-title"><title id="canvas-title">The SPII research landscape as a wheel of research activities</title><g id="wheel"></g></svg>
+      <div class="x-legend"><span><i style="background:var(--land-m)"></i>MaLDReTH stage</span><span><i style="background:var(--land-cycle)"></i>Repeating cycle</span><span><i style="background:var(--land-spii)"></i>Beyond MaLDReTH (SPII)</span></div>
+    </div>
+    <aside class="x-side">
+      <div class="x-card" id="t-panel" hidden aria-live="polite"></div>
+      <div class="x-card" id="x-detail"><p class="x-muted">Loading the taxonomy…</p></div>
+    </aside>
+  </div>
+  <p id="t-live" class="sr-only" aria-live="polite"></p>
+  <p class="x-foot">Data: the <a href="../taxonomy/">SPII research landscape taxonomy</a> (draft, <a href="../taxonomy/research-landscape.jsonld">SKOS JSON-LD</a>), read live by this page. Icons of the research object types: <a href="https://surf-ori.github.io/spii-design-system/">SPII design system</a>. A draft for discussion in the SPII working group; the crosswalk mappings are SPII drafts. Feedback: the button at the bottom right.</p>
+</main>
+<script src="wheel.js"></script>
+<script src="tour.js"></script>
+<script>
+(function () {
+  "use strict";
+  var esc = SPIIWheel.esc, svg = document.getElementById("canvas"), wheel = document.getElementById("wheel");
+  var detail = document.getElementById("x-detail"), panel = document.getElementById("t-panel"), filter = document.getElementById("x-filter");
+  var OPTS = { cx: 0, cy: 0, r0: 150, r1: 360 }, HOME = [-520, -480, 1040, 960];
+  var M, G, mode = { reveal: "m spii objects subs persp", chips: null, object: null, selected: null };
+
+  function iconSvg(svgInner, size, colour) { return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 20 20" fill="none" stroke="' + (colour || "currentColor") + '" stroke-width="1.6" aria-hidden="true">' + svgInner + "</svg>"; }
+  function first(s) { var m = String(s).match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : s; }
+  var KIND = { m: ["MaLDReTH stage", "var(--land-m)"], cycle: ["MaLDReTH stage · repeating cycle", "var(--land-cycle)"], spii: ["Beyond MaLDReTH (SPII)", "var(--land-spii)"] };
+  var CW_FOR = { publication: "kramer-bosman-workflow", software: "research-software-lifecycle" };
+
+  function apply() {
+    svg.setAttribute("data-reveal", mode.reveal);
+    var chips = wheel.querySelector(".w-chips");
+    chips.innerHTML = mode.chips && M.crosswalks[mode.chips] ? SPIIWheel.chips(M, M.crosswalks[mode.chips], OPTS) : "";
+    var focus = mode.focus || (mode.chips && M.crosswalks[mode.chips] ? M.crosswalks[mode.chips].items.reduce(function (a, it) { return a.concat(it.strong, it.weak); }, []) : null);
+    wheel.querySelectorAll(".w-slice").forEach(function (g) { g.classList.toggle("is-dim", !!focus && focus.indexOf(g.dataset.id) < 0); g.classList.toggle("is-selected", g.dataset.id === mode.selected); });
+    wheel.querySelectorAll(".w-sub").forEach(function (g) { g.classList.toggle("is-dim", !!focus && focus.indexOf(g.dataset.parent) < 0); });
+    wheel.querySelectorAll(".w-object").forEach(function (g) { g.classList.toggle("on", g.dataset.object === mode.object); });
+    filter.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.cw === (mode.chips || "") )); });
+  }
+
+  // ---------- details, progressive: the short definition first, more on request ----------
+  function showSlice(id) {
+    var s = M.slices.filter(function (x) { return x.id === id; })[0]; if (!s) return;
+    mode.selected = id; apply();
+    var k = KIND[s.kind], incoming = [];
+    Object.keys(M.crosswalks).forEach(function (cid) {
+      var cw = M.crosswalks[cid], hits = cw.items.filter(function (it) { return it.strong.indexOf(id) >= 0 || it.weak.indexOf(id) >= 0; });
+      if (hits.length) incoming.push("<li><b>" + esc(cw.label) + ":</b> " + hits.map(function (it) { return esc(it.label) + (it.strong.indexOf(id) >= 0 ? "" : " <span class=\"x-muted\">(related)</span>"); }).join(", ") + "</li>");
+    });
+    var h = '<div class="x-head-row">' + iconSvg(s.icon, 36, k[1]) + '<div><span class="x-code">' + esc(s.notation) + '</span><h2 style="margin:0">' + esc(s.label) + "</h2></div></div>";
+    h += '<p><span class="x-tag" style="border-color:' + k[1] + ';color:' + k[1] + '">' + k[0] + "</span>" + s.audience.map(function (a) { return '<span class="x-tag">' + esc(M.perspectives[a] || a) + "</span>"; }).join("") + "</p>";
+    h += "<p>" + esc(first(s.def)) + "</p>";
+    if (s.def !== first(s.def) || s.original) h += "<details><summary>Full definition</summary><p>" + esc(s.def) + "</p>" + (s.original ? '<p class="x-muted"><b>MaLDReTH (verbatim):</b> ' + esc(s.original) + "</p>" : "") + (s.scope ? '<p class="x-muted">' + esc(s.scope) + "</p>" : "") + "</details>";
+    if (s.subs.length) h += "<details open><summary>Includes " + s.subs.length + " SPII " + (s.subs.length > 1 ? "activities" : "activity") + "</summary><ul>" + s.subs.map(function (u) { return "<li><b>" + esc(u.label) + "</b>: " + esc(first(u.def)) + "</li>"; }).join("") + "</ul></details>";
+    if (s.cats.length) h += "<details><summary>" + s.cats.length + " tool categories (PRISM)</summary><ul>" + s.cats.map(function (c) { return "<li><b>" + esc(c.label) + '</b><br><span class="x-muted">e.g. ' + esc(c.examples.join(", ")) + "</span></li>"; }).join("") + "</ul></details>";
+    if (incoming.length) h += "<details><summary>In other lifecycles and EOSC</summary><ul>" + incoming.join("") + "</ul></details>";
+    detail.innerHTML = h;
+  }
+  function showObject(oid) {
+    var o = M.objects.filter(function (x) { return x.id === oid; })[0]; if (!o) return;
+    mode.object = oid; mode.selected = null; mode.chips = CW_FOR[oid] || null; apply();
+    var cw = mode.chips ? M.crosswalks[mode.chips] : null;
+    var ic = window.SPII && SPII.researchObject && SPII.researchObject(oid) ? SPII.researchObject(oid).svg : o.icon;
+    var h = '<div class="x-head-row">' + iconSvg(ic, 36) + '<div><span class="x-code">Research object type</span><h2 style="margin:0">' + esc(o.label) + "</h2></div></div>";
+    h += "<p>" + esc(o.def) + "</p>";
+    h += cw ? "<p>Its lifecycle on the wheel: <b>" + esc(cw.label) + "</b>. The numbers show where each phase lands (dashed: related).</p>" + SPIIWheel.legend(M, cw) : (o.lifecycle === "maldreth-lifecycle" ? "<p>Its lifecycle is MaLDReTH itself: the green stages of the wheel.</p>" : '<p class="x-muted">No lifecycle of its own chosen yet: the MaLDReTH stages apply.</p>');
+    h += '<details><summary>In other vocabularies</summary><p class="x-muted">' + esc(o.note.replace(/^Equivalents: /, "")) + "</p></details>";
+    if (M.objectScheme) h += '<details><summary>Why research objects?</summary><p class="x-muted">' + esc(M.objectScheme.description) + " " + esc(M.objectScheme.note) + "</p></details>";
+    detail.innerHTML = h;
+  }
+  function showCrosswalk(cid) {
+    mode.chips = cid || null; mode.object = null; mode.selected = null; apply();
+    if (!cid) { intro(); return; }
+    var cw = M.crosswalks[cid];
+    detail.innerHTML = "<h2>" + esc(cw.label) + "</h2><p>" + esc(first(cw.description)) + "</p><details><summary>More about this crosswalk</summary><p>" + esc(cw.description) + '</p><p class="x-muted">' + esc(cw.note) + "</p></details><p class=\"x-muted\">The numbers on the wheel:</p>" + SPIIWheel.legend(M, cw);
+  }
+  function intro() {
+    detail.innerHTML = "<h2>Explore the wheel</h2><p>Click an activity for its definition, a research object type in the centre for its lifecycle, or a button above the wheel to lay another lifecycle over it.</p><p class=\"x-muted\">" + M.slices.length + " activities: " + M.groups[0].items.length + " MaLDReTH stages and " + M.groups[1].items.length + " SPII additions. Taxonomy version " + esc(M.version) + ".</p>";
+  }
+
+  // ---------- the tour ----------
+  function steps() {
+    var plan = M.slices.filter(function (s) { return s.id === "plan"; })[0];
+    var zoom = function (ids, pad) { var pts = []; ids.forEach(function (id) { [OPTS.r0 - 30, OPTS.r1 + 80].forEach(function (r) { pts.push(G.point(id, r)); }); }); var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; }); pad = pad || 60; var x0 = Math.min.apply(0, xs) - pad, x1 = Math.max.apply(0, xs) + pad, y0 = Math.min.apply(0, ys) - pad, y1 = Math.max.apply(0, ys) + pad; var w = Math.max(x1 - x0, y1 - y0) * 1.04; return [(x0 + x1) / 2 - w / 2 * 1.083, (y0 + y1) / 2 - w / 2, w * 1.083, w]; };
+    return [
+      { title: "A wheel of research activities", reveal: "", cam: HOME,
+        text: "<p>SPII maps Open Science infrastructures on a <b>research landscape</b>: the activities researchers and their support staff do, from the first idea to reuse.</p><p>Each slice of this wheel is one activity. We fill it in layer by layer.</p>",
+        say: "This is the research landscape of SPII. Each slice is a research activity. Infrastructures, tools and services are placed on the activities they support. Let me fill in the wheel, one layer at a time." },
+      { title: "Twelve MaLDReTH stages", reveal: "m", cam: HOME,
+        text: "<p>The base is the <b>MaLDReTH</b> research data lifecycle of the Research Data Alliance (2024): twelve stages, from <i>Conceptualise</i> to <i>Transform</i>, and round again.</p><p>We stay as close to MaLDReTH as we can.</p>",
+        say: "The base is MaLDReTH, the research data lifecycle of the Research Data Alliance. Twelve stages, from conceptualise and plan to transform. After transform, the cycle starts again. Our rule is: stay as close to MaLDReTH as possible." },
+      { title: "A repeating cycle", reveal: "m", focus: M.cycle, cam: zoom(M.cycle, 120),
+        text: "<p><b>" + M.cycle.map(function (id) { return esc(M.byId[id].label); }).join(", ") + "</b> may repeat, in a lighter green: researchers often go round this inner loop several times.</p>",
+        say: "Collect, process, analyse and store may repeat. MaLDReTH calls this a repeating cycle, so we show it in a lighter green." },
+      { title: "Not only data: research objects", reveal: "m objects", cam: [-340, -314, 680, 628],
+        text: "<p>MaLDReTH speaks of research <i>data</i>. SPII reads the same stages for all <b>research objects</b>, the term of GORC and EOSC.</p><p>In the centre: " + M.objects.map(function (o) { return esc(o.label.toLowerCase()); }).join(", ") + ". Whoever maps a tool first says which of these it serves.</p>",
+        say: "MaLDReTH is about research data. We read the same stages for all research objects: publications, data, software, semantic objects, collections and projects. That is the word GORC and EOSC use. So the first question for any tool is: which research objects is it for?" },
+      { title: "Beyond MaLDReTH", reveal: "m objects spii", focus: M.groups[1].items, cam: HOME,
+        text: "<p>Some activities do not fit a MaLDReTH stage. They stay separate, in purple: " + M.groups[1].items.map(function (id) { return "<b>" + esc(M.byId[id].label) + "</b>"; }).join(", ") + ".</p><p><i>Maintain</i> comes from the research software lifecycle.</p>",
+        say: "Four activities do not fit a MaLDReTH stage, so they stay separate. Discover. Communicate, which includes engagement, outreach and valorisation. Evaluate and monitor, which includes assessment. And maintain, from the research software lifecycle." },
+      { title: "Folded into MaLDReTH", reveal: "m objects spii subs", focus: ["plan", "publish", "preserve"], cam: HOME,
+        text: "<p>Other SPII activities fit inside a stage after all, and are now part of it: <b>Report</b> and <b>Review</b> in Publish, <b>Manage &amp; Organise</b> in Plan, <b>Curate</b> in Preserve.</p><p>So the publish–review–curate pattern stays recognisable.</p>",
+        say: "Other SPII activities turned out to fit inside a MaLDReTH stage. Report and review are part of publish. Manage and organise is part of plan. Curate is part of preserve. That keeps the publish, review, curate pattern visible." },
+      { title: "Who uses the service?", reveal: "m objects spii subs persp", cam: HOME,
+        text: "<p>The inner ring shows the <b>GORC</b> perspective: solid for services researchers use themselves (researcher-facing), dashed for services that work behind the scenes (enabling).</p>",
+        say: "The inner ring shows who uses a service, following GORC. Solid: researcher-facing, used by researchers themselves. Dashed: enabling, behind the scenes, run by support staff and infrastructure providers." },
+      { title: "Tools on every stage", reveal: "m objects spii subs persp", focus: ["plan"], cam: [-120, -500, 620, 572], open: "plan",
+        text: "<p>Each MaLDReTH stage has <b>tool categories</b> from PRISM, the MaLDReTH II platform, with example tools.</p><p>For Plan: " + plan.cats.map(function (c) { return esc(c.label) + " (e.g. " + esc(c.examples.slice(0, 2).join(", ")) + ")"; }).join("; ") + ".</p>",
+        say: "Every MaLDReTH stage comes with tool categories from PRISM, with example tools. For plan, for example: data management planning, with DMP Tool, DMP Online and RDMO." },
+      { title: "Publications have their own lifecycle", reveal: "m objects spii", chips: "kramer-bosman-workflow", object: "publication", cam: HOME,
+        text: "<p>For <b>publications</b>, the research workflow of <b>Kramer &amp; Bosman</b> (101 Innovations): " + M.crosswalks["kramer-bosman-workflow"].items.map(function (i) { return esc(i.label); }).join(", ") + ".</p><p>The numbers show where each phase lands on the wheel; the list is next to it.</p>",
+        say: "Publications have their own lifecycle: the research workflow of Kramer and Bosman. Discovery, analysis, writing, publication, outreach and assessment. Each phase lands on a slice of the wheel." },
+      { title: "And so does software", reveal: "m objects spii", chips: "research-software-lifecycle", object: "software", cam: HOME,
+        text: "<p>For <b>software</b>, the research software lifecycle of <b>RSQKit</b> (EOSC Task Force). Its <i>maintenance</i> stage is why <b>Maintain</b> is on the wheel.</p><p>Dashed numbers are related, not equal. <i>Development</i> has no good place yet: an open question.</p>",
+        say: "Software too has a lifecycle, from RSQKit. Its maintenance stage is why maintain is on the wheel. Software development itself has no good place yet. That is an open question for the working group." },
+      { title: "Services in EOSC", reveal: "m objects spii", chips: "eosc-service-classification", cam: HOME,
+        text: "<p>EOSC service catalogues classify services in <b>" + M.crosswalks["eosc-service-classification"].items.length + " classes</b>. With this crosswalk, a service described for EOSC can be placed on the wheel.</p>",
+        say: "EOSC classifies services in fourteen classes. With this crosswalk, any service described for an EOSC catalogue can be placed on our wheel." },
+      { title: "Your turn", reveal: "m spii objects subs persp", cam: HOME,
+        text: "<p>Click any activity, research object type or lifecycle to explore. Everything here is a draft for discussion: tell us what is missing with the <b>Feedback</b> button.</p><p><a href=\"../taxonomy/\">Read the taxonomy</a> · <a href=\"https://surf-ori.github.io/spii-3a-capabilities-interoperability/explore/\">How tools connect on this wheel (3A)</a></p>",
+        say: "Now it is your turn. Click around. Everything is a draft, so please tell us what is missing." }
+    ];
+  }
+
+  SPIIWheel.load("../taxonomy/research-landscape.jsonld").then(function (model) {
+    M = model; G = SPIIWheel.geometry(M, OPTS);
+    wheel.innerHTML = SPIIWheel.draw(M, OPTS);
+    filter.insertAdjacentHTML("beforeend", '<button type="button" data-cw="">MaLDReTH only</button>' + Object.keys(M.crosswalks).map(function (k) { return '<button type="button" data-cw="' + k + '">' + esc(M.crosswalks[k].label) + "</button>"; }).join(""));
+    filter.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; showCrosswalk(b.dataset.cw); });
+    var pick = function (e) { var o = e.target.closest(".w-object"), s = e.target.closest(".w-slice"); if (o) showObject(o.dataset.object); else if (s) showSlice(s.dataset.id); };
+    wheel.addEventListener("click", pick);
+    wheel.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); } });
+    apply(); intro();
+    var tour = SPIITour.create({ svg: svg, panel: panel, steps: steps(), home: HOME,
+      onStep: function (st) { mode = { reveal: st.reveal, chips: st.chips || null, object: st.object || null, focus: st.focus || null, selected: null }; apply(); if (st.open) showSlice(st.open); else if (st.chips) detail.innerHTML = "<h2>" + esc(M.crosswalks[st.chips].label) + "</h2>" + SPIIWheel.legend(M, M.crosswalks[st.chips]); else detail.innerHTML = '<p class="x-muted">Click the wheel at any time to look closer.</p>'; },
+      onStop: function () { mode = { reveal: "m spii objects subs persp", chips: null, object: null, selected: null }; apply(); intro(); } });
+    document.getElementById("x-start").addEventListener("click", function () { tour.start(); panel.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    if (/[?&]tour=1/.test(location.search)) tour.start();
+  }).catch(function (err) { detail.innerHTML = '<p>Could not load the taxonomy (' + esc(err.message) + '). <a href="../taxonomy/">Open the taxonomy page</a>.</p>'; });
+})();
+</script>
+</body>
+</html>
