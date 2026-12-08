@@ -3,7 +3,10 @@
    Shared by the 2A landscape explainer and the 3A guidelines explainer:
      SPIIWheel.load(url)                -> Promise of a model
      SPIIWheel.draw(model, opts)        -> SVG markup (a <g>) of the wheel
-     SPIIWheel.geometry(model, opts)    -> { angle(id), point(id, r), polar(frac, r), slice(id) }
+     SPIIWheel.geometry(model, opts)    -> { angle(id), point(id, r), polar(frac, r), arc(i, r0, r1) }
+     SPIIWheel.shells(model, ids, opts) -> SVG markup of other lifecycles laid over the stages as outer arcs
+   The wheel: the MaLDReTH stages plus Assessment; a ring for before, during and after research; the hub with the
+   research object types. Tool classes per stage come from three vocabularies (PRISM, SPII activities, EOSC).
    Colours come from CSS custom properties on the page: --land-m, --land-cycle, --land-spii.
    No dependencies. */
 (function () {
@@ -36,12 +39,18 @@
     });
     var order = m.concat(beyond);
     var up = function (id, d) { d = d || 0; if (order.indexOf(id) >= 0) return [id]; var c = concepts[id]; if (!c || d > 4) return []; return (c.replacedBy.length ? c.replacedBy : c.broader).reduce(function (a, x) { return a.concat(up(x, d + 1)); }, []); };
+    // tool classes: PRISM categories (skos:narrower) and the SPII activities and EOSC service classes (skos:narrowMatch)
+    var VOCAB = { "spii-activities": "SPII research activities", "eosc-service-classification": "EOSC service classification" };
+    var tc = function (n) { return n ? { id: short(n["@id"]), uri: n["@id"], label: val(n["skos:prefLabel"]), def: val(n["skos:definition"]) || val(n["skos:note"]) || "", examples: arr(n["skos:example"]).map(val), icon: n["spii:iconSvg"] || "" } : null; };
     var slices = order.map(function (id) {
-      var c = concepts[id];
-      return Object.assign({}, c, { kind: cycle.indexOf(id) >= 0 ? "cycle" : m.indexOf(id) >= 0 ? "m" : "spii",
-        subs: c.narrower.map(function (x) { return concepts[x]; }).filter(function (k) { return k && k.role === "sub-activity"; }),
-        cats: c.narrower.map(function (x) { return concepts[x]; }).filter(function (k) { return k && k.role === "prism"; }) });
+      var c = concepts[id], node = byId[base + "#" + id], nm = arr(node["skos:narrowMatch"]).map(function (x) { return byId[x["@id"]]; }).filter(Boolean);
+      var classes = [{ vocab: "prism", label: "PRISM tool categories (MaLDReTH II)", items: c.narrower.map(function (x) { return concepts[x]; }).filter(function (k) { return k && k.role === "prism"; }).map(function (k) { return { id: k.id, label: k.label, def: k.def, examples: k.examples }; }) }];
+      Object.keys(VOCAB).forEach(function (v) { classes.push({ vocab: v, label: VOCAB[v], items: nm.filter(function (n) { return n["@id"].indexOf(base + "/" + v + "#") === 0; }).map(tc) }); });
+      return Object.assign({}, c, { kind: cycle.indexOf(id) >= 0 ? "cycle" : m.indexOf(id) >= 0 ? "m" : "spii", classes: classes,
+        subs: [], cats: classes[0].items });
     });
+    var phaseCol = byId[base + "/research-phases"];
+    var phases = phaseCol ? phaseCol["skos:memberList"]["@list"].map(function (x) { var c = byId[x["@id"]]; return { id: x["@id"].split("/").pop(), label: val(c["skos:prefLabel"]), items: c["skos:memberList"]["@list"].map(function (y) { return short(y["@id"]); }) }; }) : [];
     // research object types
     var otId = base + "/research-object-type", ot = byId[otId];
     var objects = g.filter(function (n) { return (n["skos:inScheme"] || {})["@id"] === otId; }).map(function (n) {
@@ -63,6 +72,7 @@
           var main = rel.exactMatch.concat(rel.closeMatch, rel.broadMatch, rel.narrowMatch);
           return { id: short(n["@id"]), label: val(n["skos:prefLabel"]), def: val(n["skos:definition"]) || "", note: val(n["skos:note"]) || "",
             scope: val(n["skos:scopeNote"]) || "", examples: arr(n["skos:example"]).map(val), group: n["spii:lifecycleCycle"] || "", rel: rel,
+            quality: n["spii:matchQuality"] || "", why: val(n["spii:matchNote"]) || "", shell: n["spii:shellLabel"] || "",
             // the slices it lands on: main matches strongly, related ones weakly (narrower activities fold into their stage)
             strong: uniq(main.reduce(function (a, x) { return a.concat(up(x)); }, [])),
             weak: uniq(rel.relatedMatch.reduce(function (a, x) { return a.concat(up(x)); }, [])) };
@@ -71,7 +81,7 @@
     var persp = {};
     g.filter(function (n) { return /\/gorc-perspective#/.test(n["@id"]); }).forEach(function (n) { persp[short(n["@id"])] = val(n["skos:prefLabel"]); });
     return { base: base, version: scheme["owl:versionInfo"], groups: [{ id: "m", label: colLabel("maldreth-lifecycle"), items: m }, { id: "spii", label: colLabel("beyond-the-data-lifecycle"), items: beyond }],
-      cycle: cycle, slices: slices, byId: concepts, objects: objects, objectScheme: ot ? { label: val(ot["skos:prefLabel"]), description: val(ot["dct:description"]), note: val(ot["skos:editorialNote"]) } : null,
+      cycle: cycle, phases: phases, phasesNote: phaseCol ? val(phaseCol["skos:scopeNote"]) : "", slices: slices, byId: concepts, objects: objects, objectScheme: ot ? { label: val(ot["skos:prefLabel"]), description: val(ot["dct:description"]), note: val(ot["skos:editorialNote"]) } : null,
       crosswalks: crosswalks, perspectives: persp, up: up };
   }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
@@ -115,7 +125,7 @@
     s += '<g class="w-slices">';
     model.slices.forEach(function (sl, i) {
       var c = COLOUR[sl.kind], mid = (i + 0.5) / G.n;
-      var lp = G.polar(mid, o.r1 + 40);
+      var lp = G.polar(mid, o.r1 + (o.phases === false ? 40 : 62));
       var words = sl.label.split(" & ");
       s += '<g class="w-slice" data-id="' + sl.id + '" data-kind="' + sl.kind + '" tabindex="0" role="button" aria-label="' + esc(sl.label) + '">';
       s += '<path class="w-band" d="' + G.arc(i, o.r0, o.r1) + '" fill="' + c + '"/>';
@@ -136,15 +146,17 @@
       if (en) s += '<path d="' + G.arc(i, o.r0 - 22, o.r0 - 14) + '" class="p-en"/>';
     });
     s += "</g>";
-    // SPII activities folded into a stage
-    s += '<g class="w-subs">';
-    model.slices.forEach(function (sl) {
-      sl.subs.forEach(function (sub, k) {
-        var p = G.point(sl.id, o.r0 + 46 + k * 34);
-        s += '<g class="w-sub" data-parent="' + sl.id + '"><rect x="' + (p[0] - 54).toFixed(1) + '" y="' + (p[1] - 13).toFixed(1) + '" width="108" height="26" rx="13"/><text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 5).toFixed(1) + '" text-anchor="middle">' + esc(sub.label) + "</text></g>";
+    // before, during and after research: a ring just outside the stages, with its label along the arc
+    if (o.phases !== false && model.phases.length) {
+      s += '<g class="w-phases">';
+      model.phases.forEach(function (ph, k) {
+        var i0 = G.index(ph.items[0]), i1 = G.index(ph.items[ph.items.length - 1]);
+        if (i0 == null || i1 == null) return;
+        s += '<path class="w-phase" data-phase="' + ph.id + '" d="' + band(G, i0, i1 + 1, o.r1 + 6, o.r1 + 28) + '"/>';
+        s += arcText(G, "w-ph-" + (o.idp || "") + k, i0 / G.n, (i1 + 1) / G.n, o.r1 + 17, ph.label, "w-phase-label");
       });
-    });
-    s += "</g>";
+      s += "</g>";
+    }
     // the hub with the research object types
     s += '<g class="w-centre"><circle cx="' + o.cx + '" cy="' + o.cy + '" r="' + (o.r0 - 26) + '" class="w-hub"/>';
     s += '<text class="w-hub-title" x="' + o.cx + '" y="' + (o.cy - 4) + '" text-anchor="middle">Research</text><text class="w-hub-title" x="' + o.cx + '" y="' + (o.cy + 20) + '" text-anchor="middle">objects</text>';
@@ -157,6 +169,52 @@
     s += "</g></g>";
     s += '<g class="w-chips"></g></g>';
     return s;
+  }
+
+  // a band from fraction f0 to f1 between radii r0 and r1 (slice indexes i0..i1)
+  function band(G, i0, i1, r0, r1) {
+    var a0 = i0 / G.n + 0.002, a1 = i1 / G.n - 0.002, large = a1 - a0 > 0.5 ? 1 : 0, p = [G.polar(a0, r1), G.polar(a1, r1), G.polar(a1, r0), G.polar(a0, r0)];
+    return "M" + f(p[0]) + "A" + r1 + "," + r1 + " 0 " + large + " 1 " + f(p[1]) + "L" + f(p[2]) + "A" + r0 + "," + r0 + " 0 " + large + " 0 " + f(p[3]) + "Z";
+  }
+  // text along an arc (readable: flipped on the lower half of the wheel)
+  function arcText(G, id, f0, f1, r, text, cls) {
+    var mid = (f0 + f1) / 2 % 1, lower = mid > 0.25 && mid < 0.75, a = G.polar(f0 + 0.003, r), b = G.polar(f1 - 0.003, r), large = f1 - f0 > 0.5 ? 1 : 0;
+    var d = lower ? "M" + f(b) + "A" + r + "," + r + " 0 " + large + " 0 " + f(a) : "M" + f(a) + "A" + r + "," + r + " 0 " + large + " 1 " + f(b);
+    return '<path id="' + id + '" d="' + d + '" fill="none" stroke="none"/><text class="' + cls + '" dy="' + (lower ? "0.75em" : "-0.2em") + '"><textPath href="#' + id + '" startOffset="50%" text-anchor="middle">' + esc(text) + "</textPath></text>";
+  }
+  /* Other lifecycles as shells round the wheel, after the SPII landscape model of Maurits van der Graaf:
+     each phase is an arc over the stage(s) it maps to (exact, close or broad matches), labelled along the arc.
+     Phases with the same shell label (spii:shellLabel) share one arc. ids: crosswalk ids, innermost first. */
+  function shells(model, ids, opts) {
+    var G = geometry(model, opts), o = G.o, s = '<g class="w-shells">', r = o.r1 + (opts.phases === false ? 84 : 104);
+    ids.forEach(function (cid, ci) {
+      var cw = model.crosswalks[cid]; if (!cw) return;
+      // group items into arcs: contiguous runs of stages; items with the same shell label share an arc
+      var arcs = [];
+      cw.items.forEach(function (it) {
+        var idx = it.strong.map(function (x) { return G.index(x); }).filter(function (x) { return x != null; }).sort(function (a, b) { return a - b; });
+        var runs = []; idx.forEach(function (x) { var last = runs[runs.length - 1]; if (last && x === last[1] + 1) last[1] = x; else runs.push([x, x]); });
+        runs.forEach(function (rn) {
+          var key = (it.shell || it.id) + "@" + rn[0] + "-" + rn[1], ex = arcs.filter(function (a) { return a.key === key; })[0];
+          if (ex) ex.items.push(it); else arcs.push({ key: key, i0: rn[0], i1: rn[1], label: it.shell || it.label, items: [it] });
+        });
+      });
+      // lanes: an arc goes in the first lane where it does not overlap another
+      var lanes = [];
+      arcs.sort(function (a, b) { return a.i0 - b.i0 || (b.i1 - b.i0) - (a.i1 - a.i0); }).forEach(function (a) {
+        var l = 0; while (lanes[l] && lanes[l].some(function (b) { return !(a.i1 < b.i0 || a.i0 > b.i1); })) l++;
+        (lanes[l] = lanes[l] || []).push(a); a.lane = l;
+      });
+      s += '<g class="w-shell" data-cw="' + cid + '">';
+      arcs.forEach(function (a, k) {
+        var r0 = r + a.lane * 30, r1 = r0 + 26, q = a.items.map(function (it) { return it.quality; }).filter(Boolean)[0] || "";
+        s += '<g class="w-shell-arc" data-cw="' + cid + '" data-items="' + a.items.map(function (it) { return it.id; }).join(" ") + '" data-quality="' + esc(q.toLowerCase()) + '" tabindex="0" role="button" aria-label="' + esc(a.label + " (" + cw.label + ")") + '"><path d="' + band(G, a.i0, a.i1 + 1, r0, r1) + '"/>' +
+          arcText(G, "w-sh-" + (o.idp || "") + cid + "-" + k, a.i0 / G.n, (a.i1 + 1) / G.n, (r0 + r1) / 2, a.label, "w-shell-label") + "<title>" + esc(a.items.map(function (it) { return it.label + (it.quality ? " (" + it.quality + ")" : ""); }).join(", ")) + "</title></g>";
+      });
+      s += "</g>";
+      r += (lanes.length || 1) * 30 + 10;
+    });
+    return s + "</g>";
   }
 
   /* Badges on the wheel for one crosswalk: each item of the other model gets a number (its position in that
@@ -183,9 +241,9 @@
   function legend(model, cw) {
     return '<ol class="w-legend">' + cw.items.map(function (it) {
       var on = it.strong.map(function (x) { return model.byId[x].label; }), rel = it.weak.filter(function (x) { return it.strong.indexOf(x) < 0; }).map(function (x) { return model.byId[x].label; });
-      return "<li><b>" + esc(it.label) + "</b> → " + (on.length ? esc(on.join(", ")) : "") + (rel.length ? ' <span class="w-rel">' + (on.length ? "related: " : "related to ") + esc(rel.join(", ")) + "</span>" : "") + (!on.length && !rel.length ? '<span class="w-rel">no place on the wheel</span>' : "") + "</li>";
+      return "<li><b>" + esc(it.label) + "</b> → " + (on.length ? esc(on.join(", ")) : "") + (it.quality ? ' <span class="w-q">' + esc(it.quality) + "</span>" : "") + (rel.length ? ' <span class="w-rel">' + (on.length ? "related: " : "related to ") + esc(rel.join(", ")) + "</span>" : "") + (!on.length && !rel.length ? '<span class="w-rel">no place on the wheel</span>' : "") + "</li>";
     }).join("") + "</ol>";
   }
 
-  window.SPIIWheel = { TAX: TAX, load: load, parse: parse, draw: draw, chips: chips, legend: legend, geometry: geometry, esc: esc };
+  window.SPIIWheel = { TAX: TAX, load: load, parse: parse, draw: draw, shells: shells, chips: chips, legend: legend, geometry: geometry, esc: esc };
 })();
