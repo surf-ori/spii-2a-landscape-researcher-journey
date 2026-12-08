@@ -6,7 +6,7 @@
      SPIIWheel.geometry(model, opts)    -> { angle(id), point(id, r), polar(frac, r), arc(i, r0, r1) }
      SPIIWheel.shells(model, ids, opts) -> SVG markup of other lifecycles laid over the stages as outer arcs
    The wheel: the MaLDReTH stages plus Assessment; a ring for before, during and after research; the hub with the
-   research object types. Tool classes per stage come from three vocabularies (PRISM, SPII activities, EOSC).
+   research object types. Tool classes per stage come from four vocabularies (PRISM, Kramer & Bosman, SPII activities, EOSC).
    Colours come from CSS custom properties on the page: --land-m, --land-cycle, --land-spii.
    No dependencies. */
 (function () {
@@ -40,7 +40,7 @@
     var order = m.concat(beyond);
     var up = function (id, d) { d = d || 0; if (order.indexOf(id) >= 0) return [id]; var c = concepts[id]; if (!c || d > 4) return []; return (c.replacedBy.length ? c.replacedBy : c.broader).reduce(function (a, x) { return a.concat(up(x, d + 1)); }, []); };
     // tool classes: PRISM categories (skos:narrower) and the SPII activities and EOSC service classes (skos:narrowMatch)
-    var VOCAB = { "spii-activities": "SPII research activities", "eosc-service-classification": "EOSC service classification" };
+    var VOCAB = { "kramer-bosman-workflow": "Kramer & Bosman research activities", "spii-activities": "SPII research activities", "eosc-service-classification": "EOSC service classification" };
     var tc = function (n) { return n ? { id: short(n["@id"]), uri: n["@id"], label: val(n["skos:prefLabel"]), def: val(n["skos:definition"]) || val(n["skos:note"]) || "", examples: arr(n["skos:example"]).map(val), icon: n["spii:iconSvg"] || "" } : null; };
     var slices = order.map(function (id) {
       var c = concepts[id], node = byId[base + "#" + id], nm = arr(node["skos:narrowMatch"]).map(function (x) { return byId[x["@id"]]; }).filter(Boolean);
@@ -63,7 +63,8 @@
     ["kramer-bosman-workflow", "research-software-lifecycle", "eosc-service-classification"].forEach(function (k) {
       var sid = base + "/" + k, s = byId[sid]; if (!s) return;
       var col = byId[sid + "/order"];
-      var items = g.filter(function (n) { return n["@type"] === "skos:Concept" && (n["skos:inScheme"] || {})["@id"] === sid; });
+      // the phases or classes of the other model: its top concepts (narrower ones, such as Kramer & Bosman's activities, are tool classes)
+      var items = g.filter(function (n) { return n["@type"] === "skos:Concept" && (n["skos:inScheme"] || {})["@id"] === sid && n["skos:topConceptOf"]; });
       if (col) { var ord = col["skos:memberList"]["@list"].map(function (x) { return x["@id"]; }); items.sort(function (a, b) { return ord.indexOf(a["@id"]) - ord.indexOf(b["@id"]); }); }
       crosswalks[k] = { id: k, label: val(s["skos:prefLabel"]), description: val(s["dct:description"]), note: val(s["skos:editorialNote"]),
         sources: arr(s["dct:source"]).map(function (x) { return x["@id"]; }),

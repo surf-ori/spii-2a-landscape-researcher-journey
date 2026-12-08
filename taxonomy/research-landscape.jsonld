@@ -20,7 +20,7 @@
         "@language": "en"
       },
       "dct:description": {
-        "@value": "The research activities on which SPII maps Open Science infrastructures: the twelve stages of the MaLDReTH research data lifecycle (RDA, 2024), read for research objects rather than research data only, plus Assessment as a thirteenth stage (from Kramer & Bosman). The stages are grouped into before, during and after research. Each stage has an icon and a GORC service perspective (dct:audience), and tool classes from three vocabularies: the PRISM tool categories (MaLDReTH II, skos:narrower), the earlier SPII research activities and the EOSC service classification (skos:narrowMatch). Other lifecycles (Kramer & Bosman for publications, the research software lifecycle for software) are crosswalks laid over the stages as shells. Draft for discussion in the SPII working group.",
+        "@value": "The research activities on which SPII maps Open Science infrastructures: the twelve stages of the MaLDReTH research data lifecycle (RDA, 2024), read for research objects rather than research data only, plus Assessment as a thirteenth stage (from Kramer & Bosman). The stages are grouped into before, during and after research. Each stage has an icon and a GORC service perspective (dct:audience), and tool classes from four vocabularies: the PRISM tool categories (MaLDReTH II, skos:narrower), the research activities of Kramer & Bosman with the tools their survey offered, the earlier SPII research activities and the EOSC service classification (skos:narrowMatch). Other lifecycles (Kramer & Bosman for publications, the research software lifecycle for software) are crosswalks laid over the stages as shells. Draft for discussion in the SPII working group.",
         "@language": "en"
       },
       "dct:created": {
@@ -264,6 +264,15 @@
       "skos:narrowMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/spii-activities#discover"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#search-literature-data"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#get-alerts-recommendations"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#read-view-annotate"
         }
       ],
       "skos:narrower": [
@@ -433,6 +442,9 @@
         },
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#instrumentation"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#search-literature-data"
         }
       ],
       "skos:narrower": [
@@ -573,6 +585,9 @@
         },
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#science-gateways"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#analyse-data-texts"
         }
       ]
     },
@@ -690,6 +705,24 @@
         },
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#persistent-identifiers"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#write-prepare-manuscripts"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#reference-management"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#archive-share-publications"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#archive-share-data-code"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#decide-where-to-submit"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#publish"
         }
       ],
       "skos:narrower": [
@@ -752,6 +785,12 @@
         },
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#storage"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#archive-share-publications"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#archive-share-data-code"
         }
       ],
       "skos:narrower": [
@@ -817,6 +856,24 @@
         },
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#research-support-collaboration"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#share-notebooks-protocols-workflows"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#archive-share-publications"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#archive-share-data-code"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#archive-share-posters-presentations"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#tell-about-research-outside-academia"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#researcher-profiles"
         }
       ],
       "skos:narrower": [
@@ -887,6 +944,9 @@
         },
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#persistent-identifiers"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#get-access-to-literature-data"
         }
       ]
     },
@@ -987,6 +1047,12 @@
         },
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#research-assessment-monitoring"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#peer-review-beyond-journals"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#measure-impact"
         }
       ]
     },
@@ -3074,7 +3140,21 @@
       "spii:matchNote": {
         "@value": "Searching literature and ideas belongs to Conceptualise; finding existing data to Collect. Also touches Access (the reuser).",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#search-literature-data"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#get-access-to-literature-data"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#get-alerts-recommendations"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#read-view-annotate"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#analysis",
@@ -3112,7 +3192,15 @@
       "spii:matchNote": {
         "@value": "Kramer and Bosman do not distinguish between cleaning data and analysing it.",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#analyse-data-texts"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#share-notebooks-protocols-workflows"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#writing",
@@ -3147,7 +3235,15 @@
       "spii:matchNote": {
         "@value": "Covered by \"prepare\" in the adapted description of Publish.",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#write-prepare-manuscripts"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#reference-management"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#publication",
@@ -3193,7 +3289,21 @@
       "spii:matchNote": {
         "@value": "Mainly articles in Kramer and Bosman. Archiving falls under Preserve.",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#archive-share-publications"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#archive-share-data-code"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#decide-where-to-submit"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#publish"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#outreach",
@@ -3235,7 +3345,18 @@
       "spii:matchNote": {
         "@value": "Outreach is wider than sharing data: it also covers profiles, social media and science communication.",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#archive-share-posters-presentations"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#tell-about-research-outside-academia"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#researcher-profiles"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#assessment",
@@ -3274,7 +3395,15 @@
       "spii:matchNote": {
         "@value": "Not in MaLDReTH; added as a thirteenth stage.",
         "@language": "en"
-      }
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#peer-review-beyond-journals"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#measure-impact"
+        }
+      ]
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow/order",
@@ -4538,6 +4667,1100 @@
       },
       "skos:note": {
         "@value": "Use this category * if and only if * your service is not matching any of the above categories",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#search-literature-data",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#discovery"
+      },
+      "skos:prefLabel": {
+        "@value": "Search literature / data",
+        "@language": "en"
+      },
+      "skos:notation": "2A",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to search literature / data etc.?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Google Scholar",
+          "@language": "en"
+        },
+        {
+          "@value": "Web of Science",
+          "@language": "en"
+        },
+        {
+          "@value": "Scopus",
+          "@language": "en"
+        },
+        {
+          "@value": "Mendeley",
+          "@language": "en"
+        },
+        {
+          "@value": "WorldCat",
+          "@language": "en"
+        },
+        {
+          "@value": "PubMed",
+          "@language": "en"
+        },
+        {
+          "@value": "Paperity",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#conceptualise"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#collect"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 2A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#get-access-to-literature-data",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#discovery"
+      },
+      "skos:prefLabel": {
+        "@value": "Get access to literature / data",
+        "@language": "en"
+      },
+      "skos:notation": "2B",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to get access to literature / data etc.?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Institutional access",
+          "@language": "en"
+        },
+        {
+          "@value": "Pay per view on publisher platform",
+          "@language": "en"
+        },
+        {
+          "@value": "ResearchGate",
+          "@language": "en"
+        },
+        {
+          "@value": "Research4Life",
+          "@language": "en"
+        },
+        {
+          "@value": "Open Access Button",
+          "@language": "en"
+        },
+        {
+          "@value": "Deepdyve",
+          "@language": "en"
+        },
+        {
+          "@value": "E-mail the author",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 2B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#get-alerts-recommendations",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#discovery"
+      },
+      "skos:prefLabel": {
+        "@value": "Get alerts / recommendations",
+        "@language": "en"
+      },
+      "skos:notation": "2C",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to get alerts/recommendations?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Google Scholar",
+          "@language": "en"
+        },
+        {
+          "@value": "JournalTOCs",
+          "@language": "en"
+        },
+        {
+          "@value": "Browzine",
+          "@language": "en"
+        },
+        {
+          "@value": "Mendeley",
+          "@language": "en"
+        },
+        {
+          "@value": "F1000 Prime",
+          "@language": "en"
+        },
+        {
+          "@value": "Sparrho",
+          "@language": "en"
+        },
+        {
+          "@value": "ResearchGate",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#conceptualise"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 2C and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#read-view-annotate",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#discovery"
+      },
+      "skos:prefLabel": {
+        "@value": "Read / view / annotate",
+        "@language": "en"
+      },
+      "skos:notation": "2D",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to read/view/annotate?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Acrobat Reader",
+          "@language": "en"
+        },
+        {
+          "@value": "using HTML view",
+          "@language": "en"
+        },
+        {
+          "@value": "iAnnotate",
+          "@language": "en"
+        },
+        {
+          "@value": "ReadCube",
+          "@language": "en"
+        },
+        {
+          "@value": "UtopiaDocs",
+          "@language": "en"
+        },
+        {
+          "@value": "Mendeley",
+          "@language": "en"
+        },
+        {
+          "@value": "Hypothes.is",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#conceptualise"
+        }
+      ],
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#analyse"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 2D and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#analyse-data-texts",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#analysis"
+      },
+      "skos:prefLabel": {
+        "@value": "Analyse data / texts",
+        "@language": "en"
+      },
+      "skos:notation": "3A",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to analyze data / texts?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "R",
+          "@language": "en"
+        },
+        {
+          "@value": "SPSS",
+          "@language": "en"
+        },
+        {
+          "@value": "Matlab",
+          "@language": "en"
+        },
+        {
+          "@value": "Excel",
+          "@language": "en"
+        },
+        {
+          "@value": "iPython Notebook",
+          "@language": "en"
+        },
+        {
+          "@value": "ROpenSci",
+          "@language": "en"
+        },
+        {
+          "@value": "DHbox",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#analyse"
+        }
+      ],
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#process"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 3A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#share-notebooks-protocols-workflows",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#analysis"
+      },
+      "skos:prefLabel": {
+        "@value": "Share notebooks / protocols / workflows",
+        "@language": "en"
+      },
+      "skos:notation": "3B",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to share notebooks / protocols / workflows?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Open Science Framework",
+          "@language": "en"
+        },
+        {
+          "@value": "myExperiment",
+          "@language": "en"
+        },
+        {
+          "@value": "BenchLing",
+          "@language": "en"
+        },
+        {
+          "@value": "Protocols.io",
+          "@language": "en"
+        },
+        {
+          "@value": "Benchfly",
+          "@language": "en"
+        },
+        {
+          "@value": "Scientific Protocols",
+          "@language": "en"
+        },
+        {
+          "@value": "Protocol Online",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
+        }
+      ],
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#process"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 3B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#write-prepare-manuscripts",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#writing"
+      },
+      "skos:prefLabel": {
+        "@value": "Write / prepare manuscripts",
+        "@language": "en"
+      },
+      "skos:notation": "4A",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to write / prepare your manuscript?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Word",
+          "@language": "en"
+        },
+        {
+          "@value": "Google Drive/Docs",
+          "@language": "en"
+        },
+        {
+          "@value": "Authorea",
+          "@language": "en"
+        },
+        {
+          "@value": "LaTeX",
+          "@language": "en"
+        },
+        {
+          "@value": "Scrivener",
+          "@language": "en"
+        },
+        {
+          "@value": "Overleaf (=WriteLaTeX)",
+          "@language": "en"
+        },
+        {
+          "@value": "Scalar",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 4A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#reference-management",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#writing"
+      },
+      "skos:prefLabel": {
+        "@value": "Reference management",
+        "@language": "en"
+      },
+      "skos:notation": "4B",
+      "skos:definition": {
+        "@value": "What tools/sites do you use for reference management?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "EndNote",
+          "@language": "en"
+        },
+        {
+          "@value": "Zotero",
+          "@language": "en"
+        },
+        {
+          "@value": "RefWorks",
+          "@language": "en"
+        },
+        {
+          "@value": "Mendeley",
+          "@language": "en"
+        },
+        {
+          "@value": "Papers",
+          "@language": "en"
+        },
+        {
+          "@value": "REfME",
+          "@language": "en"
+        },
+        {
+          "@value": "Citavi",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 4B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#archive-share-publications",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#publication"
+      },
+      "skos:prefLabel": {
+        "@value": "Archive / share publications",
+        "@language": "en"
+      },
+      "skos:notation": "5A",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to archive/share publications?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "arXiv",
+          "@language": "en"
+        },
+        {
+          "@value": "PubMed Central",
+          "@language": "en"
+        },
+        {
+          "@value": "Institutional repository",
+          "@language": "en"
+        },
+        {
+          "@value": "bioRxiv",
+          "@language": "en"
+        },
+        {
+          "@value": "I share working papers",
+          "@language": "en"
+        },
+        {
+          "@value": "ResearchGate",
+          "@language": "en"
+        },
+        {
+          "@value": "SSRN",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#preserve"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 5A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#archive-share-data-code",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#publication"
+      },
+      "skos:prefLabel": {
+        "@value": "Archive / share data & code",
+        "@language": "en"
+      },
+      "skos:notation": "5B",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to archive/share data & code?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "GitHub",
+          "@language": "en"
+        },
+        {
+          "@value": "Figshare",
+          "@language": "en"
+        },
+        {
+          "@value": "Zenodo",
+          "@language": "en"
+        },
+        {
+          "@value": "Dryad",
+          "@language": "en"
+        },
+        {
+          "@value": "Dataverse",
+          "@language": "en"
+        },
+        {
+          "@value": "Pangaea",
+          "@language": "en"
+        },
+        {
+          "@value": "BitBucket",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#preserve"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 5B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#decide-where-to-submit",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#publication"
+      },
+      "skos:prefLabel": {
+        "@value": "Decide where to submit",
+        "@language": "en"
+      },
+      "skos:notation": "5C",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to decide which journal to submit your manuscript to?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "JCR (impact factors)",
+          "@language": "en"
+        },
+        {
+          "@value": "DOAJ",
+          "@language": "en"
+        },
+        {
+          "@value": "Scopus",
+          "@language": "en"
+        },
+        {
+          "@value": "Sherpa Romeo",
+          "@language": "en"
+        },
+        {
+          "@value": "QOAM",
+          "@language": "en"
+        },
+        {
+          "@value": "SCImago Journal Rank",
+          "@language": "en"
+        },
+        {
+          "@value": "Journalysis",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 5C and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#publish",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#publication"
+      },
+      "skos:prefLabel": {
+        "@value": "Publish",
+        "@language": "en"
+      },
+      "skos:notation": "5D",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to publish?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Topical journal (traditional publisher)",
+          "@language": "en"
+        },
+        {
+          "@value": "Topical journal (OA publisher)",
+          "@language": "en"
+        },
+        {
+          "@value": "Megajournal (traditional publisher)",
+          "@language": "en"
+        },
+        {
+          "@value": "Megajournal (OA publisher)",
+          "@language": "en"
+        },
+        {
+          "@value": "Data journal",
+          "@language": "en"
+        },
+        {
+          "@value": "Winnower",
+          "@language": "en"
+        },
+        {
+          "@value": "F1000Research",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 5D and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#archive-share-posters-presentations",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#outreach"
+      },
+      "skos:prefLabel": {
+        "@value": "Archive / share posters & presentations",
+        "@language": "en"
+      },
+      "skos:notation": "6A",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to archive/share posters & presentations?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Speakerdeck",
+          "@language": "en"
+        },
+        {
+          "@value": "Slideshare",
+          "@language": "en"
+        },
+        {
+          "@value": "F1000Posters",
+          "@language": "en"
+        },
+        {
+          "@value": "ScienceOpen Posters",
+          "@language": "en"
+        },
+        {
+          "@value": "Figshare",
+          "@language": "en"
+        },
+        {
+          "@value": "Zenodo",
+          "@language": "en"
+        },
+        {
+          "@value": "Vimeo",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 6A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#tell-about-research-outside-academia",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#outreach"
+      },
+      "skos:prefLabel": {
+        "@value": "Tell about research outside academia",
+        "@language": "en"
+      },
+      "skos:notation": "6B",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to tell about your research outside academia?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Wikipedia",
+          "@language": "en"
+        },
+        {
+          "@value": "ResearchBlogging.org",
+          "@language": "en"
+        },
+        {
+          "@value": "Wordpress",
+          "@language": "en"
+        },
+        {
+          "@value": "Kudos",
+          "@language": "en"
+        },
+        {
+          "@value": "FameLab",
+          "@language": "en"
+        },
+        {
+          "@value": "Pint of Science",
+          "@language": "en"
+        },
+        {
+          "@value": "Twitter",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 6B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#researcher-profiles",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#outreach"
+      },
+      "skos:prefLabel": {
+        "@value": "Researcher profiles",
+        "@language": "en"
+      },
+      "skos:notation": "6C",
+      "skos:definition": {
+        "@value": "What researcher profiles do you use?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Google Scholar Citations",
+          "@language": "en"
+        },
+        {
+          "@value": "ResearchGate",
+          "@language": "en"
+        },
+        {
+          "@value": "ORCID",
+          "@language": "en"
+        },
+        {
+          "@value": "Academia.edu",
+          "@language": "en"
+        },
+        {
+          "@value": "ResearcherID",
+          "@language": "en"
+        },
+        {
+          "@value": "Profile page at own institution",
+          "@language": "en"
+        },
+        {
+          "@value": "My Science Work",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
+        }
+      ],
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 6C and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#peer-review-beyond-journals",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#assessment"
+      },
+      "skos:prefLabel": {
+        "@value": "Peer review beyond journals",
+        "@language": "en"
+      },
+      "skos:notation": "7A",
+      "skos:definition": {
+        "@value": "What tools/sites do you use for peer review beyond that organized by journals?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "Peerage of Science",
+          "@language": "en"
+        },
+        {
+          "@value": "Publons",
+          "@language": "en"
+        },
+        {
+          "@value": "PubMed Commons",
+          "@language": "en"
+        },
+        {
+          "@value": "PubPeer",
+          "@language": "en"
+        },
+        {
+          "@value": "PaperCritic",
+          "@language": "en"
+        },
+        {
+          "@value": "RubriQ",
+          "@language": "en"
+        },
+        {
+          "@value": "Academic Karma",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#assessment"
+        }
+      ],
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 7A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#measure-impact",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#assessment"
+      },
+      "skos:prefLabel": {
+        "@value": "Measure impact",
+        "@language": "en"
+      },
+      "skos:notation": "7B",
+      "skos:definition": {
+        "@value": "What tools/sites do you use to measure impact?",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "JCR (impact factor)",
+          "@language": "en"
+        },
+        {
+          "@value": "Altmetric",
+          "@language": "en"
+        },
+        {
+          "@value": "Scopus",
+          "@language": "en"
+        },
+        {
+          "@value": "ImpactStory",
+          "@language": "en"
+        },
+        {
+          "@value": "PLoS article level metrics",
+          "@language": "en"
+        },
+        {
+          "@value": "Web of Science",
+          "@language": "en"
+        },
+        {
+          "@value": "Harzing Publish or Perish",
+          "@language": "en"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#assessment"
+        }
+      ],
+      "spii:role": "tool-class",
+      "dct:source": {
+        "@id": "https://doi.org/10.5281/zenodo.49583"
+      },
+      "skos:editorialNote": {
+        "@value": "Survey question 7B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
