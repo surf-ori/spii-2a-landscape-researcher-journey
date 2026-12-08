@@ -16,18 +16,22 @@
         "@language": "en"
       },
       "dct:title": {
-        "@value": "SPII research landscape: MaLDReTH research data lifecycle, extended",
+        "@value": "SPII research landscape: research object lifecycles, anchored in MaLDReTH",
         "@language": "en"
       },
       "dct:description": {
-        "@value": "The research activities on which SPII maps Open Science infrastructures. The twelve stages of the MaLDReTH research data lifecycle (RDA, 2024) with their official definitions, plus six activities beyond the data lifecycle that SPII's landscape already used. Each activity has an icon and a GORC service perspective (dct:audience): researcher-facing, enabling, or both. The MaLDReTH stages have their tool categories from PRISM (MaLDReTH II) as narrower concepts, with example tools. Draft for discussion in the SPII working group.",
+        "@value": "The research activities on which SPII maps Open Science infrastructures. Anchored in the twelve stages of the MaLDReTH research data lifecycle (RDA, 2024), read for research objects rather than research data only, so that the lifecycles of other research object types (publications, software, projects) fit on the same landscape. Four activities that do not fit MaLDReTH stay separate (Discover, Communicate, Evaluate & Monitor, Maintain); earlier SPII additions now fall under a MaLDReTH stage as narrower activities. Each activity has an icon and a GORC service perspective (dct:audience); the MaLDReTH stages have their tool categories from PRISM (MaLDReTH II). Crosswalks map other lifecycles (Kramer & Bosman, RSQKit) and the EOSC service classification onto the landscape. Draft for discussion in the SPII working group.",
         "@language": "en"
       },
       "dct:created": {
         "@value": "2026-11-30",
         "@type": "xsd:date"
       },
-      "owl:versionInfo": "0.1 (draft)",
+      "owl:versionInfo": "0.2 (draft)",
+      "dct:modified": {
+        "@value": "2026-12-08",
+        "@type": "xsd:date"
+      },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
@@ -43,6 +47,15 @@
         },
         {
           "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/api/v1/tools"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.8324828"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.23494460"
         }
       ],
       "dct:creator": {
@@ -90,21 +103,19 @@
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#discover"
         },
         {
-          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#report"
-        },
-        {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#communicate"
         },
         {
-          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#manage-organise"
-        },
-        {
-          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#review-curate"
-        },
-        {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#evaluate-monitor"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#maintain"
         }
-      ]
+      ],
+      "skos:editorialNote": {
+        "@value": "Version 0.2 (8 December 2026) follows a discussion with the GORC/MaLDReTH task force: stay as close to MaLDReTH as possible, read its stages for research objects, and add activities from other lifecycles only where they do not fit a MaLDReTH stage.",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective",
@@ -126,7 +137,7 @@
         }
       ],
       "skos:editorialNote": {
-        "@value": "Grounded in the GORC International Model v1.1 (RDA, 2024, doi:10.15497/RDA00119), whose Services & Tools element has the categories 'Services and Tools for direct research tasks' and 'Services and Tools that enable workflows and middleware'. MaLDReTH Deliverable 2 (July 2024) still referred to GORC's earlier Commons Attributes Model v0.5.",
+        "@value": "Grounded in the GORC International Model v1.1 (RDA, 2024, doi:10.15497/RDA00119), whose Services & Tools element has the categories 'Services and Tools for direct research tasks' and 'Services and Tools that enable workflows and middleware'. MaLDReTH Deliverable 2 (July 2024) still referred to GORC's earlier Commons Attributes Model v0.5. In a meeting with SPII on 8 December 2026 the task force said that GORC classifies its researcher-facing tools and services with MaLDReTH 2.0 and its enabling services as compute and storage, and that work on GORC v2.0 is starting.",
         "@language": "en"
       },
       "skos:hasTopConcept": [
@@ -214,16 +225,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Conceptualise",
         "@language": "en"
       },
       "skos:notation": "M01",
       "skos:definition": {
-        "@value": "To formulate the initial research idea or hypothesis, and define the scope of the research project and the data component/requirements of that project.",
+        "@value": "To formulate the initial research idea or hypothesis, and define the scope of the research project and the research object component/requirements of that project.",
         "@language": "en"
       },
       "dct:audience": [
@@ -236,11 +244,18 @@
       },
       "spii:iconSvg": "<path d=\"M10 2.5a5 5 0 00-3 9c.6.5 1 1.3 1 2.1V15h4v-1.4c0-.8.4-1.6 1-2.1a5 5 0 00-3-9z\" stroke-linejoin=\"round\" /><path d=\"M8 17.5h4M8.5 15h3\" stroke-linecap=\"round\" />",
       "spii:iconFrom": "design system activity 'Hypothesise'",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
       "dct:source": {
         "@id": "https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf"
       },
+      "spii:maldrethDefinition": {
+        "@value": "To formulate the initial research idea or hypothesis, and define the scope of the research project and the data component/requirements of that project.",
+        "@language": "en"
+      },
       "skos:editorialNote": {
-        "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
+        "@value": "skos:definition is the MaLDReTH definition read for research objects instead of research data (SPII, December 2026), with any SPII addition at the end; spii:maldrethDefinition is the definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
       },
       "skos:narrower": [
@@ -261,16 +276,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Plan",
         "@language": "en"
       },
       "skos:notation": "M02",
       "skos:definition": {
-        "@value": "To establish a structured strategic framework for management of the research project, outlining aims, objectives, methodologies, and resources required for data collection, management and analysis. Data management plans (DMP) should be established for this phase of the lifecycle.",
+        "@value": "To establish a structured strategic framework for management of the research project, outlining aims, objectives, methodologies, and resources required for the creation, collection, management and analysis of research objects. Data management plans (DMP), and comparable plans for software and other research objects, should be established for this phase of the lifecycle. In SPII, Plan also covers managing and organising the research: projects, people, organisations, funding, agreements and the research information that describes them, for example in a current research information system (CRIS).",
         "@language": "en"
       },
       "dct:audience": [
@@ -283,14 +295,24 @@
       },
       "spii:iconSvg": "<rect x=\"5\" y=\"3.5\" width=\"10\" height=\"14\" rx=\"1.5\" /><path d=\"M8 3.5V3a2 2 0 014 0v.5\" /><path d=\"M7.5 9.5l1.3 1.3L11.5 8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M7.5 14h5\" stroke-linecap=\"round\" />",
       "spii:iconFrom": "design system activity 'Plan'",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
       "dct:source": {
         "@id": "https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf"
       },
+      "spii:maldrethDefinition": {
+        "@value": "To establish a structured strategic framework for management of the research project, outlining aims, objectives, methodologies, and resources required for data collection, management and analysis. Data management plans (DMP) should be established for this phase of the lifecycle.",
+        "@language": "en"
+      },
       "skos:editorialNote": {
-        "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
+        "@value": "skos:definition is the MaLDReTH definition read for research objects instead of research data (SPII, December 2026), with any SPII addition at the end; spii:maldrethDefinition is the definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
       },
       "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#manage-organise"
+        },
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-4"
         },
@@ -308,16 +330,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Fund",
         "@language": "en"
       },
       "skos:notation": "M03",
       "skos:definition": {
-        "@value": "To identify and acquire financial resources to support the research project, including data collection, management, analysis, sharing, publishing and preservation.",
+        "@value": "To identify and acquire financial resources to support the research project, including the collection, management, analysis, sharing, publishing and preservation of its research objects.",
         "@language": "en"
       },
       "dct:audience": [
@@ -330,11 +349,18 @@
       },
       "spii:iconSvg": "<circle cx=\"10\" cy=\"10\" r=\"7\" /><path d=\"M12.6 7.2a3.4 3.4 0 100 5.6\" stroke-linecap=\"round\" /><path d=\"M6.3 9.1h4.6M6.3 10.9h4.6\" stroke-linecap=\"round\" />",
       "spii:iconFrom": "new for this taxonomy",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
       "dct:source": {
         "@id": "https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf"
       },
+      "spii:maldrethDefinition": {
+        "@value": "To identify and acquire financial resources to support the research project, including data collection, management, analysis, sharing, publishing and preservation.",
+        "@language": "en"
+      },
       "skos:editorialNote": {
-        "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
+        "@value": "skos:definition is the MaLDReTH definition read for research objects instead of research data (SPII, December 2026), with any SPII addition at the end; spii:maldrethDefinition is the definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
       },
       "skos:scopeNote": {
@@ -348,16 +374,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Collect",
         "@language": "en"
       },
       "skos:notation": "M04",
       "skos:definition": {
-        "@value": "To use predefined procedures, methodologies and instruments to acquire and store data that is reliable, fit for purpose and of sufficient quality to test the research hypothesis.",
+        "@value": "To use predefined procedures, methodologies and instruments to acquire and store research objects, such as data, that are reliable, fit for purpose and of sufficient quality to test the research hypothesis.",
         "@language": "en"
       },
       "dct:audience": [
@@ -370,11 +393,18 @@
       },
       "spii:iconSvg": "<path d=\"M4 12.5V15a1 1 0 001 1h10a1 1 0 001-1v-2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M10 3v9.5M6.5 9l3.5 3.5L13.5 9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />",
       "spii:iconFrom": "design system activity 'Collect'",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
       "dct:source": {
         "@id": "https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf"
       },
+      "spii:maldrethDefinition": {
+        "@value": "To use predefined procedures, methodologies and instruments to acquire and store data that is reliable, fit for purpose and of sufficient quality to test the research hypothesis.",
+        "@language": "en"
+      },
       "skos:editorialNote": {
-        "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
+        "@value": "skos:definition is the MaLDReTH definition read for research objects instead of research data (SPII, December 2026), with any SPII addition at the end; spii:maldrethDefinition is the definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
       },
       "skos:scopeNote": {
@@ -399,16 +429,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Process",
         "@language": "en"
       },
       "skos:notation": "M05",
       "skos:definition": {
-        "@value": "To make new and existing data analysis-ready. This may involve standardised pre-processing, cleaning, reformatting, structuring, filtering, and performing quality control checks on data. It may also involve the creation and definition of metadata for use during analysis, such as acquiring provenance from instruments and tools used during data collection.",
+        "@value": "To make new and existing research objects analysis-ready. This may involve standardised pre-processing, cleaning, reformatting, structuring, filtering, and performing quality control checks. It may also involve the creation and definition of metadata for use during analysis, such as acquiring provenance from instruments and tools used during collection.",
         "@language": "en"
       },
       "dct:audience": [
@@ -421,11 +448,18 @@
       },
       "spii:iconSvg": "<g transform=\"scale(0.8333)\" stroke-width=\"1.92\"><circle cx=\"12\" cy=\"12\" r=\"3\" /><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z\" /></g>",
       "spii:iconFrom": "design system activity 'Process'",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
       "dct:source": {
         "@id": "https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf"
       },
+      "spii:maldrethDefinition": {
+        "@value": "To make new and existing data analysis-ready. This may involve standardised pre-processing, cleaning, reformatting, structuring, filtering, and performing quality control checks on data. It may also involve the creation and definition of metadata for use during analysis, such as acquiring provenance from instruments and tools used during data collection.",
+        "@language": "en"
+      },
       "skos:editorialNote": {
-        "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
+        "@value": "skos:definition is the MaLDReTH definition read for research objects instead of research data (SPII, December 2026), with any SPII addition at the end; spii:maldrethDefinition is the definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
       },
       "skos:scopeNote": {
@@ -450,16 +484,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Analyse",
         "@language": "en"
       },
       "skos:notation": "M06",
       "skos:definition": {
-        "@value": "To derive insights, knowledge, and understanding from processed data. Data analysis involves iterative exploration and interpretation of experimental or computational results, often utilising mathematical models and formulae to investigate relationships between experimental variables. Distinct data analysis techniques and methodologies are applied according to the data type (quantitative vs qualitative).",
+        "@value": "To derive insights, knowledge, and understanding from processed research objects. Analysis involves iterative exploration and interpretation of experimental or computational results, often utilising mathematical models and formulae to investigate relationships between experimental variables. Distinct analysis techniques and methodologies are applied according to the type of research object and data (quantitative vs qualitative).",
         "@language": "en"
       },
       "dct:audience": [
@@ -472,11 +503,18 @@
       },
       "spii:iconSvg": "<path d=\"M4.5 16.5v-5M10 16.5v-9M15.5 16.5V8\" stroke-linecap=\"round\" /><path d=\"M3.5 16.5h13\" stroke-linecap=\"round\" />",
       "spii:iconFrom": "design system activity 'Analyse'",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
       "dct:source": {
         "@id": "https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf"
       },
+      "spii:maldrethDefinition": {
+        "@value": "To derive insights, knowledge, and understanding from processed data. Data analysis involves iterative exploration and interpretation of experimental or computational results, often utilising mathematical models and formulae to investigate relationships between experimental variables. Distinct data analysis techniques and methodologies are applied according to the data type (quantitative vs qualitative).",
+        "@language": "en"
+      },
       "skos:editorialNote": {
-        "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
+        "@value": "skos:definition is the MaLDReTH definition read for research objects instead of research data (SPII, December 2026), with any SPII addition at the end; spii:maldrethDefinition is the definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
       },
       "skos:scopeNote": {
@@ -501,16 +539,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Store",
         "@language": "en"
       },
       "skos:notation": "M07",
       "skos:definition": {
-        "@value": "To record data using technological media appropriate for processing and analysis whilst maintaining data integrity and security.",
+        "@value": "To record research objects using technological media appropriate for processing and analysis whilst maintaining their integrity and security.",
         "@language": "en"
       },
       "dct:audience": [
@@ -526,11 +561,18 @@
       },
       "spii:iconSvg": "<ellipse cx=\"10\" cy=\"5\" rx=\"6\" ry=\"2.2\" /><path d=\"M4 5v10c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V5\" /><path d=\"M4 10c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2\" />",
       "spii:iconFrom": "new for this taxonomy",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
       "dct:source": {
         "@id": "https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf"
       },
+      "spii:maldrethDefinition": {
+        "@value": "To record data using technological media appropriate for processing and analysis whilst maintaining data integrity and security.",
+        "@language": "en"
+      },
       "skos:editorialNote": {
-        "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
+        "@value": "skos:definition is the MaLDReTH definition read for research objects instead of research data (SPII, December 2026), with any SPII addition at the end; spii:maldrethDefinition is the definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
       },
       "skos:scopeNote": {
@@ -555,16 +597,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Publish",
         "@language": "en"
       },
       "skos:notation": "M08",
       "skos:definition": {
-        "@value": "To release research data in published form for use by others with appropriate metadata for citation (including a unique persistent identifier) based on FAIR principles.",
+        "@value": "To release research objects in published form for use by others with appropriate metadata for citation (including a unique persistent identifier) based on FAIR principles. In SPII, Publish also covers writing up and reporting the research (articles, reports, theses, data papers) and the review of research objects before and after publication (peer review, editorial work), so that the publish–review–curate pattern stays recognisable.",
         "@language": "en"
       },
       "dct:audience": [
@@ -577,14 +616,27 @@
       },
       "spii:iconSvg": "<path d=\"M10 5.5C8.5 4.3 6 4 3 4.3v11c3-.3 5.5 0 7 1.2 1.5-1.2 4-1.5 7-1.2v-11C14 4 11.5 4.3 10 5.5z\" stroke-linejoin=\"round\" /><path d=\"M10 5.5v11\" />",
       "spii:iconFrom": "new for this taxonomy",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
       "dct:source": {
         "@id": "https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf"
       },
+      "spii:maldrethDefinition": {
+        "@value": "To release research data in published form for use by others with appropriate metadata for citation (including a unique persistent identifier) based on FAIR principles.",
+        "@language": "en"
+      },
       "skos:editorialNote": {
-        "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
+        "@value": "skos:definition is the MaLDReTH definition read for research objects instead of research data (SPII, December 2026), with any SPII addition at the end; spii:maldrethDefinition is the definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
       },
       "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#report"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#review"
+        },
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-19"
         },
@@ -602,16 +654,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Preserve",
         "@language": "en"
       },
       "skos:notation": "M09",
       "skos:definition": {
-        "@value": "To ensure the safety, integrity, and accessibility of data for as long as necessary so that data is as FAIR as possible. Data preservation is more than data storage and backup, since data can be stored and backed up without being preserved. Preservation should include curation activities such as data cleaning, validation, assigning preservation metadata, assigning representation information, and ensuring acceptable data structures and file formats. At a minimum, data and associated metadata should be published in a trustworthy digital repository and clearly cited in the accompanying journal article unless this is not possible (e.g. due to the privacy or safety concerns).",
+        "@value": "To ensure the safety, integrity, and accessibility of research objects for as long as necessary so that they are as FAIR as possible. Preservation is more than storage and backup, since research objects can be stored and backed up without being preserved. Preservation should include curation activities such as cleaning, validation, assigning preservation metadata, assigning representation information, and ensuring acceptable structures and file formats. At a minimum, research objects and associated metadata should be published in a trustworthy digital repository and clearly cited in the accompanying publication unless this is not possible (e.g. due to privacy or safety concerns). In SPII, Preserve also covers the curation of research objects and their metadata, for example data curation and metadata enrichment.",
         "@language": "en"
       },
       "dct:audience": [
@@ -624,14 +673,24 @@
       },
       "spii:iconSvg": "<rect x=\"3\" y=\"4\" width=\"14\" height=\"3.5\" rx=\"1\" /><path d=\"M4 7.5V15a1 1 0 001 1h10a1 1 0 001-1V7.5\" stroke-linejoin=\"round\" /><path d=\"M8.3 11h3.4\" stroke-linecap=\"round\" />",
       "spii:iconFrom": "design system activity 'Document & Preserve'",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
       "dct:source": {
         "@id": "https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf"
       },
+      "spii:maldrethDefinition": {
+        "@value": "To ensure the safety, integrity, and accessibility of data for as long as necessary so that data is as FAIR as possible. Data preservation is more than data storage and backup, since data can be stored and backed up without being preserved. Preservation should include curation activities such as data cleaning, validation, assigning preservation metadata, assigning representation information, and ensuring acceptable data structures and file formats. At a minimum, data and associated metadata should be published in a trustworthy digital repository and clearly cited in the accompanying journal article unless this is not possible (e.g. due to the privacy or safety concerns).",
+        "@language": "en"
+      },
       "skos:editorialNote": {
-        "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
+        "@value": "skos:definition is the MaLDReTH definition read for research objects instead of research data (SPII, December 2026), with any SPII addition at the end; spii:maldrethDefinition is the definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
       },
       "skos:narrower": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#curate"
+        },
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-22"
         },
@@ -649,16 +708,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Share",
         "@language": "en"
       },
       "skos:notation": "M10",
       "skos:definition": {
-        "@value": "To make data available and accessible to humans and/or machines. Data may be shared with project collaborators or published to share it with the wider research community and society at large. Data sharing is not limited to open data or public data, and can be done during various stages of the research data lifecycle. At a minimum, data and associated metadata should be published in a trustworthy digital repository and clearly cited in the accompanying journal article.",
+        "@value": "To make research objects available and accessible to humans and/or machines. Research objects may be shared with project collaborators or published to share them with the wider research community and society at large. Sharing is not limited to open or public research objects, and can be done during various stages of the lifecycle. At a minimum, research objects and associated metadata should be published in a trustworthy digital repository and clearly cited in the accompanying publication.",
         "@language": "en"
       },
       "dct:audience": [
@@ -671,11 +727,18 @@
       },
       "spii:iconSvg": "<circle cx=\"14.5\" cy=\"5\" r=\"2\" /><circle cx=\"5.5\" cy=\"10\" r=\"2\" /><circle cx=\"14.5\" cy=\"15\" r=\"2\" /><path d=\"M7.3 9l5.4-3M7.3 11l5.4 3\" />",
       "spii:iconFrom": "new for this taxonomy",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
       "dct:source": {
         "@id": "https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf"
       },
+      "spii:maldrethDefinition": {
+        "@value": "To make data available and accessible to humans and/or machines. Data may be shared with project collaborators or published to share it with the wider research community and society at large. Data sharing is not limited to open data or public data, and can be done during various stages of the research data lifecycle. At a minimum, data and associated metadata should be published in a trustworthy digital repository and clearly cited in the accompanying journal article.",
+        "@language": "en"
+      },
       "skos:editorialNote": {
-        "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
+        "@value": "skos:definition is the MaLDReTH definition read for research objects instead of research data (SPII, December 2026), with any SPII addition at the end; spii:maldrethDefinition is the definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
       },
       "skos:narrower": [
@@ -693,16 +756,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Access",
         "@language": "en"
       },
       "skos:notation": "M11",
       "skos:definition": {
-        "@value": "To control and manage data access by designated users and reusers. This may be in the form of publicly available published information. Necessary access control and authentication methods are applied.",
+        "@value": "To control and manage access to research objects by designated users and reusers. This may be in the form of publicly available published information. Necessary access control and authentication methods are applied.",
         "@language": "en"
       },
       "dct:audience": [
@@ -715,11 +775,18 @@
       },
       "spii:iconSvg": "<rect x=\"4.5\" y=\"9\" width=\"11\" height=\"8\" rx=\"1.5\" /><path d=\"M7 9V6.5a3 3 0 016 0V9\" /><path d=\"M10 12.3v2\" stroke-linecap=\"round\" />",
       "spii:iconFrom": "new for this taxonomy",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
       "dct:source": {
         "@id": "https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf"
       },
+      "spii:maldrethDefinition": {
+        "@value": "To control and manage data access by designated users and reusers. This may be in the form of publicly available published information. Necessary access control and authentication methods are applied.",
+        "@language": "en"
+      },
       "skos:editorialNote": {
-        "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
+        "@value": "skos:definition is the MaLDReTH definition read for research objects instead of research data (SPII, December 2026), with any SPII addition at the end; spii:maldrethDefinition is the definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
       },
       "skos:narrower": [
@@ -740,16 +807,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Transform",
         "@language": "en"
       },
       "skos:notation": "M12",
       "skos:definition": {
-        "@value": "To create new data from the original, for example: (i) by migration into a different format; (ii) by creating a subset, by selection or query, to create newly derived results, perhaps for publication; or, iii) combining or appending with other data",
+        "@value": "To create new research objects from the original, for example: (i) by migration into a different format; (ii) by creating a subset, by selection or query, to create newly derived results, perhaps for publication; or, iii) combining or appending with other research objects",
         "@language": "en"
       },
       "dct:audience": [
@@ -762,11 +826,18 @@
       },
       "spii:iconSvg": "<path d=\"M4 7h11M12 4l3 3-3 3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M16 13H5M8 10l-3 3 3 3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />",
       "spii:iconFrom": "new for this taxonomy",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
       "dct:source": {
         "@id": "https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf"
       },
+      "spii:maldrethDefinition": {
+        "@value": "To create new data from the original, for example: (i) by migration into a different format; (ii) by creating a subset, by selection or query, to create newly derived results, perhaps for publication; or, iii) combining or appending with other data",
+        "@language": "en"
+      },
       "skos:editorialNote": {
-        "@value": "Definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
+        "@value": "skos:definition is the MaLDReTH definition read for research objects instead of research data (SPII, December 2026), with any SPII addition at the end; spii:maldrethDefinition is the definition verbatim from MaLDReTH Deliverable 1 (RDA, July 2024, CC BY 4.0).",
         "@language": "en"
       },
       "skos:narrower": [
@@ -787,16 +858,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Discover",
         "@language": "en"
       },
       "skos:notation": "S1",
       "skos:definition": {
-        "@value": "To find and assess existing research, data, software and other resources relevant to the research question, for example through literature searches, catalogues and discovery services.",
+        "@value": "To find and assess existing research objects (publications, data, software and other resources) relevant to the research question, for example through literature searches, catalogues and discovery services. Matches the Discovery phase of Kramer & Bosman's research workflow.",
         "@language": "en"
       },
       "dct:audience": [
@@ -809,8 +877,113 @@
       },
       "spii:iconSvg": "<circle cx=\"8\" cy=\"8\" r=\"5\" /><path d=\"M15.5 15.5L11.8 11.8\" stroke-linecap=\"round\" />",
       "spii:iconFrom": "design system activity 'Discover'",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
       "skos:editorialNote": {
-        "@value": "Not a MaLDReTH stage: added by SPII so that activities beyond the research data lifecycle stay on the landscape. Definition is a SPII draft, to be reviewed by the working group.",
+        "@value": "Not a MaLDReTH stage: added by SPII for an activity that does not fit a MaLDReTH stage. Definition is a SPII draft, to be reviewed by the working group.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#communicate",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:prefLabel": {
+        "@value": "Communicate",
+        "@language": "en"
+      },
+      "skos:notation": "S3",
+      "skos:definition": {
+        "@value": "To bring the research and its results to peers and to society beyond formal publication: engagement, outreach and valorisation, for example through presentations, social media, news, public events, citizen involvement and knowledge transfer to policy and industry. Matches the Outreach phase of Kramer & Bosman's research workflow.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/icons/communicate.svg"
+      },
+      "spii:iconSvg": "<path d=\"M3 8.5v3a1 1 0 001 1h1.3l6.7 3V4.5l-6.7 3H4a1 1 0 00-1 1z\" stroke-linejoin=\"round\" /><path d=\"M15 7.5a3 3 0 010 5\" stroke-linecap=\"round\" /><path d=\"M6 12.5v2.3a1 1 0 001 1h.6a1 1 0 001-1v-1.8\" stroke-linejoin=\"round\" />",
+      "spii:iconFrom": "design system activity 'Publish & Communicate'",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:editorialNote": {
+        "@value": "Not a MaLDReTH stage: added by SPII for an activity that does not fit a MaLDReTH stage. Definition is a SPII draft, to be reviewed by the working group.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#evaluate-monitor",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:prefLabel": {
+        "@value": "Evaluate & Monitor",
+        "@language": "en"
+      },
+      "skos:notation": "S6",
+      "skos:definition": {
+        "@value": "To assess research and its impact, and to monitor policies such as open access and open science, for example through indicators, dashboards, altmetrics and research assessment. Includes the Assessment phase of Kramer & Bosman's research workflow.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/icons/evaluate-monitor.svg"
+      },
+      "spii:iconSvg": "<path d=\"M3 14.5a7 7 0 0114 0\" stroke-linecap=\"round\" /><path d=\"M10 14.5l3.2-4.2\" stroke-linecap=\"round\" /><circle cx=\"10\" cy=\"14.5\" r=\"1.1\" />",
+      "spii:iconFrom": "design system activity 'Evaluate & Monitor'",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:editorialNote": {
+        "@value": "Not a MaLDReTH stage: added by SPII for an activity that does not fit a MaLDReTH stage. Definition is a SPII draft, to be reviewed by the working group.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#maintain",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:prefLabel": {
+        "@value": "Maintain",
+        "@language": "en"
+      },
+      "skos:notation": "S7",
+      "skos:definition": {
+        "@value": "To keep research objects, in particular research software, usable and correct after their release: fixing bugs, updating dependencies, adapting to new environments and standards, and supporting users and contributors. Taken from the research software lifecycle (RSQKit).",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/icons/maintain.svg"
+      },
+      "spii:iconSvg": "<path d=\"M13.2 3.2a3.6 3.6 0 00-3.4 4.7L3.9 13.8a1.7 1.7 0 002.4 2.4l5.9-5.9a3.6 3.6 0 004.6-3.4l-2.3 2.3-2.2-.6-.6-2.2 2.3-2.3a3.6 3.6 0 00-.8-.1z\" stroke-linejoin=\"round\" />",
+      "spii:iconFrom": "new for this taxonomy",
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:editorialNote": {
+        "@value": "Not a MaLDReTH stage: added by SPII for an activity that does not fit a MaLDReTH stage. Definition is a SPII draft, to be reviewed by the working group.",
         "@language": "en"
       }
     },
@@ -820,16 +993,13 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Report",
         "@language": "en"
       },
       "skos:notation": "S2",
       "skos:definition": {
-        "@value": "To write up the research and its results, for example as articles, reports, theses or data papers, citing the data, software and other sources used.",
+        "@value": "To write up the research and its results, for example as articles, reports, theses or data papers, citing the data, software and other sources used. Part of Publish; matches the Writing phase of Kramer & Bosman's research workflow.",
         "@language": "en"
       },
       "dct:audience": [
@@ -843,50 +1013,18 @@
       "spii:iconSvg": "<path d=\"M6 2.5h6l3 3v11a1 1 0 01-1 1H6a1 1 0 01-1-1v-13a1 1 0 011-1z\" stroke-linejoin=\"round\" /><path d=\"M12 2.5v3h3\" stroke-linejoin=\"round\" /><path d=\"M7.5 10.5h5M7.5 13h5\" stroke-linecap=\"round\" />",
       "spii:iconFrom": "design system activity 'Report'",
       "skos:editorialNote": {
-        "@value": "Not a MaLDReTH stage: added by SPII so that activities beyond the research data lifecycle stay on the landscape. Definition is a SPII draft, to be reviewed by the working group.",
-        "@language": "en"
-      }
-    },
-    {
-      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#communicate",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
-      "skos:prefLabel": {
-        "@value": "Communicate",
+        "@value": "A SPII addition until version 0.1; since version 0.2 part of Publish. Not a slice of the landscape; the id is kept so saved data still resolves.",
         "@language": "en"
       },
-      "skos:notation": "S3",
-      "skos:definition": {
-        "@value": "To bring the research and its results to peers and to society beyond formal publication, for example through presentations, social media, news and outreach.",
-        "@language": "en"
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
       },
-      "dct:audience": [
-        {
-          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
-        }
-      ],
-      "foaf:depiction": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/icons/communicate.svg"
-      },
-      "spii:iconSvg": "<path d=\"M3 8.5v3a1 1 0 001 1h1.3l6.7 3V4.5l-6.7 3H4a1 1 0 00-1 1z\" stroke-linejoin=\"round\" /><path d=\"M15 7.5a3 3 0 010 5\" stroke-linecap=\"round\" /><path d=\"M6 12.5v2.3a1 1 0 001 1h.6a1 1 0 001-1v-1.8\" stroke-linejoin=\"round\" />",
-      "spii:iconFrom": "design system activity 'Publish & Communicate'",
-      "skos:editorialNote": {
-        "@value": "Not a MaLDReTH stage: added by SPII so that activities beyond the research data lifecycle stay on the landscape. Definition is a SPII draft, to be reviewed by the working group.",
-        "@language": "en"
-      }
+      "spii:role": "sub-activity"
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#manage-organise",
       "@type": "skos:Concept",
       "skos:inScheme": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
-      "skos:topConceptOf": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
       "skos:prefLabel": {
@@ -895,12 +1033,12 @@
       },
       "skos:notation": "S4",
       "skos:definition": {
-        "@value": "To administer research and its context: projects, people, organisations, funding, agreements and the research information that describes them, for example in a current research information system (CRIS).",
+        "@value": "To administer research and its context: projects, people, organisations, funding, agreements and the research information that describes them, for example in a current research information system (CRIS). Part of Plan.",
         "@language": "en"
       },
       "dct:audience": [
         {
-          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
         }
       ],
       "foaf:depiction": {
@@ -909,9 +1047,81 @@
       "spii:iconSvg": "<rect x=\"3.5\" y=\"3.5\" width=\"5.5\" height=\"5.5\" rx=\"1\" /><rect x=\"11\" y=\"3.5\" width=\"5.5\" height=\"5.5\" rx=\"1\" /><rect x=\"3.5\" y=\"11\" width=\"5.5\" height=\"5.5\" rx=\"1\" /><rect x=\"11\" y=\"11\" width=\"5.5\" height=\"5.5\" rx=\"1\" />",
       "spii:iconFrom": "design system activity 'Manage & Organise'",
       "skos:editorialNote": {
-        "@value": "Not a MaLDReTH stage: added by SPII so that activities beyond the research data lifecycle stay on the landscape. Definition is a SPII draft, to be reviewed by the working group.",
+        "@value": "A SPII addition until version 0.1; since version 0.2 part of Plan. Not a slice of the landscape; the id is kept so saved data still resolves.",
         "@language": "en"
-      }
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#plan"
+      },
+      "spii:role": "sub-activity"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#review",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:prefLabel": {
+        "@value": "Review",
+        "@language": "en"
+      },
+      "skos:notation": "S5.1",
+      "skos:definition": {
+        "@value": "To assess the quality of research outputs before or after publication, for example through peer review, open review and editorial work. Part of Publish, so that the publish–review–curate pattern stays recognisable.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/icons/review.svg"
+      },
+      "spii:iconSvg": "<path d=\"M2.5 10S5.5 4.5 10 4.5 17.5 10 17.5 10 14.5 15.5 10 15.5 2.5 10 2.5 10z\" stroke-linejoin=\"round\" /><circle cx=\"10\" cy=\"10\" r=\"2.3\" />",
+      "spii:iconFrom": "design system activity 'Review & Curate'",
+      "skos:editorialNote": {
+        "@value": "A SPII addition until version 0.1; since version 0.2 part of Publish. Not a slice of the landscape; the id is kept so saved data still resolves.",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+      },
+      "spii:role": "sub-activity"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#curate",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
+      },
+      "skos:prefLabel": {
+        "@value": "Curate",
+        "@language": "en"
+      },
+      "skos:notation": "S5.2",
+      "skos:definition": {
+        "@value": "To improve and maintain the quality of research objects and their metadata over time, for example through data curation, validation and metadata enrichment. Part of Preserve.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/icons/curate.svg"
+      },
+      "spii:iconSvg": "<path d=\"M2.5 10S5.5 4.5 10 4.5 17.5 10 17.5 10 14.5 15.5 10 15.5 2.5 10 2.5 10z\" stroke-linejoin=\"round\" /><circle cx=\"10\" cy=\"10\" r=\"2.3\" />",
+      "spii:iconFrom": "design system activity 'Review & Curate'",
+      "skos:editorialNote": {
+        "@value": "A SPII addition until version 0.1; since version 0.2 part of Preserve. Not a slice of the landscape; the id is kept so saved data still resolves.",
+        "@language": "en"
+      },
+      "skos:broader": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#preserve"
+      },
+      "spii:role": "sub-activity"
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#review-curate",
@@ -919,63 +1129,22 @@
       "skos:inScheme": {
         "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
       },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
       "skos:prefLabel": {
         "@value": "Review & Curate",
         "@language": "en"
       },
       "skos:notation": "S5",
-      "skos:definition": {
-        "@value": "To assess and improve the quality of research outputs and their metadata, for example through peer review, editorial work, data curation and metadata enrichment.",
-        "@language": "en"
-      },
-      "dct:audience": [
+      "owl:deprecated": true,
+      "dct:isReplacedBy": [
         {
-          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#review"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#curate"
         }
       ],
-      "foaf:depiction": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/icons/review-curate.svg"
-      },
-      "spii:iconSvg": "<path d=\"M2.5 10S5.5 4.5 10 4.5 17.5 10 17.5 10 14.5 15.5 10 15.5 2.5 10 2.5 10z\" stroke-linejoin=\"round\" /><circle cx=\"10\" cy=\"10\" r=\"2.3\" />",
-      "spii:iconFrom": "design system activity 'Review & Curate'",
-      "skos:editorialNote": {
-        "@value": "Not a MaLDReTH stage: added by SPII so that activities beyond the research data lifecycle stay on the landscape. Definition is a SPII draft, to be reviewed by the working group.",
-        "@language": "en"
-      }
-    },
-    {
-      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#evaluate-monitor",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape"
-      },
-      "skos:prefLabel": {
-        "@value": "Evaluate & Monitor",
-        "@language": "en"
-      },
-      "skos:notation": "S6",
-      "skos:definition": {
-        "@value": "To assess research and its impact, and to monitor policies such as open access and open science, for example through indicators, dashboards and research assessment.",
-        "@language": "en"
-      },
-      "dct:audience": [
-        {
-          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
-        }
-      ],
-      "foaf:depiction": {
-        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/icons/evaluate-monitor.svg"
-      },
-      "spii:iconSvg": "<path d=\"M3 14.5a7 7 0 0114 0\" stroke-linecap=\"round\" /><path d=\"M10 14.5l3.2-4.2\" stroke-linecap=\"round\" /><circle cx=\"10\" cy=\"14.5\" r=\"1.1\" />",
-      "spii:iconFrom": "design system activity 'Evaluate & Monitor'",
-      "skos:editorialNote": {
-        "@value": "Not a MaLDReTH stage: added by SPII so that activities beyond the research data lifecycle stay on the landscape. Definition is a SPII draft, to be reviewed by the working group.",
+      "skos:historyNote": {
+        "@value": "A SPII addition in version 0.1. Split in version 0.2: review is part of Publish, curation part of Preserve.",
         "@language": "en"
       }
     },
@@ -2199,7 +2368,7 @@
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/maldreth-lifecycle",
       "@type": "skos:OrderedCollection",
       "skos:prefLabel": {
-        "@value": "MaLDReTH research data lifecycle",
+        "@value": "MaLDReTH lifecycle, for research objects",
         "@language": "en"
       },
       "skos:memberList": {
@@ -2247,7 +2416,7 @@
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/beyond-the-data-lifecycle",
       "@type": "skos:OrderedCollection",
       "skos:prefLabel": {
-        "@value": "Beyond the data lifecycle (SPII additions)",
+        "@value": "Beyond MaLDReTH (SPII additions)",
         "@language": "en"
       },
       "skos:memberList": {
@@ -2256,19 +2425,13 @@
             "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#discover"
           },
           {
-            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#report"
-          },
-          {
             "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#communicate"
           },
           {
-            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#manage-organise"
-          },
-          {
-            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#review-curate"
-          },
-          {
             "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#evaluate-monitor"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#maintain"
           }
         ]
       }
@@ -2343,10 +2506,10 @@
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#discover"
         },
         {
-          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#report"
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#communicate"
         },
         {
-          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#communicate"
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#maintain"
         }
       ]
     },
@@ -2371,15 +2534,1436 @@
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access"
         },
         {
-          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#manage-organise"
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#evaluate-monitor"
         },
         {
-          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#review-curate"
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#maintain"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@value": "Kramer & Bosman research workflow",
+        "@language": "en"
+      },
+      "dct:description": {
+        "@value": "The six phases of the research workflow in the 101 Innovations in Scholarly Communication survey (Bosman & Kramer, 2016), with the 17 research activities the survey asked about as examples (question text verbatim). SPII uses it as the lifecycle for research publications.",
+        "@language": "en"
+      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
         },
+        {
+          "@id": "https://doi.org/10.12688/f1000research.8414.1"
+        }
+      ],
+      "skos:editorialNote": {
+        "@value": "Mapping drafted by SPII (December 2026), to be reviewed by the working group. Phase names and examples from the English questionnaire in the Zenodo record (survey-questionnaire-all-languages.zip). A seventh phase, Preparation, appears in later presentations by the authors; not confirmed from a source, so not included.",
+        "@language": "en"
+      },
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#discovery"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#analysis"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#writing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#publication"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#outreach"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#assessment"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#discovery",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:prefLabel": {
+        "@value": "Discovery",
+        "@language": "en"
+      },
+      "skos:notation": "1",
+      "skos:example": [
+        {
+          "@value": "search literature / data / etc.",
+          "@language": "en"
+        },
+        {
+          "@value": "get access to literature etc.",
+          "@language": "en"
+        },
+        {
+          "@value": "get alerts / recommendations",
+          "@language": "en"
+        },
+        {
+          "@value": "read / view / annotate",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#discover"
+        }
+      ],
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#analysis",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:prefLabel": {
+        "@value": "Analysis",
+        "@language": "en"
+      },
+      "skos:notation": "2",
+      "skos:example": [
+        {
+          "@value": "analyze data / texts etc.",
+          "@language": "en"
+        },
+        {
+          "@value": "share notebooks / protocols / workflows",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#analyse"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#writing",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:prefLabel": {
+        "@value": "Writing",
+        "@language": "en"
+      },
+      "skos:notation": "3",
+      "skos:example": [
+        {
+          "@value": "write / prepare your manuscript",
+          "@language": "en"
+        },
+        {
+          "@value": "reference management",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#report"
+        }
+      ],
+      "skos:broadMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#publication",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:prefLabel": {
+        "@value": "Publication",
+        "@language": "en"
+      },
+      "skos:notation": "4",
+      "skos:example": [
+        {
+          "@value": "archive/share publications",
+          "@language": "en"
+        },
+        {
+          "@value": "archive/share data & code",
+          "@language": "en"
+        },
+        {
+          "@value": "decide which journal to submit your [paper]",
+          "@language": "en"
+        },
+        {
+          "@value": "publish",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+        }
+      ],
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#preserve"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#outreach",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:prefLabel": {
+        "@value": "Outreach",
+        "@language": "en"
+      },
+      "skos:notation": "5",
+      "skos:example": [
+        {
+          "@value": "archive/share posters & presentations",
+          "@language": "en"
+        },
+        {
+          "@value": "tell about your research outside academia",
+          "@language": "en"
+        },
+        {
+          "@value": "What researcher profiles do you use?",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#communicate"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#assessment",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      },
+      "skos:prefLabel": {
+        "@value": "Assessment",
+        "@language": "en"
+      },
+      "skos:notation": "6",
+      "skos:scopeNote": {
+        "@value": "The survey notes on peer review: 'This is about commenting and peer review, pre‐ as well as post‐publication'.",
+        "@language": "en"
+      },
+      "skos:example": [
+        {
+          "@value": "peer review beyond that organized by journals",
+          "@language": "en"
+        },
+        {
+          "@value": "measure impact",
+          "@language": "en"
+        }
+      ],
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#evaluate-monitor"
+        }
+      ],
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#review"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow/order",
+      "@type": "skos:OrderedCollection",
+      "skos:prefLabel": {
+        "@value": "Kramer & Bosman research workflow (in order)",
+        "@language": "en"
+      },
+      "skos:memberList": {
+        "@list": [
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#discovery"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#analysis"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#writing"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#publication"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#outreach"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#assessment"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@value": "Research software lifecycle (RSQKit)",
+        "@language": "en"
+      },
+      "dct:description": {
+        "@value": "The research software lifecycle of the Research Software Quality Kit (RSQKit, EVERSE), originally developed by the EOSC Task Force 'Infrastructures for Quality Research Software'. Two parallel cycles: the research cycle and, within it, the software development cycle; the stages are not strictly linear. SPII uses it as the lifecycle for research software.",
+        "@language": "en"
+      },
+      "dct:source": [
+        {
+          "@id": "https://everse.software/RSQKit/life_cycle"
+        },
+        {
+          "@id": "https://github.com/EVERSE-ResearchSoftware/RSQKit/blob/main/pages/research_software_and_quality/life_cycle.md"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.8324828"
+        }
+      ],
+      "skos:editorialNote": {
+        "@value": "Mapping drafted by SPII (December 2026), to be reviewed by the working group. Stage names (skos:definition) verbatim from the RSQKit page source on GitHub; the short labels are SPII's. spii:lifecycleCycle says whether a stage belongs to the research cycle or the software development cycle.",
+        "@language": "en"
+      },
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#planning"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#requirements"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#design"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#development"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#qa-documentation"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#use-evaluation"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#release-deployment"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#research-archiving"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#software-archiving"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#publication"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#maintenance"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#community-feedback"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#planning",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:prefLabel": {
+        "@value": "Planning",
+        "@language": "en"
+      },
+      "skos:notation": "1",
+      "skos:definition": {
+        "@value": "planning as a response to a research question",
+        "@language": "en"
+      },
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#plan"
+        }
+      ],
+      "spii:lifecycleCycle": "research"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#requirements",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:prefLabel": {
+        "@value": "Requirements",
+        "@language": "en"
+      },
+      "skos:notation": "2",
+      "skos:definition": {
+        "@value": "gathering software requirements",
+        "@language": "en"
+      },
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#conceptualise"
+        }
+      ],
+      "spii:lifecycleCycle": "software development"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#design",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:prefLabel": {
+        "@value": "Design",
+        "@language": "en"
+      },
+      "skos:notation": "3",
+      "skos:definition": {
+        "@value": "software design",
+        "@language": "en"
+      },
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#conceptualise"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#plan"
+        }
+      ],
+      "spii:lifecycleCycle": "software development"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#development",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:prefLabel": {
+        "@value": "Development",
+        "@language": "en"
+      },
+      "skos:notation": "4",
+      "skos:definition": {
+        "@value": "software development",
+        "@language": "en"
+      },
+      "skos:scopeNote": {
+        "@value": "No MaLDReTH stage fits writing software well; open question for the working group.",
+        "@language": "en"
+      },
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#process"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#transform"
+        }
+      ],
+      "spii:lifecycleCycle": "software development"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#qa-documentation",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:prefLabel": {
+        "@value": "Quality assurance & documentation",
+        "@language": "en"
+      },
+      "skos:notation": "5",
+      "skos:definition": {
+        "@value": "quality assurance (including testing) and writing documentation",
+        "@language": "en"
+      },
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#review"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#curate"
+        }
+      ],
+      "spii:lifecycleCycle": "software development"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#use-evaluation",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:prefLabel": {
+        "@value": "Use & evaluation",
+        "@language": "en"
+      },
+      "skos:notation": "6",
+      "skos:definition": {
+        "@value": "software evaluation in the context of the research question",
+        "@language": "en"
+      },
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#analyse"
+        }
+      ],
+      "spii:lifecycleCycle": "research"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#release-deployment",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:prefLabel": {
+        "@value": "Release & deployment",
+        "@language": "en"
+      },
+      "skos:notation": "7",
+      "skos:definition": {
+        "@value": "release and/or deployment",
+        "@language": "en"
+      },
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+        }
+      ],
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access"
+        }
+      ],
+      "spii:lifecycleCycle": "software development"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#research-archiving",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:prefLabel": {
+        "@value": "Archiving (research artefacts)",
+        "@language": "en"
+      },
+      "skos:notation": "8",
+      "skos:definition": {
+        "@value": "research artifact archiving",
+        "@language": "en"
+      },
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#preserve"
+        }
+      ],
+      "spii:lifecycleCycle": "research"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#software-archiving",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:prefLabel": {
+        "@value": "Archiving (software)",
+        "@language": "en"
+      },
+      "skos:notation": "9",
+      "skos:definition": {
+        "@value": "software archiving",
+        "@language": "en"
+      },
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#preserve"
+        }
+      ],
+      "spii:lifecycleCycle": "software development"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#publication",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:prefLabel": {
+        "@value": "Publication",
+        "@language": "en"
+      },
+      "skos:notation": "10",
+      "skos:definition": {
+        "@value": "publication",
+        "@language": "en"
+      },
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+        }
+      ],
+      "spii:lifecycleCycle": "research"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#maintenance",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:prefLabel": {
+        "@value": "Maintenance",
+        "@language": "en"
+      },
+      "skos:notation": "11",
+      "skos:definition": {
+        "@value": "maintenance",
+        "@language": "en"
+      },
+      "skos:exactMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#maintain"
+        }
+      ],
+      "spii:lifecycleCycle": "software development"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#community-feedback",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      },
+      "skos:prefLabel": {
+        "@value": "Community feedback",
+        "@language": "en"
+      },
+      "skos:notation": "12",
+      "skos:definition": {
+        "@value": "community feedback",
+        "@language": "en"
+      },
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#communicate"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#review"
+        }
+      ],
+      "spii:lifecycleCycle": "research"
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle/order",
+      "@type": "skos:OrderedCollection",
+      "skos:prefLabel": {
+        "@value": "Research software lifecycle (RSQKit) (in order)",
+        "@language": "en"
+      },
+      "skos:memberList": {
+        "@list": [
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#planning"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#requirements"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#design"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#development"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#qa-documentation"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#use-evaluation"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#release-deployment"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#research-archiving"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#software-archiving"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#publication"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#maintenance"
+          },
+          {
+            "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle#community-feedback"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@value": "Research object type",
+        "@language": "en"
+      },
+      "dct:description": {
+        "@value": "The type of research object an infrastructure, tool or service is meant for. Someone who maps a tool on the landscape first says which research object types it serves; each type can have its own lifecycle, read onto the same landscape. Draft list, starting from the five categories of research objects in the GORC International Model v1.1, plus research projects.",
+        "@language": "en"
+      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.15497/RDA00119"
+        },
+        {
+          "@id": "https://zenodo.org/records/14062994"
+        },
+        {
+          "@id": "https://skg-if.github.io/interoperability-framework/docs/research-product.html"
+        },
+        {
+          "@id": "https://graph.openaire.eu/docs/data-model/entities/research-product/"
+        },
+        {
+          "@id": "https://github.com/EuroCRIS/CERIF-Vocabularies"
+        }
+      ],
+      "skos:editorialNote": {
+        "@value": "Open question: which controlled vocabulary SPII adopts (GORC research objects, SKG-IF product_type, OpenAIRE Graph result types, CERIF output types, or an EOSC list). GORC v1.1: 'Research Objects are the outputs of the research process, but can also be inputs to later processes.' The equivalents in other vocabularies are in skos:note.",
+        "@language": "en"
+      },
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type#publication"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type#data"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type#software"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type#semantic-object"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type#collection"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type#project"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type#publication",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type"
+      },
+      "skos:prefLabel": {
+        "@value": "Publications and research documentation",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "Research literature and documentation: articles, books, reports, theses, preprints and similar.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Equivalents: SKG-IF product_type 'literature'; OpenAIRE Graph type 'publication'; CERIF 'Publication'.",
+        "@language": "en"
+      },
+      "dct:source": {
+        "@id": "https://doi.org/10.15497/RDA00119"
+      },
+      "spii:lifecycleModel": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type#data",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type"
+      },
+      "skos:prefLabel": {
+        "@value": "Research data",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "Data collected, produced or used in research.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Equivalents: SKG-IF product_type 'research data'; OpenAIRE Graph type 'data'; CERIF 'Product' (output type 'Research data sets and databases').",
+        "@language": "en"
+      },
+      "dct:source": {
+        "@id": "https://doi.org/10.15497/RDA00119"
+      },
+      "spii:lifecycleModel": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/maldreth-lifecycle"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type#software",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type"
+      },
+      "skos:prefLabel": {
+        "@value": "Research software",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "Software created or used in the research process.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Equivalents: SKG-IF product_type 'research software'; OpenAIRE Graph type 'software'; CERIF 'Product' (output type 'Software').",
+        "@language": "en"
+      },
+      "dct:source": {
+        "@id": "https://doi.org/10.15497/RDA00119"
+      },
+      "spii:lifecycleModel": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-software-lifecycle"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type#semantic-object",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type"
+      },
+      "skos:prefLabel": {
+        "@value": "Semantic objects",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "Ontologies, vocabularies, schemas and other semantic artefacts.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Equivalents: SKG-IF product_type 'other'; OpenAIRE Graph type 'other'.",
+        "@language": "en"
+      },
+      "dct:source": {
+        "@id": "https://doi.org/10.15497/RDA00119"
+      },
+      "skos:scopeNote": {
+        "@value": "No lifecycle chosen yet; the landscape's MaLDReTH stages apply.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type#collection",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type"
+      },
+      "skos:prefLabel": {
+        "@value": "Collections",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "Collections of research objects.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Equivalents: SKG-IF product_type 'other'; OpenAIRE Graph type 'other'.",
+        "@language": "en"
+      },
+      "dct:source": {
+        "@id": "https://doi.org/10.15497/RDA00119"
+      },
+      "skos:scopeNote": {
+        "@value": "No lifecycle chosen yet; the landscape's MaLDReTH stages apply.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type#project",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-object-type"
+      },
+      "skos:prefLabel": {
+        "@value": "Research projects",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "Research projects as objects with their own lifecycle (proposal, award, execution, reporting, closure). Not a research object in GORC; added by SPII for discussion.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Equivalents: CERIF 'Project' entity; not a product type in SKG-IF or OpenAIRE Graph.",
+        "@language": "en"
+      },
+      "skos:scopeNote": {
+        "@value": "No lifecycle chosen yet; the landscape's MaLDReTH stages apply.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification",
+      "@type": "skos:ConceptScheme",
+      "skos:prefLabel": {
+        "@value": "EOSC service classification",
+        "@language": "en"
+      },
+      "dct:description": {
+        "@value": "The service classification that EOSC Node service catalogues map their service profiles onto to register with the EOSC EU Node Resource Catalogue (Registration of EOSC Service Catalogues in the EOSC EU Node, v7.2, October 2026; vocabulary SERVICE_CLASSIFICATION). Category names verbatim; the examples are the document's, abridged. The mapping to the landscape lets a service described for EOSC be placed on it.",
+        "@language": "en"
+      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.23494460"
+        },
+        {
+          "@id": "https://github.com/EOSC-Lot-1/een-resource-catalogue-docs/blob/eosc/vocabularies/WG_SVC_CAT_GUIDELINES/SERVICE_CLASSIFICATION.json"
+        }
+      ],
+      "skos:editorialNote": {
+        "@value": "Mapping drafted by SPII (December 2026), to be reviewed by the working group.",
+        "@language": "en"
+      },
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#publishing-discovery"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#research-assessment-monitoring"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#data-management-curation"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#data-processing-analysis"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#compute"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#storage"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#networking"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#science-gateways"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#instrumentation"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#research-support-collaboration"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#training"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#infrastructure-operations"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#persistent-identifiers"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#other"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#publishing-discovery",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Publishing & Discovery",
+        "@language": "en"
+      },
+      "skos:notation": "1",
+      "skos:note": {
+        "@value": "Catch-all repositories, data and software repositories, scientific data collections, metadata aggregators/catalogues, SKGs, service catalogues, instrument registries, semantic artefact catalogues.",
+        "@language": "en"
+      },
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#discover"
+        }
+      ],
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#preserve"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#research-assessment-monitoring",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Research Assessment & Monitoring",
+        "@language": "en"
+      },
+      "skos:notation": "2",
+      "skos:note": {
+        "@value": "FAIR validators, Open Science monitoring tools, research impact and evaluation systems.",
+        "@language": "en"
+      },
+      "skos:closeMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#evaluate-monitor"
         }
       ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#data-management-curation",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Data Management & Curation",
+        "@language": "en"
+      },
+      "skos:notation": "3",
+      "skos:note": {
+        "@value": "DMP tools, metadata editors, curation/annotation platforms, data policy management.",
+        "@language": "en"
+      },
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#plan"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#curate"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#process"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#data-processing-analysis",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Data Processing & Analysis",
+        "@language": "en"
+      },
+      "skos:notation": "4",
+      "skos:note": {
+        "@value": "Jupyter notebooks, workflow engines, analysis platforms, AI/ML services, statistical tools.",
+        "@language": "en"
+      },
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#process"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#analyse"
+        }
+      ],
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#transform"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#compute",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Compute Services",
+        "@language": "en"
+      },
+      "skos:notation": "5",
+      "skos:note": {
+        "@value": "HPC clusters, cloud compute (IaaS), virtual machines, container orchestration.",
+        "@language": "en"
+      },
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#process"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#analyse"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#storage",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Storage Services",
+        "@language": "en"
+      },
+      "skos:notation": "6",
+      "skos:note": {
+        "@value": "Object storage, archival storage, file systems, backup, long-term preservation platforms.",
+        "@language": "en"
+      },
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#store"
+        }
+      ],
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#preserve"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#networking",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Networking Services",
+        "@language": "en"
+      },
+      "skos:notation": "7",
+      "skos:note": {
+        "@value": "Research networks (NRENs), VPNs, high-speed data transfer, federated connectivity.",
+        "@language": "en"
+      },
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#science-gateways",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Science Gateways",
+        "@language": "en"
+      },
+      "skos:notation": "8",
+      "skos:note": {
+        "@value": "Web-based research platforms such as virtual labs or Virtual Research Environments.",
+        "@language": "en"
+      },
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#analyse"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#instrumentation",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Instrumentation & Physical Resources",
+        "@language": "en"
+      },
+      "skos:notation": "9",
+      "skos:note": {
+        "@value": "Laboratory instruments, sensors, IoT devices, experimental facilities.",
+        "@language": "en"
+      },
+      "skos:closeMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#collect"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#research-support-collaboration",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Research Support & Collaboration",
+        "@language": "en"
+      },
+      "skos:notation": "10",
+      "skos:note": {
+        "@value": "User support, consultancy, collaboration platforms, project management tools.",
+        "@language": "en"
+      },
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#manage-organise"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#communicate"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#training",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Training & Skills Development",
+        "@language": "en"
+      },
+      "skos:notation": "11",
+      "skos:scopeNote": {
+        "@value": "Not a research activity on the landscape; no mapping.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "E-learning platforms, MOOCs, training portals, webinars, certification services.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#infrastructure-operations",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Infrastructure Operations Services",
+        "@language": "en"
+      },
+      "skos:notation": "12",
+      "skos:note": {
+        "@value": "AAI, federated identity (eduGAIN-like), monitoring, helpdesk platforms.",
+        "@language": "en"
+      },
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#persistent-identifiers",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Persistent Identifiers",
+        "@language": "en"
+      },
+      "skos:notation": "13",
+      "skos:note": {
+        "@value": "Researcher, organisation and resource registries (e.g. DOI, ORCID, ROR).",
+        "@language": "en"
+      },
+      "skos:relatedMatch": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#discover"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#other",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification"
+      },
+      "skos:prefLabel": {
+        "@value": "Other",
+        "@language": "en"
+      },
+      "skos:notation": "14",
+      "skos:scopeNote": {
+        "@value": "No mapping.",
+        "@language": "en"
+      },
+      "skos:note": {
+        "@value": "Use this category * if and only if * your service is not matching any of the above categories",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/spii-landscape-2026",
@@ -2618,9 +4202,12 @@
         "@value": "Review & Curate",
         "@language": "en"
       },
-      "skos:exactMatch": [
+      "skos:narrowMatch": [
         {
-          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#review-curate"
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#review"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#curate"
         }
       ]
     },
