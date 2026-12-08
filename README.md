@@ -24,6 +24,6 @@ Open an issue to propose a correction, flag a gap, or suggest an addition. See t
 - `explore/wheel.js`: draws the wheel from the taxonomy;
 - `explore/tour.js`: camera and tour steps over one SVG;
 - `explore/researcher.js`: the walking researcher with a speech bubble;
-- `explore/gorc.js`: the GORC minimap (layout and labels after Figure 1 of the GORC International Model v1.1, CC BY 4.0, redrawn).
+- `explore/gorc.js`: the GORC minimap; the ten elements, their icons and the honeycomb come from the SPII design system (`SPII.gorc`, `SPII.gorcHoneycomb`), after the GORC IG Typology figure and the DURF GORC profile (CC BY 4.0).
 
 The [Principles Alignment Assessment Tool](https://surf-ori.github.io/spii-1b-principles-alignment-tool/) reads this file from GitHub Pages: a change here shows up in the tool. It uses each concept's `skos:prefLabel`, `skos:definition`, `skos:notation`, `dct:audience`, `spii:iconSvg`, `skos:narrower`/`skos:broader` and `dct:isReplacedBy` (a saved narrower or replaced activity counts for the stage above it), and the collections `maldreth-lifecycle`, `beyond-the-data-lifecycle` and `repeating-cycle`. If you change an icon, change both `spii:iconSvg` and the file in `taxonomy/icons/`. Keep concept ids (the part after `#`) stable, because saved data refers to them.
