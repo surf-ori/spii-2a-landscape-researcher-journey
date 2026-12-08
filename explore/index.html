@@ -100,6 +100,11 @@
   svg.canvas[data-reveal~="objects"] .w-hub-title { opacity: 0; }
   svg.canvas .w-slice.is-dim { opacity: var(--dim); }
   .w-sub.is-dim { opacity: var(--dim); }
+  .x-canvas { position: relative; }
+  :root { --researcher: #e8702a; --gorc: #1d5aa6; --gorc-core: #262a6b; --gorc-on: #e8702a; }
+  :root[data-theme="dark"] { --researcher: #f2a46b; --gorc: #8fb4ea; --gorc-core: #b9c2ff; --gorc-on: #f2a46b; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --researcher: #f2a46b; --gorc: #8fb4ea; --gorc-core: #b9c2ff; --gorc-on: #f2a46b; } }
+  @media (max-width: 560px) { .gorc-mini .gorc-svg { width: 84px !important; } }
   .x-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: .6rem .75rem; border-top: 1px solid var(--border); font-size: .8125rem; color: var(--muted); }
   .x-legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .35rem; vertical-align: -.1rem; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -112,7 +117,7 @@
   <header class="x-head">
     <p class="kicker">SPII 2A · Landscape of Open Science infrastructures · explainer</p>
     <h1>The research landscape, one layer at a time</h1>
-    <p>A wheel of research activities on which SPII maps Open Science infrastructures. It starts from the MaLDReTH lifecycle, reads it for all research objects, and adds what MaLDReTH does not cover. Take the tour, or click any part of the wheel.</p>
+    <p>A wheel of research activities on which SPII maps Open Science infrastructures, told from the researcher who walks it. It starts from the MaLDReTH lifecycle, reads it for all research objects, and adds what MaLDReTH does not cover. The small honeycomb shows which essential elements of the <b>GORC</b> research commons each step is about; click it to see GORC large. Take the tour, or click any part of the wheel.</p>
     <div class="x-actions">
       <button type="button" class="x-start" id="x-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Start the tour</button>
       <span class="x-hint">Arrow keys, space or a presenter clicker move through the steps; N shows the speaker notes; Esc ends the tour.</span>
@@ -121,7 +126,7 @@
   <div class="x-body">
     <div class="x-frame">
       <div class="x-filter" id="x-filter" aria-label="Show a lifecycle on the wheel"><b>Show on the wheel:</b></div>
-      <svg class="canvas" id="canvas" viewBox="-520 -480 1040 960" role="img" aria-labelledby="canvas-title"><title id="canvas-title">The SPII research landscape as a wheel of research activities</title><g id="wheel"></g></svg>
+      <div class="x-canvas" id="x-canvas"><svg class="canvas" id="canvas" viewBox="-520 -480 1040 960" role="img" aria-labelledby="canvas-title"><title id="canvas-title">The SPII research landscape as a wheel of research activities</title><g id="wheel"></g><g id="walker"></g></svg></div>
       <div class="x-legend"><span><i style="background:var(--land-m)"></i>MaLDReTH stage</span><span><i style="background:var(--land-cycle)"></i>Repeating cycle</span><span><i style="background:var(--land-spii)"></i>Beyond MaLDReTH (SPII)</span></div>
     </div>
     <aside class="x-side">
@@ -134,13 +139,32 @@
 </main>
 <script src="wheel.js"></script>
 <script src="tour.js"></script>
+<script src="researcher.js"></script>
+<script src="gorc.js"></script>
 <script>
 (function () {
   "use strict";
   var esc = SPIIWheel.esc, svg = document.getElementById("canvas"), wheel = document.getElementById("wheel");
   var detail = document.getElementById("x-detail"), panel = document.getElementById("t-panel"), filter = document.getElementById("x-filter");
   var OPTS = { cx: 0, cy: 0, r0: 150, r1: 360 }, HOME = [-520, -480, 1040, 960];
-  var M, G, mode = { reveal: "m spii objects subs persp", chips: null, object: null, selected: null };
+  var M, G, R, GO, mode = { reveal: "m spii objects subs persp", chips: null, object: null, selected: null };
+  var WALK_R = (150 + 360) / 2;   // the researcher walks over the middle of the slices, like a board game
+  // what each GORC element means in this story (shown when the minimap is opened large)
+  var GORC_REL = {
+    "engagement": "the researcher, whose journey the wheel follows; and the community that shapes this draft (the Feedback button).",
+    "services-tools": "the research activities are where services and tools are placed. MaLDReTH stages carry the PRISM tool categories; GORC classifies its tools and services with MaLDReTH 2.0. Solid in the inner ring: researcher-facing services.",
+    "ict": "enabling services that work behind the scenes (dashed in the inner ring): compute, storage, network and AAI.",
+    "research-objects": "the research object types in the centre of the wheel (GORC's five categories plus projects), each with its own lifecycle.",
+    "sustainability": "Maintain and Preserve keep research objects and services usable over time.",
+    "interop-standards": "the taxonomy is a SKOS vocabulary, with crosswalks to Kramer & Bosman, RSQKit and the EOSC service classification, so that different models fit together.",
+    "governance": "the SPII working group discusses this draft and decides on it."
+  };
+  function gorcFor(sliceIds) {
+    var ids = ["services-tools"];
+    if (sliceIds.some(function (id) { return M.byId[id] && M.byId[id].audience.indexOf("enabling") >= 0; })) ids.push("ict");
+    if (sliceIds.some(function (id) { return id === "maintain" || id === "preserve"; })) ids.push("sustainability");
+    return ids;
+  }
 
   function iconSvg(svgInner, size, colour) { return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 20 20" fill="none" stroke="' + (colour || "currentColor") + '" stroke-width="1.6" aria-hidden="true">' + svgInner + "</svg>"; }
   function first(s) { var m = String(s).match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : s; }
@@ -162,6 +186,8 @@
   function showSlice(id) {
     var s = M.slices.filter(function (x) { return x.id === id; })[0]; if (!s) return;
     mode.selected = id; apply();
+    if (GO) GO.light(gorcFor([id]), "This activity is where " + (s.audience.indexOf("enabling") >= 0 ? (s.audience.indexOf("researcher-facing") >= 0 ? "researcher-facing and enabling" : "enabling") : "researcher-facing") + " services and tools are placed.");
+    if (R && !tourOn()) R.walk(G.angle(id), "");
     var k = KIND[s.kind], incoming = [];
     Object.keys(M.crosswalks).forEach(function (cid) {
       var cw = M.crosswalks[cid], hits = cw.items.filter(function (it) { return it.strong.indexOf(id) >= 0 || it.weak.indexOf(id) >= 0; });
@@ -179,6 +205,7 @@
   function showObject(oid) {
     var o = M.objects.filter(function (x) { return x.id === oid; })[0]; if (!o) return;
     mode.object = oid; mode.selected = null; mode.chips = CW_FOR[oid] || null; apply();
+    if (GO) GO.light(["research-objects"], "Research objects, here: " + o.label.toLowerCase() + ".");
     var cw = mode.chips ? M.crosswalks[mode.chips] : null;
     var ic = window.SPII && SPII.researchObject && SPII.researchObject(oid) ? SPII.researchObject(oid).svg : o.icon;
     var h = '<div class="x-head-row">' + iconSvg(ic, 36) + '<div><span class="x-code">Research object type</span><h2 style="margin:0">' + esc(o.label) + "</h2></div></div>";
@@ -190,6 +217,7 @@
   }
   function showCrosswalk(cid) {
     mode.chips = cid || null; mode.object = null; mode.selected = null; apply();
+    if (GO) GO.light(cid === "eosc-service-classification" ? ["services-tools", "interop-standards"] : cid ? ["research-objects", "interop-standards"] : [], cid ? "A crosswalk lets two models work together." : "");
     if (!cid) { intro(); return; }
     var cw = M.crosswalks[cid];
     detail.innerHTML = "<h2>" + esc(cw.label) + "</h2><p>" + esc(first(cw.description)) + "</p><details><summary>More about this crosswalk</summary><p>" + esc(cw.description) + '</p><p class="x-muted">' + esc(cw.note) + "</p></details><p class=\"x-muted\">The numbers on the wheel:</p>" + SPIIWheel.legend(M, cw);
@@ -242,9 +270,33 @@
     ];
   }
 
+  // the researcher's line and the GORC elements per tour step (same order as steps())
+  function story() {
+    var a = function (id) { return G.angle(id); };
+    return [
+      { go: function () { R.show(); R.walk(a("conceptualise"), "I have a research idea."); }, gorc: ["engagement"], why: "The researcher is at the centre of the story." },
+      { go: function () { R.through(M.groups[0].items.map(a), "Idea, plan, funding, data… and round again."); }, gorc: ["services-tools"], why: "Each stage is where services and tools support the researcher." },
+      { go: function () { R.through(M.cycle.map(a), "Collect, process, analyse, store. And again."); }, gorc: ["services-tools"], why: "" },
+      { go: function () { R.goTo(0, -118, "My outputs: data, code, a paper…"); }, gorc: ["research-objects"], why: "GORC's research objects: the outputs of research, and inputs to later work." },
+      { go: function () { R.walk(a("discover"), "First I look what already exists."); }, gorc: ["services-tools", "engagement"], why: "" },
+      { go: function () { R.walk(a("publish"), "I write it up, and peers review it."); }, gorc: ["services-tools", "research-objects"], why: "" },
+      { go: function () { R.walk(a("store"), "Storage is run for me, behind the scenes."); }, gorc: ["services-tools", "ict"], why: "Researcher-facing services are GORC's Services & Tools; enabling ones rest on compute, storage, network and AAI." },
+      { go: function () { R.walk(a("plan"), "Which DMP tool shall I use?"); }, gorc: ["services-tools"], why: "PRISM's tool categories; GORC classifies its tools and services with MaLDReTH 2.0." },
+      { go: function () { R.walk(a("communicate"), "And then I tell the world."); }, gorc: ["research-objects", "interop-standards"], why: "Another lifecycle, mapped onto the same wheel: a crosswalk." },
+      { go: function () { R.walk(a("maintain"), "My code needs care after release."); }, gorc: ["research-objects", "sustainability"], why: "Maintaining software keeps a research object usable." },
+      { go: function () { R.walk(a("access"), "Which EOSC service can I use?"); }, gorc: ["services-tools", "interop-standards"], why: "A shared classification of services is a convention." },
+      { go: function () { R.walk(a("conceptualise"), "Where would your tool help me?"); }, gorc: ["engagement", "governance"], why: "Tell us what is missing: the working group decides on the draft." }
+    ];
+  }
+  var tourRef = null; function tourOn() { return tourRef && tourRef.running(); }
+
   SPIIWheel.load("../taxonomy/research-landscape.jsonld").then(function (model) {
     M = model; G = SPIIWheel.geometry(M, OPTS);
     wheel.innerHTML = SPIIWheel.draw(M, OPTS);
+    R = SPIIResearcher.create(document.getElementById("walker"), { cx: 0, cy: 0, r: WALK_R });
+    R.walk(G.angle("conceptualise"), "");
+    GO = SPIIGorc.mount(document.getElementById("x-canvas"), { relations: GORC_REL });
+    var STORY = story();
     filter.insertAdjacentHTML("beforeend", '<button type="button" data-cw="">MaLDReTH only</button>' + Object.keys(M.crosswalks).map(function (k) { return '<button type="button" data-cw="' + k + '">' + esc(M.crosswalks[k].label) + "</button>"; }).join(""));
     filter.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; showCrosswalk(b.dataset.cw); });
     var pick = function (e) { var o = e.target.closest(".w-object"), s = e.target.closest(".w-slice"); if (o) showObject(o.dataset.object); else if (s) showSlice(s.dataset.id); };
@@ -252,8 +304,9 @@
     wheel.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); } });
     apply(); intro();
     var tour = SPIITour.create({ svg: svg, panel: panel, steps: steps(), home: HOME,
-      onStep: function (st) { mode = { reveal: st.reveal, chips: st.chips || null, object: st.object || null, focus: st.focus || null, selected: null }; apply(); if (st.open) showSlice(st.open); else if (st.chips) detail.innerHTML = "<h2>" + esc(M.crosswalks[st.chips].label) + "</h2>" + SPIIWheel.legend(M, M.crosswalks[st.chips]); else detail.innerHTML = '<p class="x-muted">Click the wheel at any time to look closer.</p>'; },
-      onStop: function () { mode = { reveal: "m spii objects subs persp", chips: null, object: null, selected: null }; apply(); intro(); } });
+      onStep: function (st, i) { var sy = STORY[i]; if (sy) { sy.go(); GO.light(sy.gorc, sy.why); } mode = { reveal: st.reveal, chips: st.chips || null, object: st.object || null, focus: st.focus || null, selected: null }; apply(); if (st.open) showSlice(st.open); else if (st.chips) detail.innerHTML = "<h2>" + esc(M.crosswalks[st.chips].label) + "</h2>" + SPIIWheel.legend(M, M.crosswalks[st.chips]); else detail.innerHTML = '<p class="x-muted">Click the wheel at any time to look closer.</p>'; },
+      onStop: function () { mode = { reveal: "m spii objects subs persp", chips: null, object: null, selected: null }; apply(); intro(); GO.light([]); R.say(""); } });
+    tourRef = tour;
     document.getElementById("x-start").addEventListener("click", function () { tour.start(); panel.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
     if (/[?&]tour=1/.test(location.search)) tour.start();
   }).catch(function (err) { detail.innerHTML = '<p>Could not load the taxonomy (' + esc(err.message) + '). <a href="../taxonomy/">Open the taxonomy page</a>.</p>'; });
