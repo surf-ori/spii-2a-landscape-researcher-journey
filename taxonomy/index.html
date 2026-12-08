@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SPII research landscape</title>
-  <meta name="description" content="The research activities SPII maps infrastructures on: the MaLDReTH research data lifecycle, extended, with icons and GORC service perspectives (SKOS, JSON-LD).">
+  <meta name="description" content="The research activities SPII maps infrastructures on: the MaLDReTH lifecycle read for research objects, with SPII additions, icons, GORC service perspectives and crosswalks (SKOS, JSON-LD).">
   <link rel="icon" type="image/svg+xml" href="https://surf-ori.github.io/spii-design-system/assets/favicon.svg">
   <link rel="stylesheet" href="https://surf-ori.github.io/spii-design-system/lib/oat.min.css">
   <link rel="stylesheet" href="https://surf-ori.github.io/spii-design-system/spii.css">
@@ -27,6 +27,12 @@
     .tx-cats li { margin-bottom: .35rem; }
     .tx-cats .tx-ex { color: var(--muted-foreground); }
     table.tx-map { width: 100%; font-size: .875rem; }
+    .tx-wrap { overflow-x: auto; }
+    .tx-subs { font-size: .8125rem; border-top: 1px solid var(--border); padding-top: .4rem; }
+    .tx-subs b { font-weight: 600; }
+    .tx-orig { font-size: .8125rem; }
+    .tx-orig summary { cursor: pointer; color: var(--muted-foreground); }
+    .tx-rel { color: var(--muted-foreground); font-size: .8125rem; }
     @media (max-width: 40rem) { .tx-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -35,15 +41,15 @@
     <div class="spii-shell spii-page-head__inner">
       <img src="https://surf-ori.github.io/spii-design-system/assets/hex/2a.svg" alt="" width="54" height="73">
       <div class="spii-page-head__text">
-        <p class="kicker">SPII 2A · Landscape of Open Science infrastructures · taxonomy · draft 0.1</p>
+        <p class="kicker">SPII 2A · Landscape of Open Science infrastructures · taxonomy · draft 0.2</p>
         <h1>Research landscape</h1>
-        <p class="byline">The research activities SPII maps Open Science infrastructures on: the twelve stages of the <b>MaLDReTH</b> research data lifecycle (RDA, 2024) with their official definitions, plus six activities beyond the data lifecycle. Each has an icon and a GORC service perspective. Machine-readable as SKOS in JSON-LD: <a href="research-landscape.jsonld"><code>research-landscape.jsonld</code></a>.</p>
+        <p class="byline">The research activities SPII maps Open Science infrastructures on: the twelve stages of the <b>MaLDReTH</b> lifecycle (RDA, 2024), read for all <b>research objects</b> rather than research data only, plus four activities that do not fit a MaLDReTH stage. Each has an icon and a GORC service perspective. Crosswalks place other lifecycles and the EOSC service classification on the same landscape. Machine-readable as SKOS in JSON-LD: <a href="research-landscape.jsonld"><code>research-landscape.jsonld</code></a>.</p>
       </div>
     </div>
   </header>
   <main class="spii-shell">
     <section class="spii-prose" style="max-width:none">
-      <p>A draft for discussion in the SPII working group. MaLDReTH definitions are quoted verbatim from <a href="https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf">Deliverable 1</a> (CC BY 4.0). Definitions of the SPII additions and the perspective of each activity are SPII drafts. Each MaLDReTH stage lists its tool categories with example tools, as returned by <a href="https://mal2-data-survey-cb27f6674f20.herokuapp.com/">PRISM</a> (MaLDReTH II) on 30 November 2026 (<a href="prism-categories.json">data</a>). The two perspectives follow the "Services &amp; Tools" element of the <a href="https://doi.org/10.15497/RDA00119">GORC International Model v1.1</a> (RDA, 2024; <a href="https://zenodo.org/records/14062994">Zenodo</a>): researcher-facing is its category "Services and Tools for direct research tasks", enabling is "Services and Tools that enable workflows and middleware". The GORC/MaLDReTH task force uses the same split (<a href="https://doi.org/10.5281/zenodo.19209076">Macneil, 2026</a>). MaLDReTH Deliverable 2 still referred to GORC's earlier Commons Attributes Model v0.5.</p>
+      <p>Version 0.2, a draft for discussion in the SPII working group (8 December 2026). It stays as close as possible to MaLDReTH and adds activities from other lifecycles only where they do not fit a MaLDReTH stage. MaLDReTH speaks of research data; SPII reads its stages for <b>research objects</b>, the term of GORC and EOSC, so that the lifecycles of other research object types fit on the same landscape: <a href="https://doi.org/10.5281/zenodo.49583">Kramer &amp; Bosman</a> for publications, the <a href="https://everse.software/RSQKit/life_cycle">research software lifecycle</a> (RSQKit) for software. Whoever maps a tool on the landscape first says which research object types it serves. Each MaLDReTH definition below is that reading; the verbatim definition from <a href="https://www.rd-alliance.org/wp-content/uploads/2024/09/D1_The-creation-of-a-harmonised-research-data-lifecycle-RDL-model-and-crosswalk-to-existing-models-.pdf">Deliverable 1</a> (CC BY 4.0) is one click away. The tool categories with example tools come from <a href="https://mal2-data-survey-cb27f6674f20.herokuapp.com/">PRISM</a> (MaLDReTH II), retrieved 30 November 2026 (<a href="prism-categories.json">data</a>). The two perspectives follow the "Services &amp; Tools" element of the <a href="https://doi.org/10.15497/RDA00119">GORC International Model v1.1</a>: researcher-facing is "Services and Tools for direct research tasks", enabling is "Services and Tools that enable workflows and middleware" (<a href="https://doi.org/10.5281/zenodo.19209076">Macneil, 2026</a>). Definitions of the SPII activities and all crosswalk mappings are SPII drafts.</p>
       <div id="tx"><p class="tx-note">Loading…</p></div>
     </section>
   </main>
@@ -59,7 +65,11 @@
         var c = byId[id];
         var tags = (c["dct:audience"] || []).map(function (a) { var k = a["@id"].split("#")[1]; return '<span class="tx-tag ' + k + '">' + esc(label(a["@id"])) + "</span>"; }).join("");
         var note = c["skos:scopeNote"] ? '<p class="tx-note">' + esc(val(c["skos:scopeNote"])) + "</p>" : "";
-        var cats = (c["skos:narrower"] || []).map(function (n) { return byId[n["@id"]]; }).filter(Boolean);
+        var nar = (c["skos:narrower"] || []).map(function (n) { return byId[n["@id"]]; }).filter(Boolean);
+        var cats = nar.filter(function (k) { return k["spii:role"] !== "sub-activity"; });
+        var subs = nar.filter(function (k) { return k["spii:role"] === "sub-activity"; });
+        var subHtml = subs.length ? '<div class="tx-subs">Includes ' + subs.map(function (k) { return "<b>" + esc(val(k["skos:prefLabel"])) + '</b> <span class="tx-code">' + esc(k["skos:notation"]) + "</span>: " + esc(val(k["skos:definition"])); }).join("<br>") + "</div>" : "";
+        var orig = c["spii:maldrethDefinition"] ? '<details class="tx-orig"><summary>MaLDReTH definition (verbatim)</summary><p>' + esc(val(c["spii:maldrethDefinition"])) + "</p></details>" : "";
         var catHtml = cats.length ? '<details class="tx-cats"><summary>' + cats.length + ' tool categories (PRISM)</summary><ul>' + cats.map(function (k) { return "<li><b>" + esc(val(k["skos:prefLabel"])) + "</b>: " + esc(val(k["skos:definition"])) + '<br><span class="tx-ex">e.g. ' + (k["skos:example"] || []).map(function (e) { return esc(val(e)); }).join(", ") + "</span></li>"; }).join("") + "</ul></details>" : "";
         return '<article class="tx-card"><div class="tx-head"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' + c["spii:iconSvg"] + '</svg><div><span class="tx-code">' + esc(c["skos:notation"]) + '</span><h3>' + esc(val(c["skos:prefLabel"])) + '</h3></div></div><p>' + esc(val(c["skos:definition"])) + "</p>" + note + '<div class="tx-tags">' + tags + "</div>" + catHtml + "</article>";
       }
@@ -69,14 +79,33 @@
       }
       var base = doc["@graph"][0]["@id"];
       var h = group(base + "/maldreth-lifecycle", "Stages M01–M12, in the order of the cycle (after Transform comes Conceptualise again). COLLECT, PROCESS, ANALYSE and STORE may repeat.");
-      h += group(base + "/beyond-the-data-lifecycle", "Activities SPII's landscape already had and MaLDReTH does not cover, so infrastructures for them stay on the map.");
+      h += group(base + "/beyond-the-data-lifecycle", "Activities that do not fit a MaLDReTH stage, so infrastructures for them stay on the map. Report, Manage &amp; Organise, Review and Curate, SPII additions until version 0.1, are now part of a MaLDReTH stage (shown on its card); Review &amp; Curate was split.");
+      var rel = function (n) {
+        var words = { exactMatch: "same as", closeMatch: "close to", broadMatch: "falls under", narrowMatch: "splits into", relatedMatch: "related to" };
+        return Object.keys(words).filter(function (r) { return n["skos:" + r]; }).map(function (r) { return '<span class="tx-rel">' + words[r] + "</span> " + n["skos:" + r].map(function (t) { return esc(label(t["@id"])); }).join(", "); }).join("<br>") || '<span class="tx-rel">no mapping</span>';
+      };
+      var inScheme = function (sid) { return doc["@graph"].filter(function (n) { return n["@type"] === "skos:Concept" && (n["skos:inScheme"] || {})["@id"] === sid; }); };
+      // research object types
+      var ot = byId[base + "/research-object-type"];
+      h += "<h2>" + esc(val(ot["skos:prefLabel"])) + "</h2><p>" + esc(val(ot["dct:description"])) + ' <span class="tx-note">' + esc(val(ot["skos:editorialNote"])) + '</span></p><div class="tx-wrap"><table class="tx-map"><thead><tr><th>Type</th><th>Lifecycle</th><th>In other vocabularies</th></tr></thead><tbody>' + inScheme(ot["@id"]).map(function (n) {
+        var life = n["spii:lifecycleModel"] ? esc(label(n["spii:lifecycleModel"]["@id"])) : '<span class="tx-note">' + esc(val(n["skos:scopeNote"])) + "</span>";
+        return "<tr><td><b>" + esc(val(n["skos:prefLabel"])) + "</b><br>" + esc(val(n["skos:definition"])) + "</td><td>" + life + "</td><td>" + esc(val(n["skos:note"]).replace(/^Equivalents: /, "")) + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+      // crosswalks
+      ["kramer-bosman-workflow", "research-software-lifecycle", "eosc-service-classification"].forEach(function (k) {
+        var sc = byId[base + "/" + k], srcs = (sc["dct:source"] || []).map(function (x) { return '<a href="' + esc(x["@id"]) + '">' + esc(x["@id"].replace(/^https?:\/\//, "")) + "</a>"; }).join(" · ");
+        h += "<h2>Crosswalk: " + esc(val(sc["skos:prefLabel"])) + "</h2><p>" + esc(val(sc["dct:description"])) + '</p><p class="tx-note">' + esc(val(sc["skos:editorialNote"])) + " Sources: " + srcs + '</p><div class="tx-wrap"><table class="tx-map"><thead><tr><th>' + esc(val(sc["skos:prefLabel"])) + "</th><th>On the SPII landscape</th></tr></thead><tbody>" + inScheme(sc["@id"]).map(function (n) {
+          var extra = [n["skos:definition"] ? "“" + esc(val(n["skos:definition"])) + "”" : "", n["spii:lifecycleCycle"] ? '<span class="tx-note">' + esc(n["spii:lifecycleCycle"]) + " cycle</span>" : "", n["skos:note"] ? '<span class="tx-note">' + esc(val(n["skos:note"])) + "</span>" : "", n["skos:example"] ? '<span class="tx-note">e.g. ' + n["skos:example"].map(function (e) { return esc(val(e)); }).join("; ") + "</span>" : "", n["skos:scopeNote"] ? '<span class="tx-note">' + esc(val(n["skos:scopeNote"])) + "</span>" : ""].filter(Boolean).join("<br>");
+          return "<tr><td><b>" + esc(val(n["skos:prefLabel"])) + "</b>" + (extra ? "<br>" + extra : "") + "</td><td>" + rel(n) + "</td></tr>";
+        }).join("") + "</tbody></table></div>";
+      });
       var ls = base + "/spii-landscape-2026";
       var rows = doc["@graph"].filter(function (n) { return (n["skos:inScheme"] || {})["@id"] === ls; }).map(function (n) {
-        var rel = ["exactMatch", "broadMatch", "narrowMatch"].filter(function (r) { return n["skos:" + r]; })[0];
-        var words = { exactMatch: "same as", broadMatch: "falls under", narrowMatch: "splits into" }[rel];
-        return "<tr><td>" + esc(val(n["skos:prefLabel"])) + "</td><td>" + words + "</td><td>" + n["skos:" + rel].map(function (t) { return esc(label(t["@id"])); }).join(", ") + "</td></tr>";
+        var r = ["exactMatch", "broadMatch", "narrowMatch"].filter(function (x) { return n["skos:" + x]; })[0];
+        var words = { exactMatch: "same as", broadMatch: "falls under", narrowMatch: "splits into" }[r];
+        return "<tr><td>" + esc(val(n["skos:prefLabel"])) + "</td><td>" + words + "</td><td>" + n["skos:" + r].map(function (t) { return esc(label(t["@id"])); }).join(", ") + "</td></tr>";
       }).join("");
-      h += '<h2>From the current landscape</h2><p>How the twelve activities the SPII tools use today map onto this taxonomy (for converting saved data).</p><table class="tx-map"><thead><tr><th>Now</th><th></th><th>In this taxonomy</th></tr></thead><tbody>' + rows + "</tbody></table>";
+      h += '<h2>From the previous landscape</h2><p>How the twelve activities the SPII tools used before this taxonomy map onto it (for converting saved data). A narrower activity counts for the stage it is part of.</p><table class="tx-map"><thead><tr><th>Now</th><th></th><th>In this taxonomy</th></tr></thead><tbody>' + rows + "</tbody></table>";
       document.getElementById("tx").innerHTML = h;
     }).catch(function () { document.getElementById("tx").innerHTML = '<p class="tx-note">Could not load research-landscape.jsonld. Open this page over http(s).</p>'; });
   })();
