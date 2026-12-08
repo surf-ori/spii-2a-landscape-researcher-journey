@@ -20,7 +20,7 @@
         "@language": "en"
       },
       "dct:description": {
-        "@value": "The research activities on which SPII maps Open Science infrastructures: the twelve stages of the MaLDReTH research data lifecycle (RDA, 2024), read for research objects rather than research data only, plus Assessment as a thirteenth stage (from Kramer & Bosman). The stages are grouped into before, during and after research. Each stage has an icon and a GORC service perspective (dct:audience), and tool classes from four vocabularies: the PRISM tool categories (MaLDReTH II, skos:narrower), the research activities of Kramer & Bosman with the tools their survey offered, the earlier SPII research activities and the EOSC service classification (skos:narrowMatch). Other lifecycles (Kramer & Bosman for publications, the research software lifecycle for software) are crosswalks laid over the stages as shells. Draft for discussion in the SPII working group.",
+        "@value": "The research activities on which SPII maps Open Science infrastructures: the twelve stages of the MaLDReTH research data lifecycle (RDA, 2024), read for research objects rather than research data only, plus Assessment as a thirteenth stage (from the Scholarly Communication Lifecycle (Bosman&Kramer)). The stages are grouped into before, during and after research. Each stage has an icon and a GORC service perspective (dct:audience), and tool classes from four vocabularies: the PRISM tool categories (MaLDReTH II, skos:narrower), the research activities of the Scholarly Communication Lifecycle (Bosman&Kramer) with the tools their survey offered, the earlier SPII research activities and the EOSC service classification (skos:narrowMatch). Other lifecycles (the Scholarly Communication Lifecycle (Bosman&Kramer) for publications, the research software lifecycle for software) are crosswalks laid over the stages as shells. Draft for discussion in the SPII working group.",
         "@language": "en"
       },
       "dct:created": {
@@ -1018,7 +1018,7 @@
       },
       "skos:notation": "S13",
       "skos:definition": {
-        "@value": "To evaluate research outputs, researchers and research projects, using qualitative and quantitative evidence, to inform recognition, funding and future research. Not a MaLDReTH stage: added by SPII as a thirteenth stage, from the Assessment phase of Kramer & Bosman's research workflow; it also feeds Fund.",
+        "@value": "To evaluate research outputs, researchers and research projects, using qualitative and quantitative evidence, to inform recognition, funding and future research. Not a MaLDReTH stage: added by SPII as a thirteenth stage, from the Assessment phase of the Scholarly Communication Lifecycle (Bosman&Kramer); it also feeds Fund.",
         "@language": "en"
       },
       "dct:audience": [
@@ -3051,11 +3051,11 @@
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow",
       "@type": "skos:ConceptScheme",
       "skos:prefLabel": {
-        "@value": "Kramer & Bosman research workflow",
+        "@value": "Scholarly Communication Lifecycle (Bosman&Kramer)",
         "@language": "en"
       },
       "dct:description": {
-        "@value": "The six phases of the research workflow in the 101 Innovations in Scholarly Communication survey (Bosman & Kramer, 2016), with the 17 research activities the survey asked about as examples (question text verbatim). SPII uses it as the lifecycle for research publications.",
+        "@value": "The six phases of the scholarly communication lifecycle (research workflow) in the 101 Innovations in Scholarly Communication survey (Bosman & Kramer, 2016), with the 17 research activities the survey asked about as examples (question text verbatim). SPII uses it as the lifecycle for research publications.",
         "@language": "en"
       },
       "dct:source": [
@@ -3067,7 +3067,7 @@
         }
       ],
       "skos:editorialNote": {
-        "@value": "Mapping and match ratings from the SPII working document 'MaLDReTH: stages, tool categories and tools' (Maurits van der Graaf, 22 November 2026): a first estimate for discussion. Phase names and examples from the English questionnaire in the Zenodo record (survey-questionnaire-all-languages.zip). Plan, Fund, Store and Transform have no counterpart in Kramer & Bosman.",
+        "@value": "Mapping and match ratings from the SPII working document 'MaLDReTH: stages, tool categories and tools' (Maurits van der Graaf, 22 November 2026): a first estimate for discussion. Phase names and examples from the English questionnaire in the Zenodo record (survey-questionnaire-all-languages.zip). Plan, Fund, Store and Transform have no counterpart in the Scholarly Communication Lifecycle.",
         "@language": "en"
       },
       "skos:hasTopConcept": [
@@ -3409,7 +3409,7 @@
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow/order",
       "@type": "skos:OrderedCollection",
       "skos:prefLabel": {
-        "@value": "Kramer & Bosman research workflow (in order)",
+        "@value": "Scholarly Communication Lifecycle (Bosman&Kramer) (in order)",
         "@language": "en"
       },
       "skos:memberList": {
@@ -4698,6 +4698,10 @@
           "@language": "en"
         },
         {
+          "@value": "PubMed",
+          "@language": "en"
+        },
+        {
           "@value": "Scopus",
           "@language": "en"
         },
@@ -4710,14 +4714,14 @@
           "@language": "en"
         },
         {
-          "@value": "PubMed",
-          "@language": "en"
-        },
-        {
           "@value": "Paperity",
           "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: Google Scholar 88%, Web of Science 41%, PubMed 40%, Scopus 26%, Mendeley 13%, WorldCat 11%, Paperity 3%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#conceptualise"
@@ -4727,11 +4731,16 @@
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 2A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 2A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -4759,15 +4768,11 @@
           "@language": "en"
         },
         {
-          "@value": "Pay per view on publisher platform",
-          "@language": "en"
-        },
-        {
           "@value": "ResearchGate",
           "@language": "en"
         },
         {
-          "@value": "Research4Life",
+          "@value": "E-mail the author",
           "@language": "en"
         },
         {
@@ -4775,25 +4780,38 @@
           "@language": "en"
         },
         {
-          "@value": "Deepdyve",
+          "@value": "Pay per view on publisher platform",
           "@language": "en"
         },
         {
-          "@value": "E-mail the author",
+          "@value": "Research4Life",
+          "@language": "en"
+        },
+        {
+          "@value": "Deepdyve",
           "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: Institutional access 87%, ResearchGate 46%, E-mail the author 27%, Open Access Button 27%, Pay per view on publisher platform 12%, Research4Life 1%, Deepdyve 1%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access"
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 2B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 2B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -4821,15 +4839,19 @@
           "@language": "en"
         },
         {
+          "@value": "ResearchGate",
+          "@language": "en"
+        },
+        {
           "@value": "JournalTOCs",
           "@language": "en"
         },
         {
-          "@value": "Browzine",
+          "@value": "Mendeley",
           "@language": "en"
         },
         {
-          "@value": "Mendeley",
+          "@value": "Browzine",
           "@language": "en"
         },
         {
@@ -4839,23 +4861,28 @@
         {
           "@value": "Sparrho",
           "@language": "en"
-        },
-        {
-          "@value": "ResearchGate",
-          "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: Google Scholar 49%, ResearchGate 38%, JournalTOCs 13%, Mendeley 7%, Browzine 2%, F1000 Prime 2%, Sparrho 0%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#conceptualise"
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 2C and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 2C and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -4887,7 +4914,7 @@
           "@language": "en"
         },
         {
-          "@value": "iAnnotate",
+          "@value": "Mendeley",
           "@language": "en"
         },
         {
@@ -4895,18 +4922,22 @@
           "@language": "en"
         },
         {
-          "@value": "UtopiaDocs",
-          "@language": "en"
-        },
-        {
-          "@value": "Mendeley",
+          "@value": "iAnnotate",
           "@language": "en"
         },
         {
           "@value": "Hypothes.is",
           "@language": "en"
+        },
+        {
+          "@value": "UtopiaDocs",
+          "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: Acrobat Reader 89%, using HTML view 40%, Mendeley 14%, ReadCube 6%, iAnnotate 2%, Hypothes.is 1%, UtopiaDocs 1%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#conceptualise"
@@ -4918,11 +4949,16 @@
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 2D and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 2D and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -4946,7 +4982,7 @@
       },
       "skos:example": [
         {
-          "@value": "R",
+          "@value": "Excel",
           "@language": "en"
         },
         {
@@ -4954,11 +4990,11 @@
           "@language": "en"
         },
         {
-          "@value": "Matlab",
+          "@value": "R",
           "@language": "en"
         },
         {
-          "@value": "Excel",
+          "@value": "Matlab",
           "@language": "en"
         },
         {
@@ -4974,6 +5010,10 @@
           "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: Excel 70%, SPSS 34%, R 18%, Matlab 15%, iPython Notebook 4%, ROpenSci 1%, DHbox 0%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#analyse"
@@ -4985,11 +5025,16 @@
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 3A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 3A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -5017,6 +5062,18 @@
           "@language": "en"
         },
         {
+          "@value": "Scientific Protocols",
+          "@language": "en"
+        },
+        {
+          "@value": "Protocol Online",
+          "@language": "en"
+        },
+        {
+          "@value": "Protocols.io",
+          "@language": "en"
+        },
+        {
           "@value": "myExperiment",
           "@language": "en"
         },
@@ -5025,22 +5082,14 @@
           "@language": "en"
         },
         {
-          "@value": "Protocols.io",
-          "@language": "en"
-        },
-        {
           "@value": "Benchfly",
-          "@language": "en"
-        },
-        {
-          "@value": "Scientific Protocols",
-          "@language": "en"
-        },
-        {
-          "@value": "Protocol Online",
           "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: Open Science Framework 6%, Scientific Protocols 3%, Protocol Online 2%, Protocols.io 2%, myExperiment 2%, BenchLing 1%, Benchfly 1%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
@@ -5052,11 +5101,16 @@
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 3B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 3B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -5088,10 +5142,6 @@
           "@language": "en"
         },
         {
-          "@value": "Authorea",
-          "@language": "en"
-        },
-        {
           "@value": "LaTeX",
           "@language": "en"
         },
@@ -5104,21 +5154,34 @@
           "@language": "en"
         },
         {
+          "@value": "Authorea",
+          "@language": "en"
+        },
+        {
           "@value": "Scalar",
           "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: Word 90%, Google Drive/Docs 32%, LaTeX 18%, Scrivener 3%, Overleaf (=WriteLaTeX) 2%, Authorea 1%, Scalar 0%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 4A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 4A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -5146,6 +5209,10 @@
           "@language": "en"
         },
         {
+          "@value": "Mendeley",
+          "@language": "en"
+        },
+        {
           "@value": "Zotero",
           "@language": "en"
         },
@@ -5154,33 +5221,38 @@
           "@language": "en"
         },
         {
-          "@value": "Mendeley",
-          "@language": "en"
-        },
-        {
           "@value": "Papers",
-          "@language": "en"
-        },
-        {
-          "@value": "REfME",
           "@language": "en"
         },
         {
           "@value": "Citavi",
           "@language": "en"
+        },
+        {
+          "@value": "REfME",
+          "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: EndNote 36%, Mendeley 19%, Zotero 14%, RefWorks 11%, Papers 7%, Citavi 4%, REfME 1%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 4B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 4B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -5204,11 +5276,7 @@
       },
       "skos:example": [
         {
-          "@value": "arXiv",
-          "@language": "en"
-        },
-        {
-          "@value": "PubMed Central",
+          "@value": "ResearchGate",
           "@language": "en"
         },
         {
@@ -5216,22 +5284,30 @@
           "@language": "en"
         },
         {
-          "@value": "bioRxiv",
-          "@language": "en"
-        },
-        {
           "@value": "I share working papers",
           "@language": "en"
         },
         {
-          "@value": "ResearchGate",
+          "@value": "PubMed Central",
+          "@language": "en"
+        },
+        {
+          "@value": "arXiv",
           "@language": "en"
         },
         {
           "@value": "SSRN",
           "@language": "en"
+        },
+        {
+          "@value": "bioRxiv",
+          "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: ResearchGate 44%, Institutional repository 28%, I share working papers 11%, PubMed Central 11%, arXiv 7%, SSRN 4%, bioRxiv 1%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
@@ -5244,11 +5320,16 @@
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 5A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 5A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -5280,11 +5361,7 @@
           "@language": "en"
         },
         {
-          "@value": "Zenodo",
-          "@language": "en"
-        },
-        {
-          "@value": "Dryad",
+          "@value": "BitBucket",
           "@language": "en"
         },
         {
@@ -5292,14 +5369,22 @@
           "@language": "en"
         },
         {
-          "@value": "Pangaea",
+          "@value": "Dryad",
           "@language": "en"
         },
         {
-          "@value": "BitBucket",
+          "@value": "Zenodo",
+          "@language": "en"
+        },
+        {
+          "@value": "Pangaea",
           "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: GitHub 12%, Figshare 5%, BitBucket 3%, Dataverse 3%, Dryad 2%, Zenodo 2%, Pangaea 1%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
@@ -5312,11 +5397,16 @@
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 5B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 5B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -5344,19 +5434,7 @@
           "@language": "en"
         },
         {
-          "@value": "DOAJ",
-          "@language": "en"
-        },
-        {
           "@value": "Scopus",
-          "@language": "en"
-        },
-        {
-          "@value": "Sherpa Romeo",
-          "@language": "en"
-        },
-        {
-          "@value": "QOAM",
           "@language": "en"
         },
         {
@@ -5364,21 +5442,42 @@
           "@language": "en"
         },
         {
+          "@value": "DOAJ",
+          "@language": "en"
+        },
+        {
+          "@value": "Sherpa Romeo",
+          "@language": "en"
+        },
+        {
           "@value": "Journalysis",
+          "@language": "en"
+        },
+        {
+          "@value": "QOAM",
           "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: JCR (impact factors) 29%, Scopus 21%, SCImago Journal Rank 9%, DOAJ 9%, Sherpa Romeo 5%, Journalysis 4%, QOAM 1%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 5C and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 5C and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -5418,29 +5517,38 @@
           "@language": "en"
         },
         {
+          "@value": "F1000Research",
+          "@language": "en"
+        },
+        {
           "@value": "Data journal",
           "@language": "en"
         },
         {
           "@value": "Winnower",
           "@language": "en"
-        },
-        {
-          "@value": "F1000Research",
-          "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: Topical journal (traditional publisher) 66%, Topical journal (OA publisher) 26%, Megajournal (traditional publisher) 21%, Megajournal (OA publisher) 16%, F1000Research 2%, Data journal 1%, Winnower 1%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#publish"
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 5D and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 5D and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -5464,19 +5572,11 @@
       },
       "skos:example": [
         {
-          "@value": "Speakerdeck",
-          "@language": "en"
-        },
-        {
           "@value": "Slideshare",
           "@language": "en"
         },
         {
-          "@value": "F1000Posters",
-          "@language": "en"
-        },
-        {
-          "@value": "ScienceOpen Posters",
+          "@value": "Vimeo",
           "@language": "en"
         },
         {
@@ -5484,25 +5584,42 @@
           "@language": "en"
         },
         {
-          "@value": "Zenodo",
+          "@value": "ScienceOpen Posters",
           "@language": "en"
         },
         {
-          "@value": "Vimeo",
+          "@value": "F1000Posters",
+          "@language": "en"
+        },
+        {
+          "@value": "Speakerdeck",
+          "@language": "en"
+        },
+        {
+          "@value": "Zenodo",
           "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: Slideshare 16%, Vimeo 5%, Figshare 4%, ScienceOpen Posters 2%, F1000Posters 2%, Speakerdeck 1%, Zenodo 1%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 6A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 6A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -5526,11 +5643,11 @@
       },
       "skos:example": [
         {
-          "@value": "Wikipedia",
+          "@value": "Twitter",
           "@language": "en"
         },
         {
-          "@value": "ResearchBlogging.org",
+          "@value": "Wikipedia",
           "@language": "en"
         },
         {
@@ -5538,11 +5655,11 @@
           "@language": "en"
         },
         {
-          "@value": "Kudos",
+          "@value": "ResearchBlogging.org",
           "@language": "en"
         },
         {
-          "@value": "FameLab",
+          "@value": "Kudos",
           "@language": "en"
         },
         {
@@ -5550,21 +5667,30 @@
           "@language": "en"
         },
         {
-          "@value": "Twitter",
+          "@value": "FameLab",
           "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: Twitter 27%, Wikipedia 17%, Wordpress 15%, ResearchBlogging.org 4%, Kudos 2%, Pint of Science 1%, FameLab 1%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 6B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 6B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -5588,11 +5714,11 @@
       },
       "skos:example": [
         {
-          "@value": "Google Scholar Citations",
+          "@value": "ResearchGate",
           "@language": "en"
         },
         {
-          "@value": "ResearchGate",
+          "@value": "Google Scholar Citations",
           "@language": "en"
         },
         {
@@ -5604,11 +5730,11 @@
           "@language": "en"
         },
         {
-          "@value": "ResearcherID",
+          "@value": "Profile page at own institution",
           "@language": "en"
         },
         {
-          "@value": "Profile page at own institution",
+          "@value": "ResearcherID",
           "@language": "en"
         },
         {
@@ -5616,6 +5742,10 @@
           "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: ResearchGate 55%, Google Scholar Citations 52%, ORCID 28%, Academia.edu 27%, Profile page at own institution 24%, ResearcherID 12%, My Science Work 1%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
@@ -5627,11 +5757,16 @@
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 6C and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 6C and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -5655,15 +5790,15 @@
       },
       "skos:example": [
         {
+          "@value": "PubMed Commons",
+          "@language": "en"
+        },
+        {
           "@value": "Peerage of Science",
           "@language": "en"
         },
         {
           "@value": "Publons",
-          "@language": "en"
-        },
-        {
-          "@value": "PubMed Commons",
           "@language": "en"
         },
         {
@@ -5675,14 +5810,18 @@
           "@language": "en"
         },
         {
-          "@value": "RubriQ",
+          "@value": "Academic Karma",
           "@language": "en"
         },
         {
-          "@value": "Academic Karma",
+          "@value": "RubriQ",
           "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: PubMed Commons 4%, Peerage of Science 4%, Publons 3%, PubPeer 3%, PaperCritic 2%, Academic Karma 1%, RubriQ 1%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#assessment"
@@ -5694,11 +5833,16 @@
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 7A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 7A and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
@@ -5722,11 +5866,11 @@
       },
       "skos:example": [
         {
-          "@value": "JCR (impact factor)",
+          "@value": "Web of Science",
           "@language": "en"
         },
         {
-          "@value": "Altmetric",
+          "@value": "JCR (impact factor)",
           "@language": "en"
         },
         {
@@ -5734,7 +5878,7 @@
           "@language": "en"
         },
         {
-          "@value": "ImpactStory",
+          "@value": "Altmetric",
           "@language": "en"
         },
         {
@@ -5742,25 +5886,34 @@
           "@language": "en"
         },
         {
-          "@value": "Web of Science",
+          "@value": "Harzing Publish or Perish",
           "@language": "en"
         },
         {
-          "@value": "Harzing Publish or Perish",
+          "@value": "ImpactStory",
           "@language": "en"
         }
       ],
+      "skos:scopeNote": {
+        "@value": "Respondents of the survey (2015-2016, n = 20,663) who chose each tool: Web of Science 33%, JCR (impact factor) 33%, Scopus 27%, Altmetric 12%, PLoS article level metrics 6%, Harzing Publish or Perish 3%, ImpactStory 3%. Counted from the sheet 'Survey data cleaned' of the survey's analysis template.",
+        "@language": "en"
+      },
       "skos:broadMatch": [
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#assessment"
         }
       ],
       "spii:role": "tool-class",
-      "dct:source": {
-        "@id": "https://doi.org/10.5281/zenodo.49583"
-      },
+      "dct:source": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.49583"
+        },
+        {
+          "@id": "https://101innovations.wordpress.com/wp-content/uploads/2016/10/analysis-template-survey-data-cleaned-global-ili4.xlsx"
+        }
+      ],
       "skos:editorialNote": {
-        "@value": "Survey question 7B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016); several tools have since changed or closed. The stage it falls under is a SPII draft.",
+        "@value": "Survey question 7B and its seven preset tools, verbatim from the variable lists of the 101 Innovations survey (2015-2016), in order of use; several tools have since changed or closed. The stage it falls under is a SPII draft.",
         "@language": "en"
       }
     },
