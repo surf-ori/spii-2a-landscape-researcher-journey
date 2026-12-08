@@ -162,6 +162,12 @@
         "@language": "en"
       },
       "spii:gorcCategory": "Services and Tools for direct research tasks",
+      "spii:iconSvg": "<path d=\"M9 8l-4 4 4 4M15 8l4 4-4 4M13.5 5l-3 14\"/>",
+      "spii:iconViewBox": "0 0 24 24",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/gorc/services.svg"
+      },
+      "spii:iconFrom": "SPII design system, GORC element 'services' (icon from the DURF GORC profile)",
       "skos:note": {
         "@value": "Corresponds to the GORC International Model v1.1 Services & Tools category 'Services and Tools for direct research tasks'.",
         "@language": "en"
@@ -197,6 +203,12 @@
         "@language": "en"
       },
       "spii:gorcCategory": "Services and Tools that enable workflows and middleware",
+      "spii:iconSvg": "<path d=\"M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0M7 5a2 2 0 1 1-4 0a2 2 0 1 1 4 0M21 5a2 2 0 1 1-4 0a2 2 0 1 1 4 0M7 19a2 2 0 1 1-4 0a2 2 0 1 1 4 0M21 19a2 2 0 1 1-4 0a2 2 0 1 1 4 0M6.5 6.5l3.2 3.2M17.5 6.5l-3.2 3.2M6.5 17.5l3.2-3.2M17.5 17.5l-3.2-3.2\"/>",
+      "spii:iconViewBox": "0 0 24 24",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/gorc/ict.svg"
+      },
+      "spii:iconFrom": "SPII design system, GORC element 'ict' (icon from the DURF GORC profile)",
       "skos:note": {
         "@value": "Corresponds to the GORC International Model v1.1 Services & Tools category 'Services and Tools that enable workflows and middleware'.",
         "@language": "en"

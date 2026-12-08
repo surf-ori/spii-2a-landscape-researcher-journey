@@ -21,6 +21,8 @@
     .tx-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
     .tx-tag { font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--border); }
     .tx-tag.enabling { border-style: dashed; }
+    .tx-tag { display: inline-flex; align-items: center; gap: .3rem; }
+    .tx-tag svg { width: .95rem; height: .95rem; flex: none; }
     .tx-cats { font-size: .8125rem; border-top: 1px solid var(--border); padding-top: .4rem; }
     .tx-cats summary { cursor: pointer; font-weight: 600; }
     .tx-cats ul { margin: .4rem 0 0; padding-left: 1.1rem; }
@@ -63,7 +65,7 @@
       var label = function (id) { return byId[id] ? val(byId[id]["skos:prefLabel"]) : id; };
       function card(id) {
         var c = byId[id];
-        var tags = (c["dct:audience"] || []).map(function (a) { var k = a["@id"].split("#")[1]; return '<span class="tx-tag ' + k + '">' + esc(label(a["@id"])) + "</span>"; }).join("");
+        var tags = (c["dct:audience"] || []).map(function (a) { var k = a["@id"].split("#")[1], pn = byId[a["@id"]] || {}; return '<span class="tx-tag ' + k + '">' + (pn["spii:iconSvg"] ? '<svg viewBox="' + (pn["spii:iconViewBox"] || "0 0 20 20") + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + pn["spii:iconSvg"] + "</svg>" : "") + esc(label(a["@id"])) + "</span>"; }).join("");
         var note = c["skos:scopeNote"] ? '<p class="tx-note">' + esc(val(c["skos:scopeNote"])) + "</p>" : "";
         var nar = (c["skos:narrower"] || []).map(function (n) { return byId[n["@id"]]; }).filter(Boolean);
         var cats = nar.filter(function (k) { return k["spii:role"] !== "sub-activity"; });

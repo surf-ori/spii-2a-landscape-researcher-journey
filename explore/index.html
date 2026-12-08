@@ -153,7 +153,7 @@
         <button type="button" data-layer="persp" aria-pressed="true">GORC perspective</button>
       </div>
       <div class="x-canvas" id="x-canvas"><svg class="canvas" id="canvas" viewBox="-600 -590 1200 1180" role="img" aria-labelledby="canvas-title"><title id="canvas-title">The SPII research landscape as a wheel of research activities, with the lifecycles of publications and software as shells</title><g id="wheel"></g><g id="shells"></g><g id="walker"></g></svg></div>
-      <div class="x-legend x-key"><span><i style="background:var(--land-m)"></i>MaLDReTH stage</span><span><i style="background:var(--land-cycle)"></i>Repeating cycle</span><span><i style="background:var(--land-spii)"></i>Assessment (SPII)</span><span><i class="ph"></i>Before · during · after</span><span><i class="kb"></i>Kramer &amp; Bosman (publications)</span><span><i class="rsq"></i>Research software lifecycle</span></div>
+      <div class="x-legend x-key"><span><i style="background:var(--land-m)"></i>MaLDReTH stage</span><span><i style="background:var(--land-cycle)"></i>Repeating cycle</span><span><i style="background:var(--land-spii)"></i>Assessment (SPII)</span><span><i class="ph"></i>Before · during · after</span><span id="x-persp-key"></span><span><i class="kb"></i>Kramer &amp; Bosman (publications)</span><span><i class="rsq"></i>Research software lifecycle</span></div>
     </div>
     <aside class="x-side">
       <div class="x-card" id="t-panel" hidden aria-live="polite"></div>
@@ -216,7 +216,7 @@
     if (R && !tourOn()) R.walk(G.angle(id), "");
     var k = KIND[s.kind], ph = M.phases.filter(function (p) { return p.items.indexOf(id) >= 0; })[0];
     var h = '<div class="x-head-row">' + iconSvg(s.icon, 36, k[1]) + '<div><span class="x-code">' + esc(s.notation) + '</span><h2 style="margin:0">' + esc(s.label) + "</h2></div></div>";
-    h += '<p><span class="x-tag" style="border-color:' + k[1] + ";color:" + k[1] + '">' + k[0] + "</span>" + (ph ? '<span class="x-tag">' + esc(ph.label) + "</span>" : "") + s.audience.map(function (a) { return '<span class="x-tag">' + esc(M.perspectives[a] || a) + "</span>"; }).join("") + "</p>";
+    h += '<p><span class="x-tag" style="border-color:' + k[1] + ";color:" + k[1] + '">' + k[0] + "</span>" + (ph ? '<span class="x-tag">' + esc(ph.label) + "</span>" : "") + s.audience.map(function (a) { var ic = M.perspIcons[a]; return '<span class="x-tag">' + (ic && ic.svg ? '<svg viewBox="' + ic.viewBox + '" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15rem;margin-right:.25rem">' + ic.svg + "</svg>" : "") + esc(M.perspectives[a] || a) + "</span>"; }).join("") + "</p>";
     h += "<p>" + esc(first(s.def)) + "</p>";
     h += "<details><summary>Full definition</summary><p>" + esc(s.def) + "</p>" + (s.original ? '<p class="x-muted"><b>MaLDReTH (verbatim):</b> ' + esc(s.original) + "</p>" : "") + (s.scope ? '<p class="x-muted">' + esc(s.scope) + "</p>" : "") + "</details>";
     s.classes.forEach(function (c) {
@@ -284,7 +284,7 @@
         text: "<p>One stage is missing from MaLDReTH: <b>Assessment</b>, evaluating research outputs, researchers and projects. It comes from Kramer &amp; Bosman's research workflow, and it also feeds Fund.</p>",
         say: "One stage is missing in MaLDReTH: assessment. Evaluating research outputs, researchers and projects. It comes from the research workflow of Kramer and Bosman, and it feeds back into funding. So we add it as a thirteenth stage." },
       { title: "Who uses the service?", reveal: "m phases objects spii persp", cam: HOME,
-        text: "<p>The inner ring shows the <b>GORC</b> perspective: solid for services researchers use themselves (researcher-facing), dashed for services that work behind the scenes (enabling).</p>",
+        text: "<p>The inner ring and the small icons show the <b>GORC</b> perspective: <b>researcher-facing</b> services that researchers use themselves (solid, with the icon of GORC's Services &amp; Tools) and <b>enabling</b> services that work behind the scenes (dashed, with the icon of GORC's Compute, Storage, Network, AAI).</p>",
         say: "The inner ring shows who uses a service, following GORC. Solid: researcher-facing. Dashed: enabling, behind the scenes." },
       { title: "Tool classes under each stage", reveal: "m phases objects spii persp", focus: ["publish"], cam: zoom(["store", "publish", "preserve"], 190), open: "publish",
         text: "<p>Under each stage sit <b>tool classes</b> from three vocabularies: the <b>PRISM</b> tool categories of MaLDReTH II, the earlier <b>SPII research activities</b>, and the <b>EOSC service classification</b>.</p><p>For Publish: " + pub.classes.map(function (c) { return c.items.map(function (t) { return esc(t.label); }).join(", "); }).filter(Boolean).join("; ") + ".</p><p>So <i>Review</i> sits under Publish, <i>Curate</i> under Preserve, <i>Evaluate &amp; Monitor</i> under Assessment, <i>Communicate</i> under Share.</p>",
@@ -324,6 +324,7 @@
   SPIIWheel.load("../taxonomy/research-landscape.jsonld").then(function (model) {
     M = model; G = SPIIWheel.geometry(M, OPTS);
     wheel.innerHTML = SPIIWheel.draw(M, OPTS);
+    document.getElementById("x-persp-key").outerHTML = ["researcher-facing", "enabling"].map(function (k) { var ic = M.perspIcons[k]; return ic && ic.svg ? '<span><svg viewBox="' + ic.viewBox + '" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.2rem;margin-right:.3rem">' + ic.svg + "</svg>" + esc(M.perspectives[k]) + "</span>" : ""; }).join("");
     shellsG.innerHTML = SPIIWheel.shells(M, ["kramer-bosman-workflow", "research-software-lifecycle"], OPTS);
     R = SPIIResearcher.create(document.getElementById("walker"), { cx: 0, cy: 0, r: WALK_R });
     R.walk(G.angle("conceptualise"), "");

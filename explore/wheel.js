@@ -79,10 +79,11 @@
         }) };
     });
     var persp = {};
-    g.filter(function (n) { return /\/gorc-perspective#/.test(n["@id"]); }).forEach(function (n) { persp[short(n["@id"])] = val(n["skos:prefLabel"]); });
+    var perspIcons = {};
+    g.filter(function (n) { return /\/gorc-perspective#/.test(n["@id"]); }).forEach(function (n) { persp[short(n["@id"])] = val(n["skos:prefLabel"]); perspIcons[short(n["@id"])] = { svg: n["spii:iconSvg"] || "", viewBox: n["spii:iconViewBox"] || "0 0 20 20" }; });
     return { base: base, version: scheme["owl:versionInfo"], groups: [{ id: "m", label: colLabel("maldreth-lifecycle"), items: m }, { id: "spii", label: colLabel("beyond-the-data-lifecycle"), items: beyond }],
       cycle: cycle, phases: phases, phasesNote: phaseCol ? val(phaseCol["skos:scopeNote"]) : "", slices: slices, byId: concepts, objects: objects, objectScheme: ot ? { label: val(ot["skos:prefLabel"]), description: val(ot["dct:description"]), note: val(ot["skos:editorialNote"]) } : null,
-      crosswalks: crosswalks, perspectives: persp, up: up };
+      crosswalks: crosswalks, perspectives: persp, perspIcons: perspIcons, up: up };
   }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 
@@ -116,7 +117,7 @@
 
   /* The wheel. Layers (each a <g> with a class, so a page can show, hide or dim them with CSS):
      .w-slices   one <g class="w-slice" data-id data-kind> per activity: band, outline, icon and label
-     .w-persp    a thin outer band per slice: solid for researcher-facing, dashed for enabling
+     .w-persp    a thin band inside each slice (solid: researcher-facing, dashed: enabling) and the perspective icons
      .w-subs     small tags on Plan, Publish and Preserve for the SPII activities they now include
      .w-centre   the hub, with the research object types around its centre
      .w-chips    empty: pages put crosswalk tags here with SPIIWheel.chips() */
@@ -144,6 +145,13 @@
       var en = sl.audience.indexOf("enabling") >= 0, rf = sl.audience.indexOf("researcher-facing") >= 0;
       if (rf) s += '<path d="' + G.arc(i, o.r0 - 12, o.r0 - 4) + '" class="p-rf"/>';
       if (en) s += '<path d="' + G.arc(i, o.r0 - 22, o.r0 - 14) + '" class="p-en"/>';
+      // the perspective icons (GORC Services & Tools for researcher-facing, Compute, Storage, Network, AAI for enabling), near the inner edge of the slice
+      var ks = (rf ? ["researcher-facing"] : []).concat(en ? ["enabling"] : []), mid = (i + 0.5) / G.n, span = 1 / G.n;
+      ks.forEach(function (k, j) {
+        var ic = model.perspIcons && model.perspIcons[k]; if (!ic || !ic.svg) return;
+        var off = ks.length > 1 ? (j ? 0.2 : -0.2) * span : 0, p = G.polar(mid + off, o.r0 + 26), sz = 20;
+        s += '<svg class="p-icon p-icon-' + k + '" x="' + (p[0] - sz / 2).toFixed(1) + '" y="' + (p[1] - sz / 2).toFixed(1) + '" width="' + sz + '" height="' + sz + '" viewBox="' + ic.viewBox + '" fill="none" stroke="var(--w-on-band, #fff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic.svg + "<title>" + esc(model.perspectives[k]) + "</title></svg>";
+      });
     });
     s += "</g>";
     // before, during and after research: a ring just outside the stages, with its label along the arc
