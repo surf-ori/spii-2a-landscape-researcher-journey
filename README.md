@@ -26,6 +26,7 @@ Open an issue to propose a correction, flag a gap, or suggest an addition. See t
 - **Mapping.** A mapping from the twelve activities the SPII tools used before (`skos:exactMatch`, `broadMatch`, `narrowMatch`).
 
 [`explore/`](explore/) ([open](https://surf-ori.github.io/spii-2a-landscape-researcher-journey/explore/)) shows the taxonomy as an interactive wheel with a guided tour, told from the researcher who walks it (progressive disclosure: MaLDReTH stages, the repeating cycle, research object types, SPII additions, folded-in activities, GORC perspectives, PRISM tool categories and the crosswalks). It reads the JSON-LD live. A researcher walks the wheel and tells the story, and a small GORC honeycomb lights up the essential elements of the GORC research commons that each step is about (click it to see GORC large, with each element's description from the GORC International Model v1.1). Shared with the 3A guidelines explainer, which loads them from this site, so keep their interfaces stable:
+- **Main circle**: buttons above the wheel swap the MaLDReTH stages for another lifecycle in the middle (the Scholarly Communication Lifecycle, the open science practices, with one block per practice, dark when observable in open research information, or the research software lifecycle); the MaLDReTH stages then lie round it as a shell (`SPIIWheel.recentre`);
 - the wheel itself is drawn by the design system's `spii-wheel.js` (https://surf-ori.github.io/spii-design-system/spii-wheel.js), from the taxonomy;
 - `explore/tour.js`: camera and tour steps over one SVG;
 - `explore/researcher.js`: the walking researcher with a speech bubble;
@@ -40,7 +41,7 @@ Created by Maurice Vanderfeesten ([ORCID](https://orcid.org/0000-0001-6397-4759)
 With thanks to:
 - Maurits van der Graaf, for the SPII landscape model: the mapping of other lifecycles onto the MaLDReTH stages and its match ratings (working document, 22 November 2026);
 - Rory Macneil ([ORCID](https://orcid.org/0000-0002-8429-096X)), for the discussion of MaLDReTH, PRISM and GORC;
-- Louise Bezuidenhout, for pointing us to the open science practices of Bosman, Kramer and colleagues;
+- Louise Bezuidenhout ([ORCID](https://orcid.org/0000-0003-4328-3963)), for pointing us to the open science practices of Bosman, Kramer and colleagues;
 - Jeroen Bosman ([ORCID](https://orcid.org/0000-0001-5796-2727)) and Bianca Kramer ([ORCID](https://orcid.org/0000-0002-5965-6560)), whose openly licensed work on research workflows, tools and open science practices is used throughout (101 Innovations in Scholarly Communication).
 
 Sources and their licences are named per scheme in the taxonomy (`dct:source`, `dct:license`). The code was written with AI assistance (Claude Code); content and mappings are drafts for discussion in the SPII working group.
