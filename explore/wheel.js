@@ -3,10 +3,11 @@
    Shared by the 2A landscape explainer and the 3A guidelines explainer:
      SPIIWheel.load(url)                -> Promise of a model
      SPIIWheel.draw(model, opts)        -> SVG markup (a <g>) of the wheel
+     SPIIWheel.shellOuter(model, ids, opts) -> outer radius of the shells
      SPIIWheel.geometry(model, opts)    -> { angle(id), point(id, r), polar(frac, r), arc(i, r0, r1) }
      SPIIWheel.shells(model, ids, opts) -> SVG markup of other lifecycles laid over the stages as outer arcs
-   The wheel: the MaLDReTH stages plus Assessment; a ring for before, during and after research; the hub with the
-   research object types. Tool classes per stage come from four vocabularies (PRISM, Scholarly Communication Lifecycle (Bosman&Kramer), SPII activities, EOSC).
+   The wheel, from the centre out: the hub with the research object types; a ring of GORC icons; the MaLDReTH stages
+   plus Assessment; shells; the research phases (before, during, after) as chevrons. Tool classes per stage come from four vocabularies (PRISM, Scholarly Communication Lifecycle (Bosman&Kramer), SPII activities, EOSC).
    Colours come from CSS custom properties on the page: --land-m, --land-cycle, --land-spii.
    No dependencies. */
 (function () {
@@ -116,68 +117,75 @@
   }
   var COLOUR = { m: "var(--land-m)", cycle: "var(--land-cycle)", spii: "var(--land-spii)" };
 
-  /* The wheel. Layers (each a <g> with a class, so a page can show, hide or dim them with CSS):
-     .w-slices   one <g class="w-slice" data-id data-kind> per activity: band, outline, icon and label
-     .w-persp    a thin band inside each slice (solid: researcher-facing, dashed: enabling) and the perspective icons
-     .w-subs     small tags on Plan, Publish and Preserve for the SPII activities they now include
-     .w-centre   the hub, with the research object types around its centre
+  /* The wheel, from the centre out (each layer a <g> with a class, so a page can show, hide or dim it with CSS):
+     .w-centre   the hub, with the research object types
+     .w-persp    a ring of GORC icons per stage: Services & Tools (researcher-facing), Compute, Storage, Network, AAI (enabling)
+     .w-slices   one <g class="w-slice" data-id data-kind> per stage: band, code (inner end), icon with its name under it (outer end)
+     .w-phases   the research phases (before, during, after) as curved chevrons; opts.phaseR sets their inner radius
+                 (default just outside the stages; a page with shells puts them outside the shells: SPIIWheel.shellOuter)
      .w-chips    empty: pages put crosswalk tags here with SPIIWheel.chips() */
   function draw(model, opts) {
     var G = geometry(model, opts), o = G.o, s = '<g class="w-wheel">';
-    s += '<g class="w-slices">';
-    model.slices.forEach(function (sl, i) {
-      var c = COLOUR[sl.kind], mid = (i + 0.5) / G.n;
-      var lp = G.polar(mid, o.r1 + (o.phases === false ? 40 : 62));
-      var words = sl.label.split(" & ");
-      s += '<g class="w-slice" data-id="' + sl.id + '" data-kind="' + sl.kind + '" tabindex="0" role="button" aria-label="' + esc(sl.label) + '">';
-      s += '<path class="w-band" d="' + G.arc(i, o.r0, o.r1) + '" fill="' + c + '"/>';
-      s += '<path class="w-hit" d="' + G.arc(i, o.r0, o.r1 + 78, 0) + '" fill="transparent"/>';
-      s += icon(sl.icon, G.polar(mid, o.r1 - 34)[0], G.polar(mid, o.r1 - 34)[1], 30, "var(--w-on-band, #fff)");
-      s += '<text class="w-label" x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 5 - (words.length - 1) * 9).toFixed(1) + '" text-anchor="middle" fill="' + c + '">' +
-        words.map(function (w, k) { return '<tspan x="' + lp[0].toFixed(1) + '" dy="' + (k ? 19 : 0) + '">' + esc(w + (k < words.length - 1 ? " &" : "")) + "</tspan>"; }).join("") + "</text>";
-      var cp = G.polar(mid, o.r1 - 66);
-      s += '<text class="w-code" x="' + cp[0].toFixed(1) + '" y="' + (cp[1] + 4).toFixed(1) + '" text-anchor="middle">' + esc(sl.notation) + "</text>";
-      s += "</g>";
-    });
-    s += "</g>";
-    // GORC perspective: a band just inside the wheel's outer edge
-    s += '<g class="w-persp">';
-    model.slices.forEach(function (sl, i) {
-      var en = sl.audience.indexOf("enabling") >= 0, rf = sl.audience.indexOf("researcher-facing") >= 0;
-      if (rf) s += '<path d="' + G.arc(i, o.r0 - 12, o.r0 - 4) + '" class="p-rf"/>';
-      if (en) s += '<path d="' + G.arc(i, o.r0 - 22, o.r0 - 14) + '" class="p-en"/>';
-      // the perspective icons (GORC Services & Tools for researcher-facing, Compute, Storage, Network, AAI for enabling), near the inner edge of the slice
-      var ks = (rf ? ["researcher-facing"] : []).concat(en ? ["enabling"] : []), mid = (i + 0.5) / G.n, span = 1 / G.n;
-      ks.forEach(function (k, j) {
-        var ic = model.perspIcons && model.perspIcons[k]; if (!ic || !ic.svg) return;
-        var off = ks.length > 1 ? (j ? 0.2 : -0.2) * span : 0, p = G.polar(mid + off, o.r0 + 26), sz = 20;
-        s += '<svg class="p-icon p-icon-' + k + '" x="' + (p[0] - sz / 2).toFixed(1) + '" y="' + (p[1] - sz / 2).toFixed(1) + '" width="' + sz + '" height="' + sz + '" viewBox="' + ic.viewBox + '" fill="none" stroke="var(--w-on-band, #fff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic.svg + "<title>" + esc(model.perspectives[k]) + "</title></svg>";
-      });
-    });
-    s += "</g>";
-    // before, during and after research: a ring just outside the stages, with its label along the arc
-    if (o.phases !== false && model.phases.length) {
-      s += '<g class="w-phases">';
-      model.phases.forEach(function (ph, k) {
-        var i0 = G.index(ph.items[0]), i1 = G.index(ph.items[ph.items.length - 1]);
-        if (i0 == null || i1 == null) return;
-        s += '<path class="w-phase" data-phase="' + ph.id + '" d="' + band(G, i0, i1 + 1, o.r1 + 6, o.r1 + 28) + '"/>';
-        s += arcText(G, "w-ph-" + (o.idp || "") + k, i0 / G.n, (i1 + 1) / G.n, o.r1 + 17, ph.label, "w-phase-label");
-      });
-      s += "</g>";
-    }
     // the hub with the research object types
-    s += '<g class="w-centre"><circle cx="' + o.cx + '" cy="' + o.cy + '" r="' + (o.r0 - 26) + '" class="w-hub"/>';
+    var hubR = o.r0 - 40;
+    s += '<g class="w-centre"><circle cx="' + o.cx + '" cy="' + o.cy + '" r="' + hubR + '" class="w-hub"/>';
     s += '<text class="w-hub-title" x="' + o.cx + '" y="' + (o.cy - 4) + '" text-anchor="middle">Research</text><text class="w-hub-title" x="' + o.cx + '" y="' + (o.cy + 20) + '" text-anchor="middle">objects</text>';
     s += '<g class="w-objects">';
     model.objects.forEach(function (ob, k) {
-      var a = k / model.objects.length - 0.5 / model.objects.length, p = [o.cx + (o.r0 - 58) * Math.cos(a * 2 * Math.PI - Math.PI / 2), o.cy + (o.r0 - 58) * Math.sin(a * 2 * Math.PI - Math.PI / 2)];
+      var rr = hubR - 32, a = k / model.objects.length - 0.5 / model.objects.length, p = [o.cx + rr * Math.cos(a * 2 * Math.PI - Math.PI / 2), o.cy + rr * Math.sin(a * 2 * Math.PI - Math.PI / 2)];
       var ic = ob.icon || (window.SPII && SPII.researchObject && SPII.researchObject(ob.id) ? SPII.researchObject(ob.id).svg : "");
       s += '<g class="w-object" data-object="' + ob.id + '" tabindex="0" role="button" aria-label="' + esc(ob.label) + '"><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="21"/>' + icon(ic, p[0], p[1], 24, "currentColor") + "<title>" + esc(ob.label) + "</title></g>";
     });
     s += "</g></g>";
+    // GORC perspective: a ring between the hub and the stages, with the GORC icon(s) of each stage
+    s += '<g class="w-persp">';
+    model.slices.forEach(function (sl, i) {
+      var ks = ["researcher-facing", "enabling"].filter(function (k) { return sl.audience.indexOf(k) >= 0; }), mid = (i + 0.5) / G.n, span = 1 / G.n, rr = (hubR + o.r0) / 2;
+      s += '<g class="p-cell" data-id="' + sl.id + '" data-audience="' + ks.join(" ") + '"><path class="p-seg" d="' + G.arc(i, hubR + 4, o.r0 - 3) + '"/>';
+      ks.forEach(function (k, j) {
+        var ic = model.perspIcons && model.perspIcons[k]; if (!ic || !ic.svg) return;
+        var off = ks.length > 1 ? (j ? 0.2 : -0.2) * span : 0, pt = G.polar(mid + off, rr), sz = 24;
+        s += '<svg class="p-icon p-icon-' + k + '" x="' + (pt[0] - sz / 2).toFixed(1) + '" y="' + (pt[1] - sz / 2).toFixed(1) + '" width="' + sz + '" height="' + sz + '" viewBox="' + ic.viewBox + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>' + esc(model.perspectives[k] || k) + "</title>" + ic.svg + "</svg>";
+      });
+      s += "</g>";
+    });
+    s += "</g>";
+    // the stages: code at the inner end, icon with its name under it at the outer end
+    s += '<g class="w-slices">';
+    model.slices.forEach(function (sl, i) {
+      var c = COLOUR[sl.kind], mid = (i + 0.5) / G.n, cc = G.polar(mid, o.r1 - 58), ip = [cc[0], cc[1] - 12], lp = [cc[0], cc[1] + 22], cp = G.polar(mid, o.r0 + 17);
+      var words = sl.label.split(" & ");
+      s += '<g class="w-slice" data-id="' + sl.id + '" data-kind="' + sl.kind + '" tabindex="0" role="button" aria-label="' + esc(sl.label) + '">';
+      s += '<path class="w-band" d="' + G.arc(i, o.r0, o.r1) + '" fill="' + c + '"/>';
+      s += '<path class="w-hit" d="' + G.arc(i, o.r0, o.r1, 0) + '" fill="transparent"/>';
+      s += icon(sl.icon, ip[0], ip[1], 34, "var(--w-on-band, #fff)");
+      s += '<text class="w-label" x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 5 - (words.length - 1) * 8).toFixed(1) + '" text-anchor="middle" fill="var(--w-on-band, #fff)">' +
+        words.map(function (w, k) { return '<tspan x="' + lp[0].toFixed(1) + '" dy="' + (k ? 16 : 0) + '">' + esc(w + (k < words.length - 1 ? " &" : "")) + "</tspan>"; }).join("") + "</text>";
+      s += '<text class="w-code" x="' + cp[0].toFixed(1) + '" y="' + (cp[1] + 4).toFixed(1) + '" text-anchor="middle">' + esc(sl.notation) + "</text>";
+      s += "</g>";
+    });
+    s += "</g>";
+    // the research phases: curved chevrons that fall into each other
+    if (o.phases !== false && model.phases.length) {
+      var pr0 = o.phaseR || o.r1 + 4, pr1 = pr0 + 28;
+      s += '<g class="w-phases">';
+      model.phases.forEach(function (ph, k) {
+        var i0 = G.index(ph.items[0]), i1 = G.index(ph.items[ph.items.length - 1]);
+        if (i0 == null || i1 == null) return;
+        s += '<path class="w-phase" data-phase="' + ph.id + '" d="' + chevron(G, i0 / G.n, (i1 + 1) / G.n, pr0, pr1) + '"><title>' + esc(ph.label) + "</title></path>";
+        var tip = 16 / ((pr0 + pr1) / 2) / (2 * Math.PI);
+        s += arcText(G, "w-ph-" + (o.idp || "") + k, i0 / G.n + tip, (i1 + 1) / G.n, (pr0 + pr1) / 2, ph.label, "w-phase-label");
+      });
+      s += "</g>";
+    }
     s += '<g class="w-chips"></g></g>';
     return s;
+  }
+  // a curved chevron from fraction f0 to f1 between radii r0 and r1: a notch at the start, a point at the end
+  function chevron(G, f0, f1, r0, r1) {
+    var rm = (r0 + r1) / 2, t = 16 / rm / (2 * Math.PI), a0 = f0 + 0.0025, a1 = f1 - 0.0025, large = a1 - a0 > 0.5 ? 1 : 0;
+    var p = [G.polar(a0, r1), G.polar(a1, r1), G.polar(a1 + t, rm), G.polar(a1, r0), G.polar(a0, r0), G.polar(a0 + t, rm)];
+    return "M" + f(p[0]) + "A" + r1 + "," + r1 + " 0 " + large + " 1 " + f(p[1]) + "L" + f(p[2]) + "L" + f(p[3]) + "A" + r0 + "," + r0 + " 0 " + large + " 0 " + f(p[4]) + "L" + f(p[5]) + "Z";
   }
 
   // a band from fraction f0 to f1 between radii r0 and r1 (slice indexes i0..i1)
@@ -194,8 +202,13 @@
   /* Other lifecycles as shells round the wheel, after the SPII landscape model of Maurits van der Graaf:
      each phase is an arc over the stage(s) it maps to (exact, close or broad matches), labelled along the arc.
      Phases with the same shell label (spii:shellLabel) share one arc. ids: crosswalk ids, innermost first. */
+  var SH = { gap: 5, band: 26, lane: 29, between: 3 };
+  // the outer radius of the shells for these crosswalks (pages put the research phases just outside it)
+  function shellOuter(model, ids, opts) {
+    shells(model, ids, opts); return shells.last;
+  }
   function shells(model, ids, opts) {
-    var G = geometry(model, opts), o = G.o, s = '<g class="w-shells">', r = o.r1 + (opts.phases === false ? 84 : 104);
+    var G = geometry(model, opts), o = G.o, s = '<g class="w-shells">', r = o.r1 + SH.gap;
     ids.forEach(function (cid, ci) {
       var cw = model.crosswalks[cid]; if (!cw) return;
       // group items into arcs: contiguous runs of stages; items with the same shell label share an arc
@@ -216,13 +229,14 @@
       });
       s += '<g class="w-shell" data-cw="' + cid + '">';
       arcs.forEach(function (a, k) {
-        var r0 = r + a.lane * 30, r1 = r0 + 26, q = a.items.map(function (it) { return it.quality; }).filter(Boolean)[0] || "";
+        var r0 = r + a.lane * SH.lane, r1 = r0 + SH.band, q = a.items.map(function (it) { return it.quality; }).filter(Boolean)[0] || "";
         s += '<g class="w-shell-arc" data-cw="' + cid + '" data-items="' + a.items.map(function (it) { return it.id; }).join(" ") + '" data-quality="' + esc(q.toLowerCase()) + '" tabindex="0" role="button" aria-label="' + esc(a.label + " (" + cw.label + ")") + '"><path d="' + band(G, a.i0, a.i1 + 1, r0, r1) + '"/>' +
           arcText(G, "w-sh-" + (o.idp || "") + cid + "-" + k, a.i0 / G.n, (a.i1 + 1) / G.n, (r0 + r1) / 2, a.label, "w-shell-label") + "<title>" + esc(a.items.map(function (it) { return it.label + (it.quality ? " (" + it.quality + ")" : ""); }).join(", ")) + "</title></g>";
       });
       s += "</g>";
-      r += (lanes.length || 1) * 30 + 10;
+      r += (lanes.length || 1) * SH.lane + SH.between;
     });
+    shells.last = r - SH.between;
     return s + "</g>";
   }
 
@@ -254,5 +268,5 @@
     }).join("") + "</ol>";
   }
 
-  window.SPIIWheel = { TAX: TAX, load: load, parse: parse, draw: draw, shells: shells, chips: chips, legend: legend, geometry: geometry, esc: esc };
+  window.SPIIWheel = { TAX: TAX, load: load, parse: parse, draw: draw, shells: shells, shellOuter: shellOuter, chips: chips, legend: legend, geometry: geometry, esc: esc };
 })();

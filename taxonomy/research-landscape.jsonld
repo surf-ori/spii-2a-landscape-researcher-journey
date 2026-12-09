@@ -2886,7 +2886,7 @@
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/research-phases",
       "@type": "skos:OrderedCollection",
       "skos:prefLabel": {
-        "@value": "Before, during and after research",
+        "@value": "Research phases",
         "@language": "en"
       },
       "skos:scopeNote": {
