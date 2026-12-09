@@ -35,6 +35,14 @@
   .x-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 1fr); gap: 1.25rem; margin-top: 1.5rem; align-items: start; }
   @media (max-width: 860px) { .x-body { grid-template-columns: 1fr; } }
   .x-frame { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; }
+  .x-centre { border-bottom: 1px dashed var(--border); }
+  .x-link { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+  .x-frame.is-alt #x-filter, .x-frame.is-alt .x-legend.x-key { display: none; }
+  .x-alt-key { display: none; } .x-frame.is-alt .x-alt-key { display: flex; }
+  svg.canvas[data-reveal~="alt"] .w-shell[data-cw="maldreth"] { opacity: 1; pointer-events: auto; }
+  .w-shell[data-cw="maldreth"] { --sh: var(--shell-m); }
+  svg.canvas .w-slice.has-blocks .w-band { fill-opacity: .1 !important; }
+  svg.canvas .w-slice.has-blocks .w-code { fill: var(--text) !important; }
   .x-frame svg.canvas { display: block; width: 100%; height: auto; aspect-ratio: 1040 / 960; font-family: var(--font-sans, system-ui, sans-serif); color: var(--text); }
   .x-filter { display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem .75rem; border-bottom: 1px solid var(--border); align-items: center; font-size: .8125rem; }
   .x-filter b { color: var(--muted); font-weight: 600; margin-right: .2rem; }
@@ -111,9 +119,9 @@
   .x-foot { margin-top: 2rem; color: var(--muted); font-size: .875rem; max-width: 60rem; }
   a { color: var(--accent); }
   /* v0.3: phases ring, shells, tool classes */
-  :root { --shell-kb: #722f4a; --shell-rsq: #2e5f8f; --phase: #c9d6cf; }
-  :root[data-theme="dark"] { --shell-kb: #d68aa8; --shell-rsq: #8db8e2; --phase: #2d3a33; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shell-kb: #d68aa8; --shell-rsq: #8db8e2; --phase: #2d3a33; } }
+  :root { --shell-kb: #722f4a; --shell-rsq: #2e5f8f; --phase: #c9d6cf; --shell-m: #4f7f69; }
+  :root[data-theme="dark"] { --shell-kb: #d68aa8; --shell-rsq: #8db8e2; --phase: #2d3a33; --shell-m: #8cc7a8; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shell-kb: #d68aa8; --shell-rsq: #8db8e2; --phase: #2d3a33; --shell-m: #8cc7a8; } }
   .w-phase { fill: var(--phase); stroke: var(--surface); stroke-width: 2; }
   .w-phase-label { font: 700 12px var(--font-sans, sans-serif); letter-spacing: .08em; text-transform: uppercase; fill: var(--text); }
   .w-shell-arc path:first-child { fill: var(--sh); fill-opacity: .88; stroke: var(--surface); stroke-width: 2; }
@@ -176,6 +184,12 @@
   </header>
   <div class="x-body">
     <div class="x-frame">
+      <div class="x-filter x-centre" id="x-centre" role="group" aria-label="Main circle"><b>Main circle:</b>
+        <button type="button" data-centre="maldreth" aria-pressed="true">MaLDReTH stages</button>
+        <button type="button" data-centre="kb" aria-pressed="false">Scholarly Communication Lifecycle</button>
+        <button type="button" data-centre="osp" aria-pressed="false">Open science practices</button>
+        <button type="button" data-centre="rsq" aria-pressed="false">Software lifecycle</button>
+      </div>
       <div class="x-filter" id="x-filter" aria-label="Layers on the wheel"><b>Show:</b>
         <button type="button" data-layer="phases" aria-pressed="true">Research phases</button>
         <button type="button" data-layer="kb" aria-pressed="true">Scholarly Communication Lifecycle</button>
@@ -183,6 +197,7 @@
         <button type="button" data-layer="persp" aria-pressed="true">GORC perspective</button>
       </div>
       <div class="x-canvas" id="x-canvas"><svg class="canvas" id="canvas" viewBox="-600 -590 1200 1180" role="img" aria-labelledby="canvas-title"><title id="canvas-title">The SPII research landscape as a wheel of research activities, with the lifecycles of publications and software as shells</title><g id="wheel"></g><g id="shells"></g><g id="walker"></g></svg></div>
+      <div class="x-legend x-alt-key" id="x-alt-key"></div>
       <div class="x-legend x-key"><span><i style="background:var(--land-m)"></i>MaLDReTH stage</span><span><i style="background:var(--land-cycle)"></i>Repeating cycle</span><span><i style="background:var(--land-spii)"></i>Assessment (SPII)</span><span><i class="ph"></i>Research phases (before · during · after)</span><span id="x-persp-key"></span><span><i class="kb"></i>Scholarly Communication Lifecycle (Bosman&amp;Kramer) (publications)</span><span><i class="rsq"></i>Research software lifecycle</span></div>
     </div>
     <aside class="x-side">
@@ -211,7 +226,7 @@
   </section>
   <p id="t-live" class="sr-only" aria-live="polite"></p>
   <p class="x-foot">Data: the <a href="../taxonomy/">SPII research landscape taxonomy</a> (draft, <a href="../taxonomy/research-landscape.jsonld">SKOS JSON-LD</a>), read live by this page. The shells and their match ratings follow the SPII landscape model by Maurits van der Graaf (working document, 22 November 2026). Icons: <a href="https://surf-ori.github.io/spii-design-system/">SPII design system</a>. A draft for discussion in the SPII working group. Feedback: the button at the bottom right.</p>
-  <p class="x-foot">With thanks to Maurits van der Graaf (SPII landscape model), Rory Macneil (MaLDReTH, PRISM and GORC), Louise Bezuidenhout (who pointed us to the open science practices), and Jeroen Bosman and Bianca Kramer, whose openly licensed work on research workflows, tools and open science practices is used here. See the <a href="https://github.com/surf-ori/spii-2a-landscape-researcher-journey#acknowledgements">acknowledgements</a>.</p>
+  <p class="x-foot">With thanks to Maurits van der Graaf (SPII landscape model), Rory Macneil (MaLDReTH, PRISM and GORC), <a href="https://orcid.org/0000-0003-4328-3963">Louise Bezuidenhout</a> (who pointed us to the open science practices), and Jeroen Bosman and Bianca Kramer, whose openly licensed work on research workflows, tools and open science practices is used here. See the <a href="https://github.com/surf-ori/spii-2a-landscape-researcher-journey#acknowledgements">acknowledgements</a>.</p>
 </main>
 <script src="https://surf-ori.github.io/spii-design-system/spii-wheel.js"></script>
 <script src="tour.js"></script>
@@ -308,7 +323,7 @@
     detail.innerHTML = h;
   }
   function intro() {
-    detail.innerHTML = "<h2>Explore the wheel</h2><p>Click a stage for its definition and tool classes, a shell for how another lifecycle maps onto the stages, or a research object type in the centre.</p><p class=\"x-muted\">" + M.groups[0].items.length + " MaLDReTH stages plus " + M.groups[1].items.map(function (id) { return esc(M.byId[id].label); }).join(", ") + ". Taxonomy version " + esc(M.version) + ".</p>";
+    detail.innerHTML = "<h2>Explore the wheel</h2><p>Click a stage for its definition and tool classes, a shell for how another lifecycle maps onto the stages, or a research object type in the centre. Under <b>Main circle</b>, put another lifecycle in the middle, such as the open science practices, with the MaLDReTH stages as a shell round it.</p><p class=\"x-muted\">" + M.groups[0].items.length + " MaLDReTH stages plus " + M.groups[1].items.map(function (id) { return esc(M.byId[id].label); }).join(", ") + ". Taxonomy version " + esc(M.version) + ".</p>";
   }
 
   // ---------- the tour ----------
@@ -380,6 +395,72 @@
   // ---------- open science practices (taxonomy scheme open-science-practices) ----------
   var OSP = null;
   var OSP_STAGES = [["conceptualise","Conceptualise"],["plan","Plan"],["fund","Fund"],["collect","Collect"],["process","Process"],["analyse","Analyse"],["store","Store"],["publish","Publish"],["preserve","Preserve"],["share","Share"],["access","Access"],["transform","Transform"],["assessment","Assessment"],["","Open education (no stage)"]];
+  /* ---- swap the main circle: another lifecycle in the middle, the MaLDReTH stages as a shell round it ---- */
+  var DOC = null, CENTRE = "maldreth", M2 = null, CW_ID = { kb: "kramer-bosman-workflow", rsq: "research-software-lifecycle" };
+  var OSP_SCALE = [{ id: "survey", label: "Needs a survey or self-assessment" }, { id: "ori", label: "Observable in open research information" }];
+  function ospCentre() {
+    // the practice groups, each over the stages that hold at least three of its practices (one or two: related)
+    return { id: "osp", label: "Open science practices (Bosman et al., 2026)", items: OSP.groups.filter(function (g) { return g.id !== "group-various"; }).map(function (g) {
+      var c = {}; OSP.items.forEach(function (r) { if (r.group === g.id && r.stage) c[r.stage] = (c[r.stage] || 0) + 1; });
+      var ks = Object.keys(c);
+      return { id: g.id, label: g.label, kind: g.id === "group-open-education" ? "cycle" : g.id === "group-assessment" ? "spii" : "m",
+        strong: ks.filter(function (k) { return c[k] >= 3; }), weak: ks.filter(function (k) { return c[k] < 3; }) };
+    }) };
+  }
+  function centreModel(c) {
+    if (c === "osp") return ospCentre();
+    var cw = M.crosswalks[CW_ID[c]];
+    return { id: cw.id, label: cw.label, items: cw.items.map(function (it) { return Object.assign({}, it, { kind: it.strong.length === 1 && it.strong[0] === "assessment" ? "spii" : "m" }); }) };
+  }
+  function setCentre(c) {
+    if (tourOn()) tour.stop();
+    CENTRE = c; svg.closest(".x-frame").classList.toggle("is-alt", c !== "maldreth");
+    document.querySelectorAll("#x-centre [data-centre]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.centre === c)); });
+    if (c === "maldreth") {
+      M2 = null; wheel.innerHTML = SPIIWheel.draw(M, OPTS);
+      shellsG.innerHTML = SPIIWheel.shells(M, ["kramer-bosman-workflow", "research-software-lifecycle"], OPTS);
+      R.show(); mode = { reveal: ALL, focus: null, selected: null, object: null }; apply(); intro(); GO.light([]); return;
+    }
+    var cw = centreModel(c), o = Object.assign({}, OPTS, { phases: false, idp: "alt-" });
+    M2 = SPIIWheel.recentre(M, cw);
+    if (c === "osp") {
+      o.blocks = {}; o.scale = OSP_SCALE; o.blockCols = 4;
+      cw.items.forEach(function (g) { o.blocks[g.id] = OSP.items.filter(function (r) { return r.group === g.id; }).sort(function (a, b) { return b.ori - a.ori; }).map(function (r) { return { level: r.ori ? "ori" : "survey", label: r.notation + " " + r.label }; }); });
+    }
+    wheel.innerHTML = SPIIWheel.draw(M2, o);
+    shellsG.innerHTML = SPIIWheel.shells(M2, ["maldreth"], o);
+    R.hide(); mode = { reveal: "m spii objects alt", focus: null, selected: null, object: null }; apply(); GO.light([]);
+    document.getElementById("x-alt-key").innerHTML = (c === "osp" ? SPIIWheel.scaleLegend(OSP_SCALE).replace(/<li><svg width="14" height="14" aria-hidden="true"><rect x="1"[\s\S]*?<\/li>/, "") : "") + '<span><i style="background:var(--shell-m)"></i>MaLDReTH stages, laid over as a shell</span>';
+    detail.innerHTML = "<h2>" + esc(cw.label) + "</h2><p>" + (c === "osp" ? "The eight groups of open science practices are the main circle. Each block is one practice: dark if it leaves traces in open research information, light if it needs a survey or self-assessment. Hover a block for the practice." : "This lifecycle is the main circle now.") + " Round it, the <b>MaLDReTH stages</b> as a shell: each stage lies over the " + (c === "osp" ? "groups that hold at least three of its practices" : "phases that map onto it") + ". Click a segment or a stage.</p>" + '<p><button type="button" class="x-link" data-centre="maldreth">Back to the MaLDReTH stages</button></p>';
+  }
+  function showSeg(id) {
+    var cw = centreModel(CENTRE), it = cw.items.filter(function (x) { return x.id === id; })[0]; if (!it) return;
+    mode.selected = id; apply();
+    wheel.querySelectorAll(".w-slice").forEach(function (g) { g.classList.toggle("is-selected", g.dataset.id === id); });
+    var lab = function (sid) { return M.byId[sid] ? M.byId[sid].label : sid; };
+    var h = '<p class="x-muted">' + esc(cw.label) + "</p><h2 style=\"margin:.2rem 0\">" + esc(it.label) + (it.quality ? ' <span class="w-q">' + esc(it.quality) + "</span>" : "") + "</h2>";
+    if (it.def) h += "<p>" + esc(it.def) + "</p>";
+    if (it.examples && it.examples.length) h += '<p class="x-muted">e.g. ' + esc(it.examples.join("; ")) + "</p>";
+    h += "<p><b>Lies over:</b> " + (it.strong.length ? it.strong.map(lab).map(esc).join(", ") : "no stage") + (it.weak && it.weak.length ? '<br><span class="x-muted">related: ' + it.weak.map(lab).map(esc).join(", ") + "</span>" : "") + "</p>";
+    if (it.why) h += '<p class="x-muted">' + esc(it.why) + "</p>";
+    var g = DOC ? DOC["@graph"] : [], val = function (x) { return x && typeof x === "object" ? x["@value"] : x; }, arr = function (x) { return Array.isArray(x) ? x : x ? [x] : []; };
+    if (CENTRE === "kb" && DOC) {
+      var kbId = M.base + "/kramer-bosman-workflow#" + id;
+      var acts = g.filter(function (n) { return (n["skos:broader"] || {})["@id"] === kbId; });
+      var fns = g.filter(function (n) { return arr(n["skos:relatedMatch"]).some(function (x) { return x["@id"] === kbId; }) && /tool-functions#/.test(n["@id"]); });
+      if (acts.length) h += "<details open><summary>Survey activities (" + acts.length + ')</summary><ul class="x-tc">' + acts.map(function (n) { return "<li><b>" + esc(val(n["skos:prefLabel"])) + '</b> <span class="x-code">' + esc(n["skos:notation"]) + "</span>" + (n["skos:scopeNote"] ? '<br><span class="x-muted">' + esc(val(n["skos:scopeNote"]).split(". Counted")[0].replace(/^.*?each tool: /, "")) + "</span>" : "") + "</li>"; }).join("") + "</ul></details>";
+      if (fns.length) h += "<details><summary>Tool functions (" + fns.length + ')</summary><ul class="x-tc">' + fns.map(function (n) { return "<li>" + esc(val(n["skos:prefLabel"])) + ' <span class="x-code">' + esc(n["skos:notation"]) + "</span></li>"; }).join("") + "</ul></details>";
+      var grp = OSP ? OSP.groups.filter(function (x) { return x.id === "group-" + (id === "outreach" ? "outreach-engagement" : id); })[0] : null;
+      if (grp) { var ps = OSP.items.filter(function (r) { return r.group === grp.id; }); h += "<details><summary>Open science practices (" + ps.length + ')</summary><ul class="x-tc">' + ps.map(function (r) { return "<li>" + esc(r.label) + (r.ori ? ' <span class="osp-tag">ORI</span>' : "") + "</li>"; }).join("") + "</ul></details>"; }
+    }
+    if (CENTRE === "osp" && OSP) {
+      var ps2 = OSP.items.filter(function (r) { return r.group === id; }), nori = ps2.filter(function (r) { return r.ori; }).length;
+      h += "<p>" + ps2.length + " practices, " + nori + " observable in open research information.</p>";
+      h += '<details open><summary>Practices</summary><ul class="x-tc">' + ps2.map(function (r) { return "<li>" + esc(r.label) + ' <span class="x-code">' + esc(r.notation) + "</span>" + (r.ori ? ' <span class="osp-tag">ORI</span>' : "") + (r.stage ? '<br><span class="x-muted">under ' + esc(lab(r.stage)) + "</span>" : "") + "</li>"; }).join("") + "</ul></details>";
+    }
+    h += '<p><button type="button" class="x-link" data-centre="maldreth">Back to the MaLDReTH stages</button></p>';
+    detail.innerHTML = h;
+  }
   function ospParse(doc) {
     var g = doc["@graph"], val = function (x) { return x && typeof x === "object" ? x["@value"] : x; }, arr = function (x) { return Array.isArray(x) ? x : x ? [x] : []; };
     var sid = g.filter(function (n) { return /\/open-science-practices$/.test(n["@id"]); })[0]; if (!sid) return null;
@@ -442,7 +523,7 @@
     [fg, fsel, fo].forEach(function (e) { e.addEventListener("change", render); }); q.addEventListener("input", render); render();
   }
 
-  Promise.all([SPIIWheel.load("../taxonomy/research-landscape.jsonld"), fetch("../taxonomy/research-landscape.jsonld").then(function (r) { return r.json(); }).then(ospParse).catch(function () { return null; })]).then(function (res) {
+  Promise.all([SPIIWheel.load("../taxonomy/research-landscape.jsonld"), fetch("../taxonomy/research-landscape.jsonld").then(function (r) { return r.json(); }).then(function (d) { DOC = d; return ospParse(d); }).catch(function () { return null; })]).then(function (res) {
     var model = res[0]; OSP = res[1]; ospRender();
     M = model; G = SPIIWheel.geometry(M, OPTS);
     OPTS.phaseR = SPIIWheel.shellOuter(M, ["kramer-bosman-workflow", "research-software-lifecycle"], OPTS) + 5;
@@ -461,9 +542,14 @@
     });
     var pick = function (e) {
       var o = e.target.closest(".w-object"), s = e.target.closest(".w-slice"), a = e.target.closest(".w-shell-arc");
-      if (o) showObject(o.dataset.object); else if (a) showArc(a.dataset.cw, a.dataset.items.split(" ")); else if (s) showSlice(s.dataset.id);
+      if (o) showObject(o.dataset.object);
+      else if (a && a.dataset.cw === "maldreth") showSlice(a.dataset.items.split(" ")[0]);
+      else if (a) showArc(a.dataset.cw, a.dataset.items.split(" "));
+      else if (s && CENTRE !== "maldreth") showSeg(s.dataset.id);
+      else if (s) showSlice(s.dataset.id);
     };
     svg.addEventListener("click", pick);
+    document.addEventListener("click", function (e) { var b = e.target.closest("[data-centre]"); if (b && M) setCentre(b.dataset.centre); });
     svg.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && !tourOn()) { e.preventDefault(); pick(e); } });
     apply(); intro();
     tour = SPIITour.create({ svg: svg, panel: panel, steps: steps(), home: HOME,
@@ -476,7 +562,7 @@
         else detail.innerHTML = '<p class="x-muted">Click the wheel at any time to look closer.</p>';
       },
       onStop: function () { mode = { reveal: ALL, focus: null, selected: null, object: null }; apply(); intro(); GO.light([]); R.say(""); } });
-    document.getElementById("x-start").addEventListener("click", function () { tour.start(); panel.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    document.getElementById("x-start").addEventListener("click", function () { if (CENTRE !== "maldreth") setCentre("maldreth"); tour.start(); panel.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
     if (/[?&]tour=1/.test(location.search)) tour.start();
   }).catch(function (err) { detail.innerHTML = '<p>Could not load the taxonomy (' + esc(err.message) + '). <a href="../taxonomy/">Open the taxonomy page</a>.</p>'; });
 })();
