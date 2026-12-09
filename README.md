@@ -23,7 +23,7 @@ Open an issue to propose a correction, flag a gap, or suggest an addition. See t
 - **Mapping.** A mapping from the twelve activities the SPII tools used before (`skos:exactMatch`, `broadMatch`, `narrowMatch`).
 
 [`explore/`](explore/) ([open](https://surf-ori.github.io/spii-2a-landscape-researcher-journey/explore/)) shows the taxonomy as an interactive wheel with a guided tour, told from the researcher who walks it (progressive disclosure: MaLDReTH stages, the repeating cycle, research object types, SPII additions, folded-in activities, GORC perspectives, PRISM tool categories and the crosswalks). It reads the JSON-LD live. A researcher walks the wheel and tells the story, and a small GORC honeycomb lights up the essential elements of the GORC research commons that each step is about (click it to see GORC large, with each element's description from the GORC International Model v1.1). Shared with the 3A guidelines explainer, which loads them from this site, so keep their interfaces stable:
-- `explore/wheel.js`: draws the wheel from the taxonomy;
+- the wheel itself is drawn by the design system's `spii-wheel.js` (https://surf-ori.github.io/spii-design-system/spii-wheel.js), from the taxonomy;
 - `explore/tour.js`: camera and tour steps over one SVG;
 - `explore/researcher.js`: the walking researcher with a speech bubble;
 - `explore/gorc.js`: the GORC minimap; the ten elements, their icons and the honeycomb come from the SPII design system (`SPII.gorc`, `SPII.gorcHoneycomb`), after the GORC IG Typology figure and the DURF GORC profile (CC BY 4.0).
