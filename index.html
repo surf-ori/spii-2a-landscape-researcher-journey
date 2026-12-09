@@ -26,7 +26,7 @@
   }
   *{box-sizing:border-box;}
   body{margin:0; background:var(--bg); color:var(--text); font-family:var(--font-sans, system-ui, sans-serif); line-height:1.55;}
-  .wrap{max-width:640px; margin:0 auto; padding:64px 20px;}
+  .wrap{max-width:760px; margin:0 auto; padding:64px 20px;}
   .kicker{font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--accent);}
   h1{font-size:clamp(26px,4vw,36px); margin:10px 0 18px; letter-spacing:-0.01em;}
   p{color:var(--text-muted); max-width:60ch;}
@@ -37,6 +37,25 @@
   a{color:var(--accent-strong);}
   footer{margin-top:48px; font-size:13px; color:var(--text-muted); border-top:1px solid var(--border); padding-top:20px;}
   .deliv-hex{display:block; margin:0 0 14px;}
+  :root{--ann-bg:#f6ece2; --ann-ink:#A84A10; --s1:#1f5c43; --s2:#722f4a; --s3:#2e5f8f; --s4:#9a6b1f;}
+  .ann{display:grid; gap:28px; margin:36px 0 8px;}
+  .ann-card{background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden;}
+  .ann-media{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.95fr); gap:16px; align-items:center; padding:26px 0 0 26px; background:var(--ann-bg); color:#161f18; text-decoration:none; min-height:200px; overflow:hidden;}
+  .ann-media .ann-kicker{display:block; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ann-ink); margin-bottom:6px;}
+  .ann-media strong{display:block; font-size:clamp(20px,3.2vw,26px); line-height:1.1; letter-spacing:-.01em; margin-bottom:8px;}
+  .ann-media .ann-sub{display:block; font-size:13.5px; line-height:1.45; color:#3f4a42; padding-bottom:22px;}
+  .ann-media img{display:block; width:100%; height:auto; align-self:end; border-radius:8px 0 0 0; box-shadow:0 10px 28px rgba(0,0,0,.22); transform:rotate(-2deg) translate(6px,10px); transform-origin:bottom left; transition:transform .25s;}
+  .ann-media:hover img, .ann-media:focus-visible img{transform:rotate(0) translate(0,4px);}
+  .ann-stripe{height:5px; background:linear-gradient(90deg, var(--s1) 0 25%, var(--s2) 25% 50%, var(--s3) 50% 75%, var(--s4) 75%);}
+  .ann-body{padding:22px 26px 26px;}
+  .ann-tags{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; margin-bottom:6px;}
+  .ann-tags span{font-size:13px; font-weight:600; padding:5px 12px; border-radius:999px; background:var(--bg); color:var(--text-muted); border:1px solid var(--border);}
+  .ann-body h2{font-size:clamp(22px,3.4vw,28px); margin:4px 0 10px; letter-spacing:-.01em;}
+  .ann-body p{margin:0 0 20px;}
+  .ann-cta{display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:16px; padding:13px 20px; border-radius:10px; background:var(--accent); color:var(--on-accent); text-decoration:none;}
+  .ann-cta:hover{filter:brightness(1.08);}
+  @media (max-width:560px){ .ann-media{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); padding:20px 0 0 20px;} .ann-media .ann-sub{display:none;} .ann-body{padding:18px 20px 22px;} }
+
 </style>
 </head>
 <body>
@@ -47,6 +66,23 @@
   <p>A map of the ecosystem.</p>
   <p>This page is SPII deliverable 2A's feedback and issue tracker. Anyone can open an issue to propose a correction, flag a gap, or suggest an addition.</p>
   <p><b>Research landscape taxonomy (draft):</b> the research activities on which SPII maps infrastructures, built on the MaLDReTH lifecycle, read for all research objects, with icons, GORC service perspectives and crosswalks to other lifecycles and the EOSC service classification. <a href="explore/">Explore it as an interactive wheel with a guided tour</a>, <a href="taxonomy/">read it</a>, or use the machine-readable <a href="taxonomy/research-landscape.jsonld">SKOS JSON-LD</a>.</p>
+  <section class="ann" aria-label="What there is to see">
+    <article class="ann-card">
+      <a class="ann-media" href="taxonomy/" aria-label="Taxonomy"><span><span class="ann-kicker">SPII 2A · Taxonomy · Draft 0.5</span><strong>Research landscape taxonomy</strong><span class="ann-sub">Twelve MaLDReTH stages plus Assessment, read for all research objects.</span></span><img src="assets/cards/2a-taxonomy.jpg" alt="" width="720" height="480" loading="lazy"></a>
+      <div class="ann-stripe" aria-hidden="true"></div>
+      <div class="ann-body"><div class="ann-tags"><span>Vocabulary</span><span>Draft 0.5</span></div><h2>Taxonomy</h2><p>The research activities on which SPII maps infrastructures: the MaLDReTH stages plus Assessment, other lifecycles laid over them, and tool classes and open science practices under them, each tool class with its GORC perspective and ORI traceability.</p><a class="ann-cta" href="taxonomy/">Read the taxonomy <span aria-hidden="true">&rarr;</span></a></div>
+    </article>
+    <article class="ann-card">
+      <a class="ann-media" href="explore/" aria-label="Explorer"><span><span class="ann-kicker">SPII 2A · Explainer</span><strong>The research landscape, one layer at a time</strong><span class="ann-sub">A wheel with a guided tour, told from the researcher who walks it.</span></span><img src="assets/cards/2a-explorer.jpg" alt="" width="720" height="480" loading="lazy"></a>
+      <div class="ann-stripe" aria-hidden="true"></div>
+      <div class="ann-body"><div class="ann-tags"><span>Interactive</span><span>Guided tour</span></div><h2>Explorer</h2><p>The wheel with a guided tour. Swap the lifecycle in the main circle, count tool classes and practices per segment, and follow a vocabulary across the lifecycles in a Sankey diagram.</p><a class="ann-cta" href="explore/">Explore the wheel <span aria-hidden="true">&rarr;</span></a></div>
+    </article>
+    <article class="ann-card">
+      <a class="ann-media" href="taxonomy/research-landscape.jsonld" aria-label="JSON-LD"><span><span class="ann-kicker">SPII 2A · Data</span><strong>SKOS in JSON-LD</strong><span class="ann-sub">One file, for tools and monitors that classify infrastructures.</span></span><img src="assets/cards/2a-jsonld.jpg" alt="" width="720" height="480" loading="lazy"></a>
+      <div class="ann-stripe" aria-hidden="true"></div>
+      <div class="ann-body"><div class="ann-tags"><span>Machine-readable</span><span>SKOS</span></div><h2>JSON-LD</h2><p>The whole taxonomy as SKOS concept schemes in one JSON-LD file: stages, lifecycles, vocabularies and their mappings. Read live by the explorer and by the 1B alignment tool. CC BY 4.0.</p><a class="ann-cta" href="taxonomy/research-landscape.jsonld">Get the JSON-LD <span aria-hidden="true">&rarr;</span></a></div>
+    </article>
+  </section>
   <div class="actions">
     <a class="btn btn-primary" href="https://github.com/surf-ori/spii-2a-landscape-researcher-journey/issues/new/choose">Give feedback</a>
     <a class="btn btn-secondary" href="https://github.com/surf-ori/spii-2a-landscape-researcher-journey/issues">Browse the tracker</a>
