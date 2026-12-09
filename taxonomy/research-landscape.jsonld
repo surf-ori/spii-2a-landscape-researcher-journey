@@ -27,9 +27,9 @@
         "@value": "2026-11-30",
         "@type": "xsd:date"
       },
-      "owl:versionInfo": "0.4 (draft)",
+      "owl:versionInfo": "0.5 (draft)",
       "dct:modified": {
-        "@value": "2026-12-09",
+        "@value": "2026-12-10",
         "@type": "xsd:date"
       },
       "dct:license": {
@@ -104,7 +104,7 @@
         }
       ],
       "skos:editorialNote": {
-        "@value": "Version 0.4 (9 December 2026): the shell of the Scholarly Communication Lifecycle (Bosman&Kramer) gains Preparation and calls Outreach Engagement, after the current model of Bosman & Kramer (2025); two new vocabularies under the stages: the 31 tool functions of their database of 400+ tools, and 237 open science practices (Bosman et al., 2026), for use in an open science monitor. Version 0.3 (9 December 2026): the wheel keeps only the MaLDReTH stages plus Assessment; the other lifecycles are shells laid over them, with the mapping of the SPII working document by Maurits van der Graaf (22 November 2026); the earlier SPII activities and the EOSC service classes are tool-class vocabularies under the stages, next to PRISM; before, during and after research group the stages. Version 0.2 (8 December 2026) read the stages for research objects, after a meeting with the GORC/MaLDReTH task force.",
+        "@value": "Version 0.5 (10 December 2026): the PRISM tool categories and the EOSC service classes carry a GORC perspective (dct:audience: researcher-facing and/or enabling) and an ORI traceability (spii:oriTraceability: traceable, partly or not, with spii:oriNote on the assertion open research information supports); the vocabularies carry their icon (spii:iconSvg); the PRISM tool categories form the collection prism-tool-categories. Version 0.4 (9 December 2026): the shell of the Scholarly Communication Lifecycle (Bosman&Kramer) gains Preparation and calls Outreach Engagement, after the current model of Bosman & Kramer (2025); two new vocabularies under the stages: the 31 tool functions of their database of 400+ tools, and 237 open science practices (Bosman et al., 2026), for use in an open science monitor. Version 0.3 (9 December 2026): the wheel keeps only the MaLDReTH stages plus Assessment; the other lifecycles are shells laid over them, with the mapping of the SPII working document by Maurits van der Graaf (22 November 2026); the earlier SPII activities and the EOSC service classes are tool-class vocabularies under the stages, next to PRISM; before, during and after research group the stages. Version 0.2 (8 December 2026) read the stages for research objects, after a meeting with the GORC/MaLDReTH task force.",
         "@language": "en"
       }
     },
@@ -1826,7 +1826,12 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/spii-activities#maintain"
         }
-      ]
+      ],
+      "spii:iconSvg": "<path d=\"M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z\"/><path d=\"M12 8v8M8.5 10l7 4M15.5 10l-7 4\"/>",
+      "spii:iconViewBox": "0 0 24 24",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/vocabularies/spii-activities.svg"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/spii-activities#discover",
@@ -2345,6 +2350,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Mind maps and knowledge models stay with the researcher.",
+        "@language": "en"
       }
     },
     {
@@ -2385,6 +2400,16 @@
       },
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Workflow diagrams are rarely shared with a PID.",
         "@language": "en"
       }
     },
@@ -2427,6 +2452,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Prototypes are rarely shared with a PID.",
+        "@language": "en"
       }
     },
     {
@@ -2467,6 +2502,16 @@
       },
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "traceable",
+      "spii:oriNote": {
+        "@value": "A DMP with a DMP ID or DOI (RDA DMP Common Standard), linked to a grant and to the datasets it plans: 'project P has a public DMP'.",
         "@language": "en"
       }
     },
@@ -2509,6 +2554,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Project plans stay internal.",
+        "@language": "en"
       }
     },
     {
@@ -2549,6 +2604,16 @@
       },
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Traceable for the DMP part, when it is published with a PID.",
         "@language": "en"
       }
     },
@@ -2591,6 +2656,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Only some collection platforms mint PIDs for their data or downloads (GBIF download DOIs).",
+        "@language": "en"
       }
     },
     {
@@ -2632,6 +2707,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Survey responses stay with the researcher until data are deposited.",
+        "@language": "en"
       }
     },
     {
@@ -2672,6 +2757,19 @@
       },
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Harvesting leaves no trace until the harvested data are deposited.",
         "@language": "en"
       }
     },
@@ -2718,6 +2816,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Traceable when the notebook exports records or data to a repository with a PID (RSpace, eLabFTW).",
+        "@language": "en"
       }
     },
     {
@@ -2759,6 +2867,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Traceable when notebooks or code are deposited with a DOI (Zenodo, Software Heritage) or cited.",
+        "@language": "en"
       }
     },
     {
@@ -2792,6 +2910,19 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "The metadata become traceable once deposited with a PID.",
+        "@language": "en"
       }
     },
     {
@@ -2824,6 +2955,16 @@
       },
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Instrument and capture tools leave no trace in ORI.",
         "@language": "en"
       }
     },
@@ -2862,6 +3003,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Statistical software is traceable only as a software citation or mention.",
+        "@language": "en"
       }
     },
     {
@@ -2898,6 +3049,16 @@
       },
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Computational tools are traceable only as a software citation or mention.",
         "@language": "en"
       }
     },
@@ -2940,6 +3101,19 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "traceable",
+      "spii:oriNote": {
+        "@value": "A dataset with a DOI and DataCite metadata: 'researcher R shared dataset D in repository X'.",
+        "@language": "en"
       }
     },
     {
@@ -2972,6 +3146,16 @@
       },
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Archival storage is internal.",
         "@language": "en"
       }
     },
@@ -3010,6 +3194,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Data movement and management tools are internal.",
+        "@language": "en"
       }
     },
     {
@@ -3043,6 +3237,19 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "traceable",
+      "spii:oriNote": {
+        "@value": "A dataset with a DOI in a discipline repository: 'researcher R shared dataset D in repository X'.",
+        "@language": "en"
       }
     },
     {
@@ -3075,6 +3282,19 @@
       },
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "traceable",
+      "spii:oriNote": {
+        "@value": "Traceable when the repository mints PIDs (CKAN instances do not always).",
         "@language": "en"
       }
     },
@@ -3113,6 +3333,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "traceable",
+      "spii:oriNote": {
+        "@value": "A metadata repository is itself a source of ORI (DataCite Commons).",
+        "@language": "en"
       }
     },
     {
@@ -3146,6 +3376,19 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "traceable",
+      "spii:oriNote": {
+        "@value": "A dataset with a DOI: 'dataset D is preserved and shared in repository X'.",
+        "@language": "en"
       }
     },
     {
@@ -3178,6 +3421,16 @@
       },
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Preservation actions are rarely in ORI; some repositories record them in metadata.",
         "@language": "en"
       }
     },
@@ -3220,6 +3473,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Traceable when software or environments are archived with an identifier (Software Heritage SWHID, DOI).",
+        "@language": "en"
       }
     },
     {
@@ -3257,6 +3520,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Traceable when shared records get a PID.",
+        "@language": "en"
       }
     },
     {
@@ -3290,6 +3563,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Computational answer engines leave no trace in ORI.",
+        "@language": "en"
       }
     },
     {
@@ -3322,6 +3605,19 @@
       },
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "traceable",
+      "spii:oriNote": {
+        "@value": "A dataset with a DOI: 'dataset D is openly accessible in repository X'.",
         "@language": "en"
       }
     },
@@ -3364,6 +3660,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Databases are internal infrastructure.",
+        "@language": "en"
       }
     },
     {
@@ -3405,6 +3711,16 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Authentication leaves no trace in ORI (logins with ORCID iD excepted).",
+        "@language": "en"
       }
     },
     {
@@ -3437,6 +3753,16 @@
       },
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Traceable when shared records get a PID.",
         "@language": "en"
       }
     },
@@ -3479,6 +3805,19 @@
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
         "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Programming languages are not cited as such.",
+        "@language": "en"
       }
     },
     {
@@ -3519,6 +3858,16 @@
       },
       "skos:editorialNote": {
         "@value": "MaLDReTH tool category with example tools, as returned by the PRISM API (MaLDReTH II) on 2026-11-30; live data that may change.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Data integration pipelines are internal.",
         "@language": "en"
       }
     },
@@ -3829,7 +4178,12 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#assessment"
         }
-      ]
+      ],
+      "spii:iconSvg": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V3h6v1M8.5 12.5l2 2 4-4.5\"/>",
+      "spii:iconViewBox": "0 0 24 24",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/vocabularies/survey-activities.svg"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-workflow#preparation",
@@ -5044,7 +5398,12 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#other"
         }
-      ]
+      ],
+      "spii:iconSvg": "<path d=\"M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18z\"/><path d=\"M9 14h6\"/>",
+      "spii:iconViewBox": "0 0 24 24",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/vocabularies/eosc-service-classes.svg"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#publishing-discovery",
@@ -5082,7 +5441,17 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#preserve"
         }
-      ]
+      ],
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "traceable",
+      "spii:oriNote": {
+        "@value": "Publications, preprints and datasets with DOIs: 'output O by researcher R, published in venue V'.",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#research-assessment-monitoring",
@@ -5106,7 +5475,20 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#assessment"
         }
-      ]
+      ],
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Assessment and monitoring services consume ORI; their own results (indicators, reports) are rarely in it.",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#data-management-curation",
@@ -5138,7 +5520,20 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#process"
         }
-      ]
+      ],
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "traceable",
+      "spii:oriNote": {
+        "@value": "DMPs and curated datasets with PIDs.",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#data-processing-analysis",
@@ -5170,7 +5565,17 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#transform"
         }
-      ]
+      ],
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Traceable when workflows, code or derived data are deposited with a PID.",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#compute",
@@ -5202,7 +5607,17 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
         }
-      ]
+      ],
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Compute use is not in ORI, except as an acknowledgement or a grant or award ID.",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#storage",
@@ -5234,7 +5649,17 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
         }
-      ]
+      ],
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Storage is internal.",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#networking",
@@ -5266,7 +5691,17 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
         }
-      ]
+      ],
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Networking is internal.",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#science-gateways",
@@ -5295,7 +5730,20 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#access"
         }
-      ]
+      ],
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Traceable when gateways deposit results or cite the services they use.",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#instrumentation",
@@ -5319,7 +5767,20 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#collect"
         }
-      ]
+      ],
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Traceable when instruments have PIDs (PIDINST, DataCite) and datasets refer to them.",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#research-support-collaboration",
@@ -5346,7 +5807,17 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
         }
-      ]
+      ],
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Traceable when projects have a PID (RAiD) that links people, grants and outputs.",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#training",
@@ -5368,6 +5839,16 @@
       },
       "skos:note": {
         "@value": "E-learning platforms, MOOCs, training portals, webinars, certification services.",
+        "@language": "en"
+      },
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#researcher-facing"
+        }
+      ],
+      "spii:oriTraceability": "partly",
+      "spii:oriNote": {
+        "@value": "Traceable when training materials are deposited with a DOI.",
         "@language": "en"
       }
     },
@@ -5398,7 +5879,17 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
         }
-      ]
+      ],
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "not",
+      "spii:oriNote": {
+        "@value": "Operations are internal.",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#persistent-identifiers",
@@ -5433,7 +5924,17 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
         }
-      ]
+      ],
+      "dct:audience": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/gorc-perspective#enabling"
+        }
+      ],
+      "spii:oriTraceability": "traceable",
+      "spii:oriNote": {
+        "@value": "PID services are the backbone of ORI.",
+        "@language": "en"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/eosc-service-classification#other",
@@ -6822,7 +7323,12 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-tool-functions#f30"
         }
-      ]
+      ],
+      "spii:iconSvg": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1\"/>",
+      "spii:iconViewBox": "0 0 24 24",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/vocabularies/tool-functions.svg"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/kramer-bosman-tool-functions#f0",
@@ -7888,7 +8394,12 @@
         {
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/open-science-practices#group-various"
         }
-      ]
+      ],
+      "spii:iconSvg": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 7.6-1.7\"/><circle cx=\"12\" cy=\"16\" r=\"1.4\"/>",
+      "spii:iconViewBox": "0 0 24 24",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/vocabularies/open-science-practices.svg"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/open-science-practices#group-preparation",
@@ -13928,6 +14439,120 @@
           "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#share"
         }
       ]
+    },
+    {
+      "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/prism-tool-categories",
+      "@type": "skos:Collection",
+      "skos:prefLabel": {
+        "@value": "PRISM tool categories (MaLDReTH II)",
+        "@language": "en"
+      },
+      "skos:member": [
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-1"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-2"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-3"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-4"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-5"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-6"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-7"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-8"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-9"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-10"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-11"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-12"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-13"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-14"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-15"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-16"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-17"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-18"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-19"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-20"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-21"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-22"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-23"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-24"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-26"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-27"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-28"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-29"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-30"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-31"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-32"
+        },
+        {
+          "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape#cat-33"
+        }
+      ],
+      "dct:source": {
+        "@id": "https://mal2-data-survey-cb27f6674f20.herokuapp.com/"
+      },
+      "spii:iconSvg": "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z\"/>",
+      "spii:iconViewBox": "0 0 24 24",
+      "foaf:depiction": {
+        "@id": "https://surf-ori.github.io/spii-design-system/assets/icons/vocabularies/prism.svg"
+      }
     },
     {
       "@id": "https://surf-ori.github.io/spii-2a-landscape-researcher-journey/taxonomy/research-landscape/spii-landscape-2026",

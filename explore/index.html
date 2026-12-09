@@ -36,6 +36,7 @@
   @media (max-width: 860px) { .x-body { grid-template-columns: 1fr; } }
   .x-frame { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; }
   .x-centre { border-bottom: 1px dashed var(--border); }
+  .x-pi { color: var(--muted); } .osp-tag.ori-traceable { border-color: var(--land-m); color: var(--land-m); } .osp-tag.ori-not { color: var(--muted); }
   :root { --lc-maldreth: var(--land-m); --lc-kb: var(--shell-kb); --lc-rsq: var(--shell-rsq); --lc-phases: #9a6b1f; }
   :root[data-theme="dark"] { --lc-phases: #e0b56a; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lc-phases: #e0b56a; } }
@@ -269,6 +270,13 @@
     "rules": "the shared principles of SPII 1A, and the openness of an infrastructure that the 1B tool assesses."
   };
   function iconSvg(inner, size, colour) { return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 20 20" fill="none" stroke="' + (colour || "currentColor") + '" stroke-width="1.6" aria-hidden="true">' + inner + "</svg>"; }
+  // GORC perspective and ORI traceability of a tool class (taxonomy 0.5: PRISM tool categories and EOSC service classes)
+  function tcTags(t) {
+    var h = "";
+    (t.audience || []).forEach(function (a) { var ic = M.perspIcons[a]; if (ic && ic.svg) h += ' <span class="x-pi" title="' + esc(M.perspectives[a] || a) + '"><svg viewBox="' + ic.viewBox + '" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="' + esc(M.perspectives[a] || a) + '">' + ic.svg + "</svg></span>"; });
+    if (t.ori) h += ' <span class="osp-tag ori-' + esc(t.ori) + '" title="' + esc(t.oriNote || "") + '">ORI: ' + esc(t.ori) + "</span>";
+    return h;
+  }
   function first(t) { var m = String(t).match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : t; }
   function tourOn() { return tour && tour.running(); }
   function gorcFor(ids) {
@@ -302,7 +310,7 @@
     s.classes.forEach(function (c) {
       if (!c.items.length || c.vocab === "open-science-practices") return;
       h += "<details" + (c.vocab === "spii-activities" ? " open" : "") + "><summary>" + esc(c.label) + " (" + c.items.length + ")</summary><ul class=\"x-tc\">" + c.items.map(function (t) {
-        return "<li><b>" + esc(t.label) + "</b>" + (t.use ? '<br><span class="x-muted" title="' + esc(t.use) + '">Survey use: ' + esc(t.use.split(". Counted")[0].replace(/^.*?each tool: /, "")) + "</span>" : t.examples && t.examples.length ? '<br><span class="x-muted">e.g. ' + esc(t.examples.join(", ")) + "</span>" : t.def ? '<br><span class="x-muted">' + esc(first(t.def)) + "</span>" : "") + "</li>";
+        return "<li><b>" + esc(t.label) + "</b>" + tcTags(t) + (t.use ? '<br><span class="x-muted" title="' + esc(t.use) + '">Survey use: ' + esc(t.use.split(". Counted")[0].replace(/^.*?each tool: /, "")) + "</span>" : t.examples && t.examples.length ? '<br><span class="x-muted">e.g. ' + esc(t.examples.join(", ")) + "</span>" : t.def ? '<br><span class="x-muted">' + esc(first(t.def)) + "</span>" : "") + "</li>";
       }).join("") + "</ul></details>";
     });
     var shellHits = ["kramer-bosman-workflow", "research-software-lifecycle"].map(function (cid) {
@@ -473,10 +481,10 @@
   }
   function alTable() {
     var v = LCX.vocab[AL_VOCAB], q = document.getElementById("al-q").value.trim().toLowerCase(), prac = AL_VOCAB === "open-science-practices";
-    var rows = LCX.rows(AL_VOCAB).filter(function (r) { return !q || r.item.label.toLowerCase().indexOf(q) >= 0; });
-    document.getElementById("al-th").innerHTML = "<tr><th>#</th><th>" + esc(v.short) + "</th>" + LCX.lifecycles.map(function (l) { return '<th style="color:' + l.colour + '">' + esc(l.short || "MaLDReTH") + "</th>"; }).join("") + (prac ? "<th>ORI</th>" : "") + "</tr>";
+    var rows = LCX.rows(AL_VOCAB).filter(function (r) { return !q || r.item.label.toLowerCase().indexOf(q) >= 0; }), go = v.items.some(function (x) { return x.oriT; });
+    document.getElementById("al-th").innerHTML = "<tr><th>#</th><th>" + esc(v.short) + "</th>" + LCX.lifecycles.map(function (l) { return '<th style="color:' + l.colour + '">' + esc(l.short || "MaLDReTH") + "</th>"; }).join("") + (prac ? "<th>ORI</th>" : "") + (go ? "<th>GORC</th><th>ORI</th>" : "") + "</tr>";
     document.getElementById("al-count").textContent = rows.length + " of " + v.items.length;
-    document.getElementById("al-tb").innerHTML = rows.map(function (r) { return "<tr><td>" + esc(r.item.notation || "") + "</td><td>" + esc(r.item.label) + "</td>" + LCX.lifecycles.map(function (l) { return "<td>" + esc(r.seg[l.id].join(", ")) + "</td>"; }).join("") + (prac ? "<td>" + (r.item.ori ? '<span class="osp-tag">ORI</span>' : "") + "</td>" : "") + "</tr>"; }).join("");
+    document.getElementById("al-tb").innerHTML = rows.map(function (r) { return "<tr><td>" + esc(r.item.notation || "") + "</td><td>" + esc(r.item.label) + "</td>" + LCX.lifecycles.map(function (l) { return "<td>" + esc(r.seg[l.id].join(", ")) + "</td>"; }).join("") + (prac ? "<td>" + (r.item.ori ? '<span class="osp-tag">ORI</span>' : "") + "</td>" : "") + (go ? "<td>" + tcTags({ audience: r.item.audience }) + "</td><td>" + (r.item.oriT ? '<span class="osp-tag ori-' + esc(r.item.oriT) + '" title="' + esc(r.item.oriNote) + '">' + esc(r.item.oriT) + "</span>" : "") + "</td>" : "") + "</tr>"; }).join("");
   }
   function ospParse(doc) {
     var g = doc["@graph"], val = function (x) { return x && typeof x === "object" ? x["@value"] : x; }, arr = function (x) { return Array.isArray(x) ? x : x ? [x] : []; };

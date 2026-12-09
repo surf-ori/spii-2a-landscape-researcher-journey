@@ -38,6 +38,9 @@
       icon: '<path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18z"/><path d="M9 14h6"/>' }
   ];
 
+  // the icons come from the SPII design system when it is loaded (SPII.vocabulary), else from the copies above
+  var DS_SLUG = { "open-science-practices": "open-science-practices", "prism": "prism", "kramer-bosman-tool-functions": "tool-functions", "kramer-bosman-workflow": "survey-activities", "spii-activities": "spii-activities", "eosc-service-classification": "eosc-service-classes" };
+  VOCABS.forEach(function (v) { var d = window.SPII && SPII.vocabulary ? SPII.vocabulary(DS_SLUG[v.id]) : null; if (d && d.svg) v.icon = d.svg; });
   function create(cfg) {
     var M = cfg.model, DOC = cfg.doc, OSP = cfg.practices, g = DOC ? DOC["@graph"] : [], byUri = {};
     g.forEach(function (n) { byUri[n["@id"]] = n; });
@@ -74,6 +77,7 @@
         var n = byUri[it.uri] || byUri[M.base + "/" + v.id + "#" + it.id] || byUri[M.base + "#" + it.id];
         if (n) {
           it.notation = val(n["skos:notation"]) || "";
+          it.audience = arr(n["dct:audience"]).map(function (x) { return short(x["@id"]); }); it.oriT = n["spii:oriTraceability"] || ""; it.oriNote = val(n["spii:oriNote"]) || "";
           // native phase in the Scholarly Communication Lifecycle
           var kb = [];
           if (v.id === "kramer-bosman-workflow" && n["skos:broader"]) kb = [short(n["skos:broader"]["@id"])];
