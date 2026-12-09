@@ -523,7 +523,7 @@
       var mv = e.target.closest("[data-al-move]"); if (mv) { var k = Number(mv.dataset.alMove), j = k + Number(mv.dataset.dir); if (j >= 0 && j < AL_COLS.length) { var tmp = AL_COLS[k]; AL_COLS[k] = AL_COLS[j]; AL_COLS[j] = tmp; alRender(); } return; }
     });
     R.walk(G.angle("conceptualise"), "");
-    GO = SPIIGorc.mount(document.getElementById("x-canvas"), { relations: GORC_REL });
+    GO = SPIIGorc.mount(document.getElementById("x-canvas"), { relations: GORC_REL, home: "2a" });
     var STORY = story();
     filter.addEventListener("click", function (e) {
       var b = e.target.closest("[data-layer]"); if (!b) return;
@@ -556,7 +556,7 @@
       onStop: function () { mode = { reveal: ALL, focus: null, selected: null, object: null }; apply(); intro(); GO.light([]); R.say(""); } });
     document.getElementById("x-start").addEventListener("click", function () { if (CENTRE !== "maldreth") setCentre("maldreth"); tour.start(); panel.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
     if (/[?&]tour=1/.test(location.search)) tour.start();
-  }).catch(function (err) { detail.innerHTML = '<p>Could not load the taxonomy (' + esc(err.message) + '). <a href="../taxonomy/">Open the taxonomy page</a>.</p>'; });
+  }).catch(function (err) { if (window.console) console.error(err); detail.innerHTML = '<p>Could not load the taxonomy (' + esc(err.message) + '). <a href="../taxonomy/">Open the taxonomy page</a>.</p>'; });
 })();
 </script>
 </body>
