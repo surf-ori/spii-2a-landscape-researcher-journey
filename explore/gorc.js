@@ -17,7 +17,7 @@
   var byId = function (id) { return els().filter(function (e) { return e.id === id; })[0]; };
   var GROUP = { social: "Social/human element (white in GORC)", underpinning: "Underpinning element (blue in GORC)", core: "Central element (dark blue in GORC)" };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  function honeycomb(big, lit) { return window.SPII && SPII.gorcHoneycomb ? SPII.gorcHoneycomb({ lit: lit, labels: big, icons: true, focusable: big, credit: false }) : ""; }
+  function honeycomb(big, lit, half) { return window.SPII && SPII.gorcHoneycomb ? SPII.gorcHoneycomb({ lit: lit, half: half || [], labels: big, icons: true, focusable: big, credit: false }) : ""; }
   var CSS = ".gorc-mini{position:absolute;right:10px;bottom:10px;z-index:3;display:grid;justify-items:center;gap:2px;padding:6px 8px 4px;border:1px solid var(--border,#d9d4c3);border-radius:12px;background:color-mix(in srgb,var(--surface,#fff) 92%,transparent);cursor:pointer;font:600 10px/1.1 var(--font-sans,system-ui,sans-serif);color:var(--muted,#4d5850);box-shadow:0 2px 10px rgba(0,0,0,.08)}" +
     ".gorc-mini:hover,.gorc-mini:focus-visible{border-color:var(--spii-gorc-navy,#2a2462)}.gorc-mini .spii-gorc{width:130px;height:auto;display:block}" +
     ".gorc-tile polygon{stroke:var(--gorc,#1d5aa6);stroke-width:2;fill:var(--surface,#fff);transition:fill .4s,opacity .4s}" +
@@ -40,6 +40,11 @@
     host.appendChild(btn);
     var dlg = document.createElement("dialog"); dlg.className = "gorc-dlg"; document.body.appendChild(dlg);
     var lit = [], why = "", sel = null, rel = {};
+    // opt.home: the deliverable of the page ("2a", "3a"); when nothing is lit, its primary GORC elements show lit and its secondary ones light
+    var home = opt.home && window.SPII && SPII.deliverableGorc ? SPII.deliverableGorc(opt.home) : null;
+    if (home && !home.primary.length) home = null;
+    var homeLabel = opt.home ? String(opt.home).toUpperCase() : "";
+    function shown() { return lit.length || !home ? { lit: lit, half: [] } : { lit: home.primary, half: home.secondary }; }
     Object.keys(opt.relations || {}).forEach(function (k) { expand([k]).forEach(function (id) { rel[id] = opt.relations[k]; }); });
     function detail() {
       var e = byId(sel);
@@ -49,11 +54,11 @@
     }
     function render() {
       dlg.innerHTML = '<div class="gorc-in"><div><button type="button" class="gorc-x" data-x>Close</button><h2>GORC: essential elements of a research commons</h2>' +
-        (lit.length ? '<p class="gorc-now"><b>Now lit:</b> ' + lit.map(function (id) { return esc(byId(id) ? byId(id).title : id); }).join(", ") + (why ? ". " + why : "") + "</p>" : "") +
-        honeycomb(true, lit) + '<p class="gorc-src">After the essential elements figure of the <a href="' + TYPO + '">GORC IG Typology</a> (2023), as used in the <a href="' + IM + '">GORC International Model v1.1</a> (RDA, 2024); icons from the <a href="' + ICONS + '">DURF GORC profile</a>. All CC BY 4.0. From the SPII design system.</p></div><div class="gorc-det">' + detail() + "</div></div>";
+        (lit.length ? '<p class="gorc-now"><b>Now lit:</b> ' + lit.map(function (id) { return esc(byId(id) ? byId(id).title : id); }).join(", ") + (why ? ". " + why : "") + "</p>" : home ? '<p class="gorc-now"><b>SPII ' + esc(homeLabel) + " is about:</b> " + home.primary.map(function (id) { return esc(byId(id) ? byId(id).title : id); }).join(", ") + (home.secondary.length ? "; also " + home.secondary.map(function (id) { return esc(byId(id) ? byId(id).title : id); }).join(", ") : "") + ". " + esc(home.note || "") + "</p>" : "") +
+        honeycomb(true, shown().lit, shown().half) + '<p class="gorc-src">After the essential elements figure of the <a href="' + TYPO + '">GORC IG Typology</a> (2023), as used in the <a href="' + IM + '">GORC International Model v1.1</a> (RDA, 2024); icons from the <a href="' + ICONS + '">DURF GORC profile</a>. All CC BY 4.0. From the SPII design system.</p></div><div class="gorc-det">' + detail() + "</div></div>";
       var c = dlg.querySelector('.spii-gorc-cell[data-gorc="' + sel + '"]'); if (c) c.classList.add("sel");
     }
-    btn.addEventListener("click", function () { sel = sel || lit[0] || "interoperability"; render(); dlg.showModal(); });
+    btn.addEventListener("click", function () { sel = sel || lit[0] || (home && home.primary[0]) || "interoperability"; render(); dlg.showModal(); });
     dlg.addEventListener("click", function (ev) {
       if (ev.target.closest("[data-x]") || ev.target === dlg) { dlg.close(); return; }
       var t = ev.target.closest(".spii-gorc-cell"); if (t) { sel = t.getAttribute("data-gorc"); render(); }
@@ -61,8 +66,9 @@
     dlg.addEventListener("keydown", function (ev) { var t = ev.target.closest && ev.target.closest(".spii-gorc-cell"); if (t && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); sel = t.getAttribute("data-gorc"); render(); var n = dlg.querySelector('.spii-gorc-cell[data-gorc="' + sel + '"]'); if (n) n.focus(); } });
     function light(ids, reason) {
       lit = expand(ids); why = reason || ""; if (lit.length) sel = lit[0];
-      btn.innerHTML = honeycomb(false, lit) + "<span>GORC</span>";
-      btn.setAttribute("aria-label", "GORC essential elements" + (lit.length ? ", lit: " + lit.map(function (id) { return byId(id) ? byId(id).title : id; }).join(", ") : "") + ". Open large.");
+      var sh = shown();
+      btn.innerHTML = honeycomb(false, sh.lit, sh.half) + "<span>GORC</span>";
+      btn.setAttribute("aria-label", "GORC essential elements" + (sh.lit.length ? ", lit: " + sh.lit.map(function (id) { return byId(id) ? byId(id).title : id; }).join(", ") : "") + ". Open large.");
       if (dlg.open) render();
     }
     light([]);
