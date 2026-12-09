@@ -82,7 +82,7 @@
   .w-object.on circle { fill: var(--text); } .w-object.on { color: var(--bg); }
   .w-sub rect { fill: var(--chip); stroke: currentColor; stroke-width: 1.5; } .w-sub { color: var(--land-spii); }
   .w-sub text { font-size: 12px; font-weight: 700; fill: currentColor; }
-  .w-persp .p-rf { fill: var(--land-m); opacity: .55; } .w-persp .p-en { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .w-persp .p-seg { fill: var(--bg); stroke: var(--surface); stroke-width: 2; } .w-persp .p-icon { color: var(--gorc); }
   .w-chip circle { fill: var(--chip); stroke: var(--accent); stroke-width: 2.5; } .w-chip text { font-size: 13px; font-weight: 800; fill: var(--text); }
   .w-chip.weak circle { stroke-dasharray: 3 3; stroke-width: 1.8; } .w-chip.weak text { font-weight: 600; fill: var(--muted); }
   .w-legend { margin: .4rem 0; padding-left: 1.6rem; font-size: .9rem; } .w-legend li { margin: .2rem 0; } .w-rel { color: var(--muted); font-size: .8125rem; }
@@ -147,13 +147,13 @@
   <div class="x-body">
     <div class="x-frame">
       <div class="x-filter" id="x-filter" aria-label="Layers on the wheel"><b>Show:</b>
-        <button type="button" data-layer="phases" aria-pressed="true">Before · during · after</button>
+        <button type="button" data-layer="phases" aria-pressed="true">Research phases</button>
         <button type="button" data-layer="kb" aria-pressed="true">Scholarly Communication Lifecycle</button>
         <button type="button" data-layer="rsq" aria-pressed="true">Software lifecycle</button>
         <button type="button" data-layer="persp" aria-pressed="true">GORC perspective</button>
       </div>
       <div class="x-canvas" id="x-canvas"><svg class="canvas" id="canvas" viewBox="-600 -590 1200 1180" role="img" aria-labelledby="canvas-title"><title id="canvas-title">The SPII research landscape as a wheel of research activities, with the lifecycles of publications and software as shells</title><g id="wheel"></g><g id="shells"></g><g id="walker"></g></svg></div>
-      <div class="x-legend x-key"><span><i style="background:var(--land-m)"></i>MaLDReTH stage</span><span><i style="background:var(--land-cycle)"></i>Repeating cycle</span><span><i style="background:var(--land-spii)"></i>Assessment (SPII)</span><span><i class="ph"></i>Before · during · after</span><span id="x-persp-key"></span><span><i class="kb"></i>Scholarly Communication Lifecycle (Bosman&amp;Kramer) (publications)</span><span><i class="rsq"></i>Research software lifecycle</span></div>
+      <div class="x-legend x-key"><span><i style="background:var(--land-m)"></i>MaLDReTH stage</span><span><i style="background:var(--land-cycle)"></i>Repeating cycle</span><span><i style="background:var(--land-spii)"></i>Assessment (SPII)</span><span><i class="ph"></i>Research phases (before · during · after)</span><span id="x-persp-key"></span><span><i class="kb"></i>Scholarly Communication Lifecycle (Bosman&amp;Kramer) (publications)</span><span><i class="rsq"></i>Research software lifecycle</span></div>
     </div>
     <aside class="x-side">
       <div class="x-card" id="t-panel" hidden aria-live="polite"></div>
@@ -172,16 +172,16 @@
   "use strict";
   var esc = SPIIWheel.esc, svg = document.getElementById("canvas"), wheel = document.getElementById("wheel"), shellsG = document.getElementById("shells");
   var detail = document.getElementById("x-detail"), panel = document.getElementById("t-panel"), filter = document.getElementById("x-filter");
-  var OPTS = { cx: 0, cy: 0, r0: 150, r1: 330 }, HOME = [-600, -590, 1200, 1180];
+  var OPTS = { cx: 0, cy: 0, r0: 175, r1: 435 }, HOME = [-600, -590, 1200, 1180];
   var ALL = "m spii objects persp phases kb rsq";
   var M, G, R, GO, tour, mode = { reveal: ALL, focus: null, selected: null, object: null };
-  var WALK_R = (150 + 330) / 2;
+  var WALK_R = 175 + 70;
   var KIND = { m: ["MaLDReTH stage", "var(--land-m)"], cycle: ["MaLDReTH stage · repeating cycle", "var(--land-cycle)"], spii: ["SPII addition: the thirteenth stage", "var(--land-spii)"] };
   var CW_FOR = { publication: "kramer-bosman-workflow", software: "research-software-lifecycle" };
   var GORC_REL = {
     "engagement": "the researcher, whose journey the wheel follows; and the community that shapes this draft (the Feedback button).",
-    "services-tools": "the stages are where services and tools are placed, with tool classes from PRISM, the SPII activities and EOSC. GORC classifies its tools and services with MaLDReTH 2.0. Solid in the inner ring: researcher-facing services.",
-    "ict": "enabling services that work behind the scenes (dashed in the inner ring): compute, storage, network and AAI.",
+    "services-tools": "the stages are where services and tools are placed, with tool classes from PRISM, the SPII activities and EOSC. GORC classifies its tools and services with MaLDReTH 2.0. In the inner ring, the Services &amp; Tools icon marks researcher-facing services.",
+    "ict": "enabling services that work behind the scenes (their icon in the inner ring): compute, storage, network and AAI.",
     "research-objects": "the research object types in the centre of the wheel, each with its own lifecycle as a shell.",
     "sustainability": "Preserve and Transform (with Maintain as a tool class) keep research objects usable over time.",
     "interop-standards": "the taxonomy is a SKOS vocabulary; shells and tool-class vocabularies are crosswalks, so that different models fit together.",
@@ -274,8 +274,8 @@
       { title: "A repeating cycle", reveal: "m", focus: M.cycle, cam: zoom(M.cycle),
         text: "<p><b>" + M.cycle.map(function (id) { return esc(M.byId[id].label); }).join(", ") + "</b> may repeat, in a lighter green: researchers often go round this inner loop several times.</p>",
         say: "Collect, process, analyse and store may repeat. MaLDReTH calls this a repeating cycle, so we show it in a lighter green." },
-      { title: "Before, during and after research", reveal: "m phases", cam: HOME,
-        text: "<p>A coarse division many people use: <b>" + M.phases.map(function (p) { return esc(p.label.toLowerCase()); }).join("</b>, <b>") + "</b>. The ring just outside the stages groups them.</p><p class=\"x-muted\">" + esc(M.phasesNote) + "</p>",
+      { title: "Research phases: before, during, after", reveal: "m phases", cam: HOME,
+        text: "<p>A coarse division many people use: <b>" + M.phases.map(function (p) { return esc(p.label.toLowerCase()); }).join("</b>, <b>") + "</b>. The <b>research phases</b>, the outer ring of chevrons, group them.</p><p class=\"x-muted\">" + esc(M.phasesNote) + "</p>",
         say: "Many people explain research in three parts: before, during and after the research. The ring around the stages groups them that way. Where exactly the boundaries lie is open for discussion." },
       { title: "Not only data: research objects", reveal: "m phases objects", cam: [-330, -330, 660, 660],
         text: "<p>MaLDReTH speaks of research <i>data</i>. SPII reads the same stages for all <b>research objects</b>, the term of GORC and EOSC.</p><p>In the centre: " + M.objects.map(function (o) { return esc(o.label.toLowerCase()); }).join(", ") + ". Whoever maps a tool first says which of these it serves.</p>",
@@ -284,8 +284,8 @@
         text: "<p>One stage is missing from MaLDReTH: <b>Assessment</b>, evaluating research outputs, researchers and projects. It comes from the Scholarly Communication Lifecycle (Bosman&amp;Kramer), and it also feeds Fund.</p>",
         say: "One stage is missing in MaLDReTH: assessment. Evaluating research outputs, researchers and projects. It comes from the scholarly communication lifecycle of Bosman and Kramer, and it feeds back into funding. So we add it as a thirteenth stage." },
       { title: "Who uses the service?", reveal: "m phases objects spii persp", cam: HOME,
-        text: "<p>The inner ring and the small icons show the <b>GORC</b> perspective: <b>researcher-facing</b> services that researchers use themselves (solid, with the icon of GORC's Services &amp; Tools) and <b>enabling</b> services that work behind the scenes (dashed, with the icon of GORC's Compute, Storage, Network, AAI).</p>",
-        say: "The inner ring shows who uses a service, following GORC. Solid: researcher-facing. Dashed: enabling, behind the scenes." },
+        text: "<p>The ring between the research objects and the stages shows the <b>GORC</b> perspective, with GORC's own icons: <b>researcher-facing</b> services that researchers use themselves (the icon of GORC's Services &amp; Tools) and <b>enabling</b> services that work behind the scenes (the icon of GORC's Compute, Storage, Network, AAI).</p>",
+        say: "The inner ring shows who uses a service, with the icons of GORC. Services and tools: researcher-facing. Compute and storage: enabling, behind the scenes." },
       { title: "Tool classes under each stage", reveal: "m phases objects spii persp", focus: ["publish"], cam: zoom(["store", "publish", "preserve"], 190), open: "publish",
         text: "<p>Under each stage sit <b>tool classes</b> from four vocabularies: the <b>PRISM</b> tool categories of MaLDReTH II, the research activities of the <b>Scholarly Communication Lifecycle (Bosman&amp;Kramer)</b> (each with the tools their survey offered, in order of use), the earlier <b>SPII research activities</b>, and the <b>EOSC service classification</b>.</p><p>For Publish: " + pub.classes.map(function (c) { return c.items.map(function (t) { return esc(t.label); }).join(", "); }).filter(Boolean).join("; ") + ".</p><p>So <i>Review</i> sits under Publish, <i>Curate</i> under Preserve, <i>Evaluate &amp; Monitor</i> under Assessment, <i>Communicate</i> under Share.</p>",
         say: "Under each stage sit tool classes, from four vocabularies. PRISM, from MaLDReTH two. The research activities of the scholarly communication lifecycle of Bosman and Kramer, each with example tools from their survey. Our own earlier research activities. And the EOSC service classification. So review is a kind of tool under publish, curation under preserve, evaluation and monitoring under assessment, communication under share. The wheel itself stays clean." },
@@ -323,6 +323,7 @@
 
   SPIIWheel.load("../taxonomy/research-landscape.jsonld").then(function (model) {
     M = model; G = SPIIWheel.geometry(M, OPTS);
+    OPTS.phaseR = SPIIWheel.shellOuter(M, ["kramer-bosman-workflow", "research-software-lifecycle"], OPTS) + 5;
     wheel.innerHTML = SPIIWheel.draw(M, OPTS);
     document.getElementById("x-persp-key").outerHTML = ["researcher-facing", "enabling"].map(function (k) { var ic = M.perspIcons[k]; return ic && ic.svg ? '<span><svg viewBox="' + ic.viewBox + '" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.2rem;margin-right:.3rem">' + ic.svg + "</svg>" + esc(M.perspectives[k]) + "</span>" : ""; }).join("");
     shellsG.innerHTML = SPIIWheel.shells(M, ["kramer-bosman-workflow", "research-software-lifecycle"], OPTS);
