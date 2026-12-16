@@ -228,7 +228,7 @@
   </div>
   <section class="x-osp" id="practices" aria-labelledby="al-title">
     <h2 id="al-title">Tool classes and practices across the lifecycles</h2>
-    <p>Lifecycles are the axes of the landscape; tool classes and practices are subclasses under them. Pick a vocabulary to see how its items spread over the segments of each lifecycle, and change the order of the lifecycles with the arrows. Every lifecycle meets the others through the MaLDReTH stages; where the source gives a phase of the Scholarly Communication Lifecycle (survey activities, tool functions, practices), that phase is used.</p>
+    <p>Lifecycles are the axes of the landscape; tool classes and practices are subclasses under them. Pick a vocabulary to see how its items spread over the segments of each lifecycle, starting with the research phases (before, during and after research), and change the order of the lifecycles with the arrows. Every lifecycle meets the others through the MaLDReTH stages; where the source gives a phase of the Scholarly Communication Lifecycle (survey activities, tool functions, practices), that phase is used.</p>
     <div class="al-ctl"><div class="al-vocabs" id="al-vocabs" role="group" aria-label="Vocabulary"></div></div>
     <div class="al-ctl"><div class="al-order" id="al-order" aria-label="Order of the lifecycles"></div></div>
     <div class="al-scroll"><svg id="al" role="img" aria-label="Alluvial diagram: the items of a vocabulary across the lifecycles"></svg></div>
@@ -420,6 +420,9 @@
   var OSP_STAGES = [["conceptualise","Conceptualise"],["plan","Plan"],["fund","Fund"],["collect","Collect"],["process","Process"],["analyse","Analyse"],["store","Store"],["publish","Publish"],["preserve","Preserve"],["share","Share"],["access","Access"],["transform","Transform"],["assessment","Assessment"],["","Open education (no stage)"]];
   /* ---- lifecycles: one in the main circle, the others as shells; vocabularies counted in the segments ---- */
   var DOC = null, LCX = null, CENTRE = "maldreth", VSEL = [], AL_VOCAB = "open-science-practices", AL_COLS = null;
+  // the alluvial diagram starts with the research phases (before, during and after research), then the lifecycle in the
+  // centre of the wheel, then the others; the arrows can still change the order
+  function alStart(c) { return ["phases"].concat(c === "phases" ? [] : [c], LCX.shellIds(c).filter(function (id) { return id !== "phases"; })); }
   var CW_LC = { "maldreth": "maldreth", "kramer-bosman-workflow": "kb", "research-software-lifecycle": "rsq", "research-phases": "phases" };
   function vIcon(v) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + v.icon + "</svg>"; }
   function redraw() {
@@ -442,7 +445,7 @@
     mode = { reveal: c === "maldreth" ? ALL : "m spii objects alt", focus: null, selected: null, object: null };
     if (c === "maldreth") R.show(); else R.hide();
     redraw(); GO.light([]);
-    AL_COLS = [c].concat(LCX.shellIds(c)); alRender();
+    AL_COLS = alStart(c); alRender();
     if (c === "maldreth") { intro(); return; }
     var L = LCX.byId[c];
     document.getElementById("x-alt-key").innerHTML = LCX.shellIds(c).map(function (id) { var l = LCX.byId[id]; return '<span><i style="background:' + l.colour + '"></i>' + esc(l.label) + "</span>"; }).join("") + "<span>(shells, related through the MaLDReTH stages)</span>";
@@ -514,7 +517,7 @@
     document.getElementById("x-persp-key").outerHTML = ["researcher-facing", "enabling"].map(function (k) { var ic = M.perspIcons[k]; return ic && ic.svg ? '<span><svg viewBox="' + ic.viewBox + '" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.2rem;margin-right:.3rem">' + ic.svg + "</svg>" + esc(M.perspectives[k]) + "</span>" : ""; }).join("");
     shellsG.innerHTML = SPIIWheel.shells(M, ["kramer-bosman-workflow", "research-software-lifecycle"], OPTS);
     R = SPIIResearcher.create(document.getElementById("walker"), { cx: 0, cy: 0, r: WALK_R });
-    LCX = SPIILifecycles.create({ model: M, doc: DOC, practices: OSP }); AL_COLS = ["maldreth", "kb", "rsq", "phases"]; alRender();
+    LCX = SPIILifecycles.create({ model: M, doc: DOC, practices: OSP }); AL_COLS = alStart("maldreth"); alRender();
     var alRO = new ResizeObserver(function () { LCX.alluvial(document.getElementById("al"), AL_VOCAB, AL_COLS); }); alRO.observe(document.querySelector(".al-scroll"));
     document.getElementById("al-q").addEventListener("input", alTable);
     document.addEventListener("click", function (e) {
