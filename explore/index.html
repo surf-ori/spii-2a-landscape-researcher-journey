@@ -27,6 +27,9 @@
   .x-head .kicker { font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0; }
   .x-head h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.6rem); line-height: 1.1; }
   .x-head p { margin: 0; color: var(--muted); font-size: 1.0625rem; }
+  .x-head .x-lead { color: var(--text, inherit); font-size: 1.15rem; }
+  details.x-more > summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+  details.x-more > p { margin: .5rem 0 0; }
   .x-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .4rem; }
   .x-start { font: 700 1rem/1 var(--font-sans, sans-serif); padding: .8rem 1.3rem; border-radius: 999px; border: 0; background: var(--accent); color: #fff; cursor: pointer; display: inline-flex; gap: .5rem; align-items: center; }
   :root[data-theme="dark"] .x-start { color: #10140f; }
@@ -196,7 +199,10 @@
   <header class="x-head">
     <p class="kicker">SPII 2A · Landscape of Open Science infrastructures · explainer</p>
     <h1>The research landscape, one layer at a time</h1>
-    <p>A wheel of research activities on which SPII maps Open Science infrastructures, told from the researcher who walks it. The wheel holds the twelve stages of the MaLDReTH lifecycle, read for all research objects, plus Assessment. Around it: before, during and after research, and the lifecycles of publications and software as shells. Under each stage: tool classes from PRISM, the Scholarly Communication Lifecycle (Bosman&amp;Kramer), the SPII activities and the EOSC service classification. The small honeycomb shows which elements of the <b>GORC</b> research commons each step is about; click it to see GORC large.</p>
+    <p class="x-lead"><b>Where are you in your research?</b> Click a stage of the wheel to see what happens there and which tools help, or take the tour.</p>
+    <details class="x-more"><summary>What this wheel shows</summary>
+      <p>A wheel of research activities on which SPII maps Open Science infrastructures, told from the researcher who walks it. The wheel holds the twelve stages of the MaLDReTH lifecycle, read for all research objects, plus Assessment. Around it: before, during and after research, and the lifecycles of publications and software as shells. Under each stage: tool classes from PRISM, the Scholarly Communication Lifecycle (Bosman&amp;Kramer), the SPII activities and the EOSC service classification. The small honeycomb shows which elements of the <b>GORC</b> research commons each step is about; click it to see GORC large.</p>
+    </details>
     <div class="x-actions">
       <button type="button" class="x-start" id="x-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Start the tour</button>
       <span class="x-hint">Arrow keys, space or a presenter clicker move through the steps; N shows the speaker notes; Esc ends the tour.</span>
@@ -228,7 +234,9 @@
   </div>
   <section class="x-osp" id="practices" aria-labelledby="al-title">
     <h2 id="al-title">Tool classes and practices across the lifecycles</h2>
-    <p>Lifecycles are the axes of the landscape; tool classes and practices are subclasses under them. Pick a vocabulary to see how its items spread over the segments of each lifecycle, starting with the research phases (before, during and after research), and change the order of the lifecycles with the arrows. Every lifecycle meets the others through the MaLDReTH stages; where the source gives a phase of the Scholarly Communication Lifecycle (survey activities, tool functions, practices), that phase is used.</p>
+    <details class="x-more"><summary>How to read this diagram</summary>
+      <p>Lifecycles are the axes of the landscape; tool classes and practices are subclasses under them. Pick a vocabulary to see how its items spread over the segments of each lifecycle, starting with the research phases (before, during and after research), and change the order of the lifecycles with the arrows. Every lifecycle meets the others through the MaLDReTH stages; where the source gives a phase of the Scholarly Communication Lifecycle (survey activities, tool functions, practices), that phase is used.</p>
+    </details>
     <div class="al-ctl"><div class="al-vocabs" id="al-vocabs" role="group" aria-label="Vocabulary"></div></div>
     <div class="al-ctl"><div class="al-order" id="al-order" aria-label="Order of the lifecycles"></div></div>
     <div class="al-scroll"><svg id="al" role="img" aria-label="Alluvial diagram: the items of a vocabulary across the lifecycles"></svg></div>
